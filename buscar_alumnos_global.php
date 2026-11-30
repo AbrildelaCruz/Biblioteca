@@ -9,10 +9,15 @@ require_once 'conexion.php';
 $filtro = isset($_GET['query']) ? trim($_GET['query']) : '';
 
 if ($filtro !== '') {
-    $sql = "SELECT * FROM alumnos WHERE Nombre LIKE ? OR Matricula LIKE ? OR Grupo LIKE ? ORDER BY id_Alumnos DESC LIMIT 50";
+    $sql = "SELECT * FROM alumnos 
+            WHERE CONCAT_WS(' ', Nombre, Apellido_Paterno, Apellido_Materno) LIKE ? 
+               OR Matricula LIKE ? 
+               OR Grupo LIKE ? 
+               OR Familia LIKE ? 
+            ORDER BY id_Alumnos DESC LIMIT 50";
     $stmt = $conexion->prepare($sql);
     $term = "%" . $filtro . "%";
-    $stmt->bind_param("sss", $term, $term, $term);
+    $stmt->bind_param("ssss", $term, $term, $term, $term);
     $stmt->execute();
     $result = $stmt->get_result();
 } else {
@@ -24,17 +29,23 @@ if ($result && $result->num_rows > 0) {
     while ($fila = $result->fetch_assoc()) {
         $id_actual = (int) $fila['id_Alumnos'];
         $mat = htmlspecialchars($fila['Matricula'] ?? 'Sin matrícula');
+        $nombre_completo = trim(implode(' ', array_filter([
+            $fila['Nombre'] ?? '',
+            $fila['Apellido_Paterno'] ?? '',
+            $fila['Apellido_Materno'] ?? ''
+        ])));
+
         echo "<tr>";
-        echo "<td>" . $contador_visual . "</td>";
-        echo "<td><span style='padding: 3px 8px; background: #D1FAE5; color: #065F46; border-radius: 12px; font-weight: bold; font-size: 11px;'>" . $mat . "</span></td>";
-        echo "<td><b>" . htmlspecialchars($fila['Nombre']) . "</b></td>";
-        echo "<td>" . htmlspecialchars($fila['Madre_encargada'] ?? '-') . "</td>";
-        echo "<td>" . htmlspecialchars($fila['Familia'] ?? '-') . "</td>";
-        echo "<td style='text-align: center;'>" . htmlspecialchars($fila['Piso'] ?? '-') . "</td>";
-        echo "<td style='text-align: center;'>" . htmlspecialchars($fila['Grupo'] ?? '-') . "</td>";
-        echo "<td>";
-        echo '<a href="registrar_usuario.php?editar_rol=alumno&editar_id=' . $id_actual . '" style="text-decoration: none; padding: 3px 6px; background-color: #e2e3e5; border-radius: 3px; color: #383d41; font-size: 11px; margin-right: 5px;">Editar</a>';
-        echo '<a href="registrar_usuario.php?eliminar_rol=alumno&eliminar_id=' . $id_actual . '" style="text-decoration: none; padding: 3px 6px; background-color: #f8d7da; border-radius: 3px; color: #721c24; font-size: 11px;" onclick="return confirm(\'¿Seguro que deseas eliminar este alumno?\');">Eliminar</a>';
+        echo "<td style='font-weight: bold; color: #0F4C81; text-align: center;'>" . $contador_visual . "</td>";
+        echo "<td><span style='padding: 4px 10px; background: #D1FAE5; color: #065F46; border-radius: 12px; font-weight: bold; font-size: 12px; white-space: nowrap;'>" . $mat . "</span></td>";
+        echo "<td><b>" . htmlspecialchars($nombre_completo) . "</b></td>";
+        echo "<td>" . htmlspecialchars($fila['Madre_encargada'] ?: '-') . "</td>";
+        echo "<td>" . htmlspecialchars($fila['Familia'] ?: '-') . "</td>";
+        echo "<td style='text-align: center;'>" . htmlspecialchars($fila['Piso'] ?: '-') . "</td>";
+        echo "<td style='text-align: center; font-weight: 600;'>" . htmlspecialchars($fila['Grupo'] ?: '-') . "</td>";
+        echo "<td style='text-align: center;'>";
+        echo '<a href="registrar_usuario.php?editar_rol=alumno&editar_id=' . $id_actual . '" class="btn-editar">✏️ Editar</a> ';
+        echo '<a href="registrar_usuario.php?eliminar_rol=alumno&eliminar_id=' . $id_actual . '" class="btn-eliminar" onclick="return confirm(\'¿Seguro que deseas eliminar este alumno?\');">🗑️ Eliminar</a>';
         echo "</td>";
         echo "</tr>";
         $contador_visual--;
