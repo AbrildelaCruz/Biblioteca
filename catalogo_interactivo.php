@@ -34,7 +34,7 @@ $categorias_disponibles = [
 </head>
 <body class="body2 scroll-catalogo">
 
-    <?php if ($mensaje !== ''): ?>
+<?php if ($mensaje !== ''): ?>
         <div class="alerta-catalogo <?php echo htmlspecialchars($tipoMensaje); ?>">
             <?php echo htmlspecialchars($mensaje); ?>
         </div>
