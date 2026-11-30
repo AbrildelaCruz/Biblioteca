@@ -284,7 +284,7 @@ $resultado_bitacora = $conexion->query($sql_bitacora);
                placeholder="🔍 Busca por título de libro o nombre de usuario..." 
                style="width: 100%; padding: 12px 20px; font-size: 15px; border: 2px solid #DDE6ED; border-radius: 30px; outline: none; box-sizing: border-box; box-shadow: 0 4px 6px rgba(15, 76, 129, 0.03);">
     </div>
-
+<div class="tabla-responsiva" style="max-width: 1300px;">
     <table class="tabla-datos" style="max-width: 95%; margin: 20px auto; font-size: 13px;">
         <thead>
             <tr>
@@ -382,6 +382,7 @@ $resultado_bitacora = $conexion->query($sql_bitacora);
             <?php endif; ?>
         </tbody>
     </table>
+</div>
 
     <?php if ($total_paginas > 1): ?>
         <div class="paginacion">

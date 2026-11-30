@@ -6,206 +6,126 @@ if (!isset($_SESSION['admin_autenticado']) || $_SESSION['admin_autenticado'] !==
 }
 require_once 'conexion.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
 $mensaje = $_SESSION['mensaje'] ?? '';
 $tipoMensaje = $_SESSION['tipoMensaje'] ?? '';
 unset($_SESSION['mensaje'], $_SESSION['tipoMensaje']);
 
-// 1. CAPTURAR EL TÉRMINO DE BÚSQUEDA
-$busqueda = isset($_GET['buscar']) ? trim($_GET['buscar']) : '';
-
-$registros_por_pagina = 10; // Cantidad de profesores por página
-$pagina_actual = isset($_GET['pagina']) ? filter_input(INPUT_GET, 'pagina', FILTER_VALIDATE_INT) : null;
-
-// ==========================================
-//   NUEVO: REDIRECCIÓN AUTOMÁTICA A LA PÁGINA DEL PROFESOR
-// ==========================================
-if ($busqueda !== '' && $pagina_actual === null) {
-    try {
-        // Obtenemos todos los profesores ordenados tal cual se muestran en la tabla
-        $sql_posicion = "SELECT id_profesores, Nombre FROM profesores ORDER BY id_profesores ASC";
-        $res_posicion = $conexion->query($sql_posicion);
-
-        $indice_registro = -1;
-        $contador = 0;
-
-        while ($fila_pos = $res_posicion->fetch_assoc()) {
-            // Buscamos coincidencia del nombre (insensible a mayúsculas/minúsculas)
-            if (mb_stripos($fila_pos['Nombre'], $busqueda) !== false) {
-                $indice_registro = $contador;
-                break; // Detener en el primer profesor que coincida
-            }
-            $contador++;
-        }
-
-        // Si encontramos al profesor, calculamos matemáticamente su página exacta
-        if ($indice_registro != -1) {
-            $pagina_calculada = floor($indice_registro / $registros_por_pagina) + 1;
-
-            // Redirigimos al usuario a esa página específica manteniendo la búsqueda viva
-            header("Location: ver_profesores.php?pagina=" . $pagina_calculada . "&buscar=" . urlencode($busqueda));
-            exit();
-        }
-    } catch (Exception $e) {
-        // Si hay un error, continúa el flujo normal
-    }
-}
-
-// Si no se buscó nada o ya se calculó la página, definir valor por defecto
+$registros_por_pagina = 10;
+$pagina_actual = isset($_GET['pagina']) ? filter_input(INPUT_GET, 'pagina', FILTER_VALIDATE_INT) : 1;
 if (!$pagina_actual || $pagina_actual < 1) {
     $pagina_actual = 1;
 }
-
-// Calcular desde qué registro leer (OFFSET)
 $desplazamiento = ($pagina_actual - 1) * $registros_por_pagina;
 
-// Contar el total de profesores existentes para el paginador
-$sql_total = "SELECT COUNT(*) AS total FROM profesores";
-$resultado_total = $conexion->query($sql_total);
-$fila_total = $resultado_total->fetch_assoc();
-$total_registros = $fila_total['total'];
-
-// Calcular el número total de páginas
+$total_registros = $conexion->query("SELECT COUNT(*) AS total FROM profesores")->fetch_assoc()['total'] ?? 0;
 $total_paginas = ceil($total_registros / $registros_por_pagina);
 
-// 2. CONSULTAR REGISTROS LIMITADOS CORRESPONDIENTES A LA PÁGINA ACTIVA
-$sql_datos = "SELECT * FROM profesores ORDER BY id_profesores ASC LIMIT ? OFFSET ?";
-$stmt = $conexion->prepare($sql_datos);
+$stmt = $conexion->prepare("SELECT * FROM profesores ORDER BY id_profesores ASC LIMIT ? OFFSET ?");
 $stmt->bind_param("ii", $registros_por_pagina, $desplazamiento);
 $stmt->execute();
 $resultado = $stmt->get_result();
 ?>
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profesores Registrados-Biblioteca Sullivan</title>
+    <title>Profesores Registrados - Biblioteca Sullivan</title>
     <link rel="stylesheet" href="style.css?v=<?php echo time(); ?>">
     <link rel="icon" type="image/png" href="logobiblioteca.png">
 </head>
-
 <body class="body2">
 
-
     <?php if ($mensaje !== ''): ?>
-        <div class="alerta"
-            style="padding: 12px; margin: 20px auto; max-width: 700px; text-align: center; border-radius: 8px; font-weight: bold; box-shadow: 0 4px 12px rgba(13, 47, 218, 0.89); background-color: <?php echo $tipoMensaje === 'exito' ? '#E8F5E9' : '#FFEBEE'; ?>; color: <?php echo $tipoMensaje === 'exito' ? '#2E7D32' : '#C62828'; ?>; border: 1px solid <?php echo $tipoMensaje === 'exito' ? '#C8E6C9' : '#FFCDD2'; ?>;">
+        <div class="alerta <?php echo $tipoMensaje; ?>"
+            style="padding: 12px; margin: 20px auto; max-width: 700px; text-align: center; border-radius: 8px; font-weight: bold; background-color: <?php echo $tipoMensaje === 'exito' ? '#d4edda' : '#f8d7da'; ?>; color: <?php echo $tipoMensaje === 'exito' ? '#155724' : '#721c24'; ?>;">
             <?php echo $mensaje; ?>
         </div>
     <?php endif; ?>
 
-    <h2 style="text-align: center; color: white; margin-top: 30px; font-family: 'Segoe UI', Arial, sans-serif; text-shadow: 0 2px 4px rgba(4, 25, 247, 0.92);">
-        👨‍🏫 Panel de Control - Profesores de la Institución</h2>
+    <h2 style="text-align: center; color: #0F4C81; margin-top: 30px;">👨‍🏫 Profesores Registrados en el Sistema</h2>
         
-    <!-- Barrita de búsqueda rápida para profesores conectada al motor global -->
     <div class="contenedor-busqueda" style="margin: 20px auto; max-width: 600px; text-align: center;">
-        <input type="text" id="buscar-tabla-prof" class="input-busqueda" placeholder="Escribe el nombre o datos del docente para filtrar..." onkeyup="buscarGlobalProfesores()">
+        <input type="text" id="buscar-tabla-prof" class="input-busqueda" placeholder="🔍 Buscar por matrícula (DOC-26-001), nombre o academia..." onkeyup="buscarGlobalProfesores()">
     </div>
 
-    <table class="tabla-datos" style="max-width: 85%; margin: 30px auto; font-size: 13px;">
-        <thead>
-            <tr>
-                <th>N°</th>
-                <th>Nombre del Profesor</th>
-                <th>Materia(s) Asignada(s)</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <!-- 🟢 CAMBIO AQUÍ: Añadido el ID único para que JavaScript pueda inyectar las filas -->
-        <tbody id="tabla-cuerpo-profesores">
-            <?php if ($resultado && $resultado->num_rows > 0):
-                $num = $desplazamiento + 1;
-
-                while ($fila = $resultado->fetch_assoc()):
-                    $id_actual = $fila['id_profesores'];
-                    $materias_docente = $fila['Materia'] ?? $fila['materia'] ?? '-';
-                    $nombre_docente = $fila['Nombre'] ?? $fila['nombre'] ?? '';
-
-                    $clase_resaltado = '';
-                    if ($busqueda !== '' && mb_stripos($nombre_docente, $busqueda) !== false) {
-                        $clase_resaltado = 'fila-resaltada';
-                    }
-                    ?>
-                    <tr class="<?php echo $clase_resaltado; ?>">
-                        <td style="font-weight: bold; text-align: center;"><?php echo $num; ?></td>
-                        <td><b><?php echo htmlspecialchars($nombre_docente); ?></b></td>
-                        <td><span style="color: #0F4C81; font-weight: 500;"><?php echo htmlspecialchars($materias_docente); ?></span></td>
-                        <td>
-                            <a href="registrar_usuario.php?editar_rol=profesor&editar_id=<?php echo $id_actual; ?>" class="btn-editar">✏️ Editar</a>
-                            <a href="registrar_usuario.php?eliminar_rol=profesor&eliminar_id=<?php echo $id_actual; ?>" class="btn-eliminar" onclick="return confirm('¿Seguro que deseas eliminar este profesor?');">🗑️ Eliminar</a>
-                        </td>
-                    </tr>
-                    <?php
-                    $num++;
-                    ?>
-                <?php endwhile;
-            else: ?>
+    <div class="tabla-responsiva" style="max-width: 1150px;">
+        <table class="tabla-datos">
+            <thead>
                 <tr>
-                    <td colspan="4" style="text-align: center;">No hay profesores registrados actualmente.</td>
+                    <th style="text-align: center;">N°</th>
+                    <th>Matrícula</th>
+                    <th>Nombre Completo</th>
+                    <th>Academia / Materia(s)</th>
+                    <th style="text-align: center;">Acciones</th>
                 </tr>
-            <?php endif; ?>
-        </tbody>
-    </table>
+            </thead>
+            <tbody id="tabla-cuerpo-profesores">
+                <?php if ($resultado && $resultado->num_rows > 0):
+                    $num = $desplazamiento + 1;
+                    while ($fila = $resultado->fetch_assoc()):
+                        $id_actual = (int)$fila['id_profesores'];
+                        $mat = htmlspecialchars($fila['Matricula'] ?? 'Sin matrícula');
+                        $nombre_completo = trim(implode(' ', array_filter([
+                            $fila['Nombre'] ?? '',
+                            $fila['Apellido_Paterno'] ?? '',
+                            $fila['Apellido_Materno'] ?? ''
+                        ])));
+                        $materias_docente = $fila['Materia'] ?? '-';
+                        ?>
+                        <tr>
+                            <td style="font-weight: bold; text-align: center;"><?php echo $num; ?></td>
+                            <td><span style="padding: 4px 10px; background: #EFF6FF; color: #0F4C81; border-radius: 12px; font-weight: bold; font-size: 12px; white-space: nowrap;"><?php echo $mat; ?></span></td>
+                            <td><b><?php echo htmlspecialchars($nombre_completo); ?></b></td>
+                            <td><span style="color: #0F4C81; font-weight: 500;"><?php echo htmlspecialchars($materias_docente); ?></span></td>
+                            <td style="text-align: center;">
+                                <a href="registrar_usuario.php?editar_rol=profesor&editar_id=<?php echo $id_actual; ?>" class="btn-editar">✏️ Editar</a>
+                                <a href="registrar_usuario.php?eliminar_rol=profesor&eliminar_id=<?php echo $id_actual; ?>" class="btn-eliminar" onclick="return confirm('¿Seguro que deseas eliminar este profesor?');">🗑️ Eliminar</a>
+                            </td>
+                        </tr>
+                        <?php $num++;
+                    endwhile;
+                else: ?>
+                    <tr><td colspan="5" style="text-align: center;">No hay profesores registrados actualmente.</td></tr>
+                <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
 
-    <!-- ==========================================
-          RENDERIZADO VISUAL DEL PAGINADOR
-    ========================================== -->
     <?php if ($total_paginas > 1): ?>
         <div class="paginador">
-            <?php $query_buscar = ($busqueda !== '') ? '&buscar=' . urlencode($busqueda) : ''; ?>
-
-            <a href="?pagina=<?php echo $pagina_actual - 1; ?><?php echo $query_buscar; ?>"
-                class="<?php echo ($pagina_actual <= 1) ? 'deshabilitado' : ''; ?>">« Anterior</a>
-
+            <a href="?pagina=<?php echo $pagina_actual - 1; ?>" class="<?php echo ($pagina_actual <= 1) ? 'deshabilitado' : ''; ?>">« Anterior</a>
             <?php for ($i = 1; $i <= $total_paginas; $i++): ?>
-                <a href="?pagina=<?php echo $i; ?><?php echo $query_buscar; ?>"
-                    class="<?php echo ($pagina_actual == $i) ? 'activa' : ''; ?>">
-                    <?php echo $i; ?>
-                </a>
+                <a href="?pagina=<?php echo $i; ?>" class="<?php echo ($pagina_actual == $i) ? 'activa' : ''; ?>"><?php echo $i; ?></a>
             <?php endfor; ?>
-
-            <a href="?pagina=<?php echo $pagina_actual + 1; ?><?php echo $query_buscar; ?>"
-                class="<?php echo ($pagina_actual >= $total_paginas) ? 'deshabilitado' : ''; ?>">Siguiente »</a>
+            <a href="?pagina=<?php echo $pagina_actual + 1; ?>" class="<?php echo ($pagina_actual >= $total_paginas) ? 'deshabilitado' : ''; ?>">Siguiente »</a>
         </div>
     <?php endif; ?>
 
     <div style="text-align: center; margin-bottom: 40px;">
-       <a href="registrar_usuario.php"
-    style="display: inline-block; padding: 12px 24px; background-color: #2A9D8F; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; transition: background-color 0.2s;"
-    onmouseover="this.style.backgroundColor='#218074'" onmouseout="this.style.backgroundColor='#2A9D8F'">➕
-    Registrar Nuevo Profesor</a>
+       <a href="registrar_usuario.php" style="display: inline-block; padding: 12px 24px; background-color: #2A9D8F; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;">➕ Registrar Nuevo Profesor</a>
     </div>
 
     <div class="z1">
-        <a class="z2" href="registro.php">REGRESAR</a>
+        <a class="z2" href="registrar_usuario.php">REGRESAR</a>
     </div>
 
-    <!-- 🟢 SCRIPT GLOBAL CORREGIDO (Oculta el paginador dinámicamente) -->
     <script>
     function buscarGlobalProfesores() {
         const query = document.getElementById('buscar-tabla-prof').value;
         const cuerpoTabla = document.getElementById('tabla-cuerpo-profesores');
         const paginacionUI = document.querySelector('.paginador');
 
-        // Oculta los numeritos de abajo si estás buscando texto en toda la base de datos
-        if (query.trim() !== "") {
-            if (paginacionUI) paginacionUI.style.display = 'none';
-        } else {
-            if (paginacionUI) paginacionUI.style.display = 'flex';
+        if (paginacionUI) {
+            paginacionUI.style.display = (query.trim() !== "") ? 'none' : 'flex';
         }
 
-        // Conecta asíncronamente con tu archivo de búsqueda global de docentes
         fetch('buscar_profesores_global.php?query=' + encodeURIComponent(query))
             .then(response => response.text())
             .then(htmlFilas => {
                 cuerpoTabla.innerHTML = htmlFilas;
             })
-            .catch(error => console.error('Error en la búsqueda del profesores:', error));
+            .catch(error => console.error('Error en la búsqueda de profesores:', error));
     }
     </script>
 </body>
