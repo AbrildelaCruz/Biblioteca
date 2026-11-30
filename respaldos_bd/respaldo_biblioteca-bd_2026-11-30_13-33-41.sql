@@ -1,5 +1,5 @@
 -- Respaldo Automatico de Base de Datos: biblioteca-bd
--- Fecha de generacion: 27/11/2026 10:04:56
+-- Fecha de generacion: 30/11/2026 13:33:41
 SET FOREIGN_KEY_CHECKS=0;
 
 DROP TABLE IF EXISTS `alumnos`;
@@ -60,7 +60,7 @@ CREATE TABLE `libros` (
 ) ENGINE=InnoDB AUTO_INCREMENT=307 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 INSERT INTO `libros` VALUES("1", "A ninguna de las tres", "Fernando calderon", "Novela y Narrativa", "\'Porrúa", "970-07-0221-9", "1972", "México", "Español", "22cm,b/n pág.159", "Romanticismo.-siglo XIX.-literatura mexicana", "5", "3", "3", "862.5/ C35");
-INSERT INTO `libros` VALUES("2", "Al faro", "Virginia Woolf", "Novela y Narrativa", "Porrúa", "970-07-1400-0", "1927", "Reino Unido", "Español", "22cm,b/n pág.228", "Modernismo.-siglo XX.-literatura modernista", "5", "3", "2", "823.91/ W66");
+INSERT INTO `libros` VALUES("2", "Al faro", "Virginia Woolf", "Novela y Narrativa", "Porrúa", "970-07-1400-0", "1927", "Reino Unido", "Español", "22cm,b/n pág.228", "Modernismo.-siglo XX.-literatura modernista", "5", "4", "1", "823.91/ W66");
 INSERT INTO `libros` VALUES("3", "Al polo norte", "Emilio Salgari", "Aventuras y Juvenil", "Porrúa", "968-432-469-4", "1898", "Italia", "Español", "22cm,b/n pág.151", "Romanticismo.-siglo XIX.-literatura de aventuras", "5", "4", "1", NULL);
 INSERT INTO `libros` VALUES("4", "Alemania", "Enrique Heine", "Novela y Narrativa", "Porrúa", "968-452-469-2", "1991", "Alemania", "Español", "22cm,b/n pág.181", "Romanticismo.-siglo XIX.-literatura alemana", "10", "9", "1", "");
 INSERT INTO `libros` VALUES("5", "Alicia en el pais de las maravillas", "Lewis Carroll", "Novela y Narrativa", "Porrúa", "970-07-6752-3", "1865", "Reino Unido", "Español", "22cm,b/n pág.230", "Romanticismo.-siglo XIX.-literatura inglesa", "5", "5", "0", NULL);
@@ -413,7 +413,7 @@ INSERT INTO `prestamos` VALUES("25", "1", NULL, "4", "1", "Prestado", "2026-11-1
 INSERT INTO `prestamos` VALUES("26", NULL, "22", "4", "1", "Prestado", "2026-11-13", "2026-11-22", NULL, NULL, "0");
 INSERT INTO `prestamos` VALUES("27", "4", NULL, "4", "1", "Prestado", "2026-11-13", "2026-11-22", "2026-11-19", "Excelente", "0");
 INSERT INTO `prestamos` VALUES("28", NULL, "29", "1", "1", "Prestado", "2026-11-17", "2026-11-26", NULL, NULL, "0");
-INSERT INTO `prestamos` VALUES("29", "7", NULL, "2", "1", "Prestado", "2026-11-17", "2026-11-26", NULL, NULL, "0");
+INSERT INTO `prestamos` VALUES("29", "7", NULL, "2", "1", "Prestado", "2026-11-17", "2026-11-26", "2026-11-30", "Excelente", "0");
 INSERT INTO `prestamos` VALUES("30", "1", NULL, "1", "1", "Prestado", "2026-11-23", "2026-12-23", NULL, "Renovado", "2");
 INSERT INTO `prestamos` VALUES("31", NULL, "22", "305", "1", "Prestado", "2026-11-23", "2026-12-02", "2026-11-23", "Perdido", "0");
 INSERT INTO `prestamos` VALUES("32", "5", NULL, "3", "1", "Apartado", "2026-11-24", "2026-11-26", NULL, NULL, "0");
