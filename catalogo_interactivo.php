@@ -40,73 +40,7 @@ $categorias_disponibles = [
         </div>
     <?php endif; ?>
 
-    <!-- PANEL DE ANALÍTICA Y TENDENCIAS -->
-    <div class="contenedor-tendencias">
-        <h3 class="titulo-tendencias">📈 Libros Más Leídos</h3>
-        
-        <div class="seccion-bloques-tendencias">
-            <div class="bloque-tiempo">
-                <h4>🔥 Esta Semana</h4>
-                <?php
-                $sql_semana = "SELECT l.Titulo, COUNT(p.id_prestamo) AS Total 
-                               FROM prestamos p 
-                               JOIN libros l ON p.id_libro = l.id_libro 
-                               WHERE p.fecha_salida >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
-                               GROUP BY p.id_libro 
-                               ORDER BY Total DESC LIMIT 3";
-                $res_semana = $conexion->query($sql_semana);
-                if ($res_semana && $res_semana->num_rows > 0) {
-                    while($row = $res_semana->fetch_assoc()) {
-                        echo "<div class='item-tendencia'><span>📚 ".htmlspecialchars($row['Titulo'])."</span><span class='badge-conteo'>".$row['Total']." préstamos</span></div>";
-                    }
-                } else {
-                    echo "<p class='texto-sin-movimientos'>Sin movimientos esta semana.</p>";
-                }
-                ?>
-            </div>
-
-            <div class="bloque-tiempo">
-                <h4>📊 Últimas 2 Semanas</h4>
-                <?php
-                $sql_quincena = "SELECT l.Titulo, COUNT(p.id_prestamo) AS Total 
-                                 FROM prestamos p 
-                                 JOIN libros l ON p.id_libro = l.id_libro 
-                                 WHERE p.fecha_salida >= DATE_SUB(CURDATE(), INTERVAL 14 DAY)
-                                 GROUP BY p.id_libro 
-                                 ORDER BY Total DESC LIMIT 3";
-                $res_quincena = $conexion->query($sql_quincena);
-                if ($res_quincena && $res_quincena->num_rows > 0) {
-                    while($row = $res_quincena->fetch_assoc()) {
-                        echo "<div class='item-tendencia'><span>📖 ".htmlspecialchars($row['Titulo'])."</span><span class='badge-conteo azul'>".$row['Total']." préstamos</span></div>";
-                    }
-                } else {
-                    echo "<p class='texto-sin-movimientos'>Sin lecturas registradas.</p>";
-                }
-                ?>
-            </div>
-
-            <div class="bloque-tiempo">
-                <h4>🏆 Histórico del Mes</h4>
-                <?php
-                $sql_mes = "SELECT l.Titulo, COUNT(p.id_prestamo) AS Total 
-                            FROM prestamos p 
-                            JOIN libros l ON p.id_libro = l.id_libro 
-                            WHERE p.fecha_salida >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)
-                            GROUP BY p.id_libro 
-                            ORDER BY Total DESC LIMIT 3";
-                $res_mes = $conexion->query($sql_mes);
-                if ($res_mes && $res_mes->num_rows > 0) {
-                    while($row = $res_mes->fetch_assoc()) {
-                        echo "<div class='item-tendencia'><span>👑 <b>".htmlspecialchars($row['Titulo'])."</b></span><span class='badge-conteo morado'>".$row['Total']." préstamos</span></div>";
-                    }
-                } else {
-                    echo "<p class='texto-sin-movimientos'>Sin registros este mes.</p>";
-                }
-                ?>
-            </div>
-        </div>
-    </div>
-
+    
     <h2 class="titulo-seccion-catalogo">📚 Catálogo</h2>
     <p class="subtitulo-seccion-catalogo">Busca por categoría o por libro, título o/y autor.</p>
 
