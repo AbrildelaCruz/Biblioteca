@@ -328,11 +328,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="grid-checkboxes">
                     <?php
                     $academias = [
-                        'Informatica, Contabilidad y Electronica',
+                        'Informática, Contabilidad y Electrónica',
                         'Gastronomia y Enfermeria',
-                        'Educacion Fisica Y Artes',
+                        'Educación Física Y Artes',
                         'Manufactura del Vestido',
-                        'Lengua y Comunicacion'
+                        'Lengua y Comunicación',
+                        'Ciencias Sociales',
+                        'Ciencias Naturales',
+                        'Matemáticas',
+                        'Idiomas',
+                        'Catecismo',
                     ];
                     foreach ($academias as $ac):
                         $checked = in_array($ac, $materias_guardadas) ? 'checked' : '';
