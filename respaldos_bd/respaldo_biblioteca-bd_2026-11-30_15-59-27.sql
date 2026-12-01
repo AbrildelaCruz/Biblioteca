@@ -1,5 +1,5 @@
 -- Respaldo Automatico de Base de Datos: biblioteca-bd
--- Fecha de generacion: 30/11/2026 13:43:41
+-- Fecha de generacion: 30/11/2026 15:59:27
 SET FOREIGN_KEY_CHECKS=0;
 
 DROP TABLE IF EXISTS `alumnos`;
@@ -353,7 +353,7 @@ INSERT INTO `libros` VALUES("291", "La vuelta de los muertos", "Vicente Riva Pal
 INSERT INTO `libros` VALUES("292", "Leyendas Historicas Mexicanas y otros relatos", "Heriberto Frias", "Cuento y Relato", "Porrúa", "968-452-971-6", "1834", "Mexico", "Español", "22cm,B/N,pag.420", NULL, "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("293", "Don Juan Tenorio y El puñal del godo", "Jose Zorrilla", "Teatro y Dramaturgia", "Porrúa", "970-07-2665-8", "1984", "España", "Español", "22cm,B/N,pag.144", "Romanticismo.-siglo XlX .-Literatura española", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("294", "Keraban el testarudo", "Julio Verne", "Aventuras y Juvenil", "Porrúa", "968-452-272-x", "1493", "Francia", "Español", "22cm,B/N,pag.251", NULL, "5", "5", "0", NULL);
-INSERT INTO `libros` VALUES("295", "Alicia en el pais de las maravillas (Ej. 2)", "Lewis Carroll", "Novela y Narrativa", "Porrúa", "970-07-6752-4", "1926", "Reino Unido", "Español", "22cm,B/N,pag.235", NULL, "5", "5", "0", NULL);
+INSERT INTO `libros` VALUES("295", "Alicia en el pais de las maravillas (Ej. 2)", "Lewis Carroll", "Novela y Narrativa", "Porrúa", "970-07-6752-4", "1926", "Reino Unido", "Español", "22cm,B/N,pag.235", NULL, "5", "4", "1", NULL);
 INSERT INTO `libros` VALUES("296", "Almacen de antigüedades", "Carlos Dickens", "Novela y Narrativa", "Porrúa", "968-452-754-3", "1893", "Reino Unido", "Español", "22cm,B/N,pag.357", NULL, "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("297", "Graziella", "Alfonso de Lamartine", "Novela y Narrativa", "Porrúa", "968-432-610-6", "1889", "Francia", "Español", "22cm,B/N,pag.184", NULL, "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("298", "Comedias", "Moliere", "Teatro y Dramaturgia", "Porrúa", "968-432-206-2", "1967", "Francia", "Español", "22cm,B/N,pag.161", NULL, "5", "5", "0", NULL);
@@ -383,7 +383,7 @@ CREATE TABLE `prestamos` (
   KEY `id_alumnos` (`id_alumnos`),
   KEY `id_profesores` (`id_profesores`),
   KEY `id_libros` (`id_libro`)
-) ENGINE=InnoDB AUTO_INCREMENT=35 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=36 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 INSERT INTO `prestamos` VALUES("1", NULL, "8", "3", "1", "Prestado", "2026-10-20", "2026-10-20", "2026-11-03", "Excelente", NULL);
 INSERT INTO `prestamos` VALUES("2", NULL, "12", "12", "1", "Prestado", "2026-10-22", "2026-10-31", "2026-11-03", "Excelente", NULL);
@@ -416,9 +416,10 @@ INSERT INTO `prestamos` VALUES("28", NULL, "29", "1", "1", "Prestado", "2026-11-
 INSERT INTO `prestamos` VALUES("29", "7", NULL, "2", "1", "Prestado", "2026-11-17", "2026-11-26", "2026-11-30", "Excelente", "0");
 INSERT INTO `prestamos` VALUES("30", "1", NULL, "1", "1", "Prestado", "2026-11-23", "2026-12-23", NULL, "Renovado", "2");
 INSERT INTO `prestamos` VALUES("31", NULL, "22", "305", "1", "Prestado", "2026-11-23", "2026-12-02", "2026-11-23", "Perdido", "0");
-INSERT INTO `prestamos` VALUES("32", "5", NULL, "3", "1", "Apartado", "2026-11-24", "2026-11-26", NULL, NULL, "0");
+INSERT INTO `prestamos` VALUES("32", "5", NULL, "3", "1", "Prestado", "2026-11-30", "2026-12-09", NULL, NULL, "0");
 INSERT INTO `prestamos` VALUES("33", "10", NULL, "1", "1", "Prestado", "2026-11-26", "2026-12-05", NULL, NULL, "0");
 INSERT INTO `prestamos` VALUES("34", "11", NULL, "2", "1", "Prestado", "2026-11-26", "2026-12-05", NULL, NULL, "0");
+INSERT INTO `prestamos` VALUES("35", NULL, "26", "295", "1", "Prestado", "2026-11-30", "2026-12-09", NULL, NULL, "0");
 
 DROP TABLE IF EXISTS `profesores`;
 CREATE TABLE `profesores` (
