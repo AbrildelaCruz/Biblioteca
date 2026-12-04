@@ -17,6 +17,8 @@ $modo_editar = false;
 $rol_editar = '';
 $id_editar = '';
 
+$matricula = '';
+$matricula_escolar = '';
 $nombre = '';
 $apellido_paterno = '';
 $apellido_materno = '';
@@ -24,9 +26,10 @@ $madre_encargada = '';
 $familia = '';
 $piso = '';
 $grupo = '';
+$generacion = '';
 $materias_guardadas = [];
 
-// 1. DETECTAR MODO EDICIÓN (Compatible con ver_alumnos.php y ver_profesores.php)
+// 1. DETECTAR MODO EDICIÓN
 if (isset($_GET['editar_rol'], $_GET['editar_id'])) {
     $rol_editar = $_GET['editar_rol'];
     $id_editar = filter_input(INPUT_GET, 'editar_id', FILTER_VALIDATE_INT);
@@ -37,6 +40,8 @@ if (isset($_GET['editar_rol'], $_GET['editar_id'])) {
         $stmt->execute();
         if ($fila = $stmt->get_result()->fetch_assoc()) {
             $modo_editar = true;
+            $matricula = $fila['Matricula'] ?? '';
+            $matricula_escolar = $fila['Matricula_escolar'] ?? '';
             $nombre = $fila['Nombre'];
             $apellido_paterno = $fila['Apellido_Paterno'] ?? '';
             $apellido_materno = $fila['Apellido_Materno'] ?? '';
@@ -44,6 +49,7 @@ if (isset($_GET['editar_rol'], $_GET['editar_id'])) {
             $familia = $fila['Familia'] ?? '';
             $piso = $fila['Piso'] ?? '';
             $grupo = $fila['Grupo'] ?? '';
+            $generacion = $fila['Generacion'] ?? '';
         }
         $stmt->close();
     } elseif ($id_editar && $rol_editar === 'profesor') {
@@ -112,12 +118,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($rol === 'alumno') {
+        $matricula_escolar = trim($_POST['Matricula_escolar'] ?? '');
         $madre_encargada = trim($_POST['Madre_encargada'] ?? '');
         $familia = trim($_POST['Familia'] ?? '');
         $piso = trim($_POST['Piso'] ?? '');
         $grupo = trim($_POST['Grupo'] ?? '');
+        $generacion = trim($_POST['Generacion'] ?? '');
 
-        // Verificar si ya está registrado (ignorando espacios extra y mayúsculas/minúsculas)
+        // Validar que la matrícula escolar (si se capturó) no esté duplicada
+        if ($matricula_escolar !== '') {
+            if ($id_post) {
+                $stmt_mat = $conexion->prepare("SELECT id_Alumnos, Nombre, Apellido_Paterno FROM alumnos WHERE TRIM(Matricula_escolar) = ? AND id_Alumnos != ?");
+                $stmt_mat->bind_param("si", $matricula_escolar, $id_post);
+            } else {
+                $stmt_mat = $conexion->prepare("SELECT id_Alumnos, Nombre, Apellido_Paterno FROM alumnos WHERE TRIM(Matricula_escolar) = ?");
+                $stmt_mat->bind_param("s", $matricula_escolar);
+            }
+            $stmt_mat->execute();
+            if ($fila_mat = $stmt_mat->get_result()->fetch_assoc()) {
+                $stmt_mat->close();
+                $_SESSION['mensaje'] = "⚠️ La matrícula de Control Escolar '$matricula_escolar' ya está asignada a {$fila_mat['Nombre']} {$fila_mat['Apellido_Paterno']}.";
+                $_SESSION['tipoMensaje'] = "error";
+                header("Location: registrar_usuario.php" . ($id_post ? "?editar_rol=alumno&editar_id=$id_post" : ""));
+                exit();
+            }
+            $stmt_mat->close();
+        }
+
+        // Verificar si el nombre completo ya está registrado
         if ($id_post) {
             $stmt_dup = $conexion->prepare("SELECT id_Alumnos, Matricula FROM alumnos WHERE TRIM(Nombre) = ? AND TRIM(Apellido_Paterno) = ? AND TRIM(Apellido_Materno) = ? AND id_Alumnos != ?");
             $stmt_dup->bind_param("sssi", $nombre, $apellido_paterno, $apellido_materno, $id_post);
@@ -130,7 +158,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($fila_dup = $res_dup->fetch_assoc()) {
             $stmt_dup->close();
-            $_SESSION['mensaje'] = "⚠️ El alumno '$nombre $apellido_paterno $apellido_materno' ya está registrado (Matrícula: {$fila_dup['Matricula']}).";
+            $_SESSION['mensaje'] = "⚠️ El alumno '$nombre $apellido_paterno $apellido_materno' ya está registrado (Matrícula Sistema: {$fila_dup['Matricula']}).";
             $_SESSION['tipoMensaje'] = "error";
             header("Location: registrar_usuario.php" . ($id_post ? "?editar_rol=alumno&editar_id=$id_post" : ""));
             exit();
@@ -139,11 +167,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         try {
             if ($id_post) {
-                $stmt = $conexion->prepare("UPDATE alumnos SET Nombre = ?, Apellido_Paterno = ?, Apellido_Materno = ?, Madre_encargada = ?, Familia = ?, Piso = ?, Grupo = ? WHERE id_Alumnos = ?");
-                $stmt->bind_param("sssssssi", $nombre, $apellido_paterno, $apellido_materno, $madre_encargada, $familia, $piso, $grupo, $id_post);
+                $stmt = $conexion->prepare("UPDATE alumnos SET Matricula_escolar = ?, Nombre = ?, Apellido_Paterno = ?, Apellido_Materno = ?, Madre_encargada = ?, Familia = ?, Piso = ?, Grupo = ?, Generacion = ? WHERE id_Alumnos = ?");
+                $stmt->bind_param("sssssssssi", $matricula_escolar, $nombre, $apellido_paterno, $apellido_materno, $madre_encargada, $familia, $piso, $grupo, $generacion, $id_post);
                 $msg_ok = "✅ Alumno actualizado correctamente.";
             } else {
-                // Generar matrícula única verificando que no exista previamente
+                // Generar matrícula automática del sistema (SUL-26-XXX) sin colisiones
                 $res_max = $conexion->query("SELECT IFNULL(MAX(id_Alumnos), 0) + 1 AS sig FROM alumnos");
                 $sig = intval($res_max->fetch_assoc()['sig']);
                 do {
@@ -156,9 +184,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($existe_mat) $sig++;
                 } while ($existe_mat);
 
-                $stmt = $conexion->prepare("INSERT INTO alumnos (Matricula, Nombre, Apellido_Paterno, Apellido_Materno, Madre_encargada, Familia, Piso, Grupo) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
-                $stmt->bind_param("ssssssss", $matricula, $nombre, $apellido_paterno, $apellido_materno, $madre_encargada, $familia, $piso, $grupo);
-                $msg_ok = "✅ Alumno registrado correctamente con matrícula $matricula.";
+                $stmt = $conexion->prepare("INSERT INTO alumnos (Matricula, Matricula_escolar, Nombre, Apellido_Paterno, Apellido_Materno, Madre_encargada, Familia, Piso, Grupo, Generacion) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                $stmt->bind_param("ssssssssss", $matricula, $matricula_escolar, $nombre, $apellido_paterno, $apellido_materno, $madre_encargada, $familia, $piso, $grupo, $generacion);
+                $msg_ok = "✅ Alumno registrado correctamente. Matrícula Sistema: $matricula" . ($matricula_escolar !== '' ? " | Escolar: $matricula_escolar" : "");
             }
 
             if ($stmt && $stmt->execute()) {
@@ -184,13 +212,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $materia = is_array($materias_arr) ? implode(', ', $materias_arr) : trim($materias_arr);
 
         if ($materia === '') {
+            if ($materia === '') {
             $_SESSION['mensaje'] = "⚠️ Selecciona al menos una Academia para el docente.";
             $_SESSION['tipoMensaje'] = "error";
             header("Location: registrar_usuario.php");
             exit();
         }
 
-        // Verificar si ya está registrado (ignorando espacios extra y mayúsculas/minúsculas)
         if ($id_post) {
             $stmt_dup = $conexion->prepare("SELECT id_profesores, Matricula FROM profesores WHERE TRIM(Nombre) = ? AND TRIM(Apellido_Paterno) = ? AND TRIM(Apellido_Materno) = ? AND id_profesores != ?");
             $stmt_dup->bind_param("sssi", $nombre, $apellido_paterno, $apellido_materno, $id_post);
@@ -216,7 +244,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt->bind_param("ssssi", $nombre, $apellido_paterno, $apellido_materno, $materia, $id_post);
                 $msg_ok = "✅ Profesor actualizado correctamente.";
             } else {
-                // Generar matrícula única verificando que no exista previamente
                 $res_max = $conexion->query("SELECT IFNULL(MAX(id_profesores), 0) + 1 AS sig FROM profesores");
                 $sig = intval($res_max->fetch_assoc()['sig']);
                 do {
@@ -304,6 +331,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <!-- Campos exclusivos de Alumno -->
             <div id="campos_alumno" style="display: <?php echo ($rol_editar === 'alumno') ? 'grid' : 'none'; ?>; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <?php if ($modo_editar): ?>
+                    <div class="grupo-campo">
+                        <label>Matrícula del Sistema (Automática)</label>
+                        <input type="text" value="<?php echo htmlspecialchars($matricula); ?>" readonly style="background: #F1F5F9; color: #475569; font-weight: bold;">
+                    </div>
+                <?php endif; ?>
+                <div class="grupo-campo">
+                    <label>Matrícula Control Escolar</label>
+                    <input type="text" name="Matricula_escolar" value="<?php echo htmlspecialchars($matricula_escolar); ?>" placeholder="Ej. 20260015 (Opcional)" maxlength="30">
+                </div>
+                <div class="grupo-campo">
+                    <label>Generación *</label>
+                    <input type="text" name="Generacion" id="input_generacion_alumno" value="<?php echo htmlspecialchars($generacion); ?>" placeholder="Ej. 36 (1°), 35 (2°)... 32 (5°)" maxlength="20" <?php echo ($rol_editar === 'alumno') ? 'required' : ''; ?>>
+                </div>
                 <div class="grupo-campo">
                     <label>Madre Encargada</label>
                     <input type="text" name="Madre_encargada" value="<?php echo htmlspecialchars($madre_encargada); ?>" maxlength="100">
@@ -348,6 +389,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <?php endforeach; ?>
                 </div>
             </div>
+             </div>
+            </div>
 
             <button type="submit" class="boton-guardar" style="width: 100%; margin-top: 10px;">
                 <?php echo $modo_editar ? 'Actualizar Usuario' : 'Guardar Usuario'; ?>
@@ -371,8 +414,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <script>
     function alternarCamposRol() {
         const rol = document.getElementById('select_rol').value;
-        document.getElementById('campos_alumno').style.display = (rol === 'alumno') ? 'grid' : 'none';
+        const esAlumno = (rol === 'alumno');
+        document.getElementById('campos_alumno').style.display = esAlumno ? 'grid' : 'none';
         document.getElementById('campos_profesor').style.display = (rol === 'profesor') ? 'block' : 'none';
+        document.getElementById('input_generacion_alumno').required = esAlumno;
     }
     </script>
 </body>
