@@ -332,12 +332,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div id="campos_alumno" style="display: <?php echo ($rol_editar === 'alumno') ? 'grid' : 'none'; ?>; grid-template-columns: 1fr 1fr; gap: 15px;">
                 <?php if ($modo_editar): ?>
                     <div class="grupo-campo">
-                        <label>Matrícula del Sistema (Automática)</label>
+                        <label>Matrícula del Sistema</label>
                         <input type="text" value="<?php echo htmlspecialchars($matricula); ?>" readonly style="background: #F1F5F9; color: #475569; font-weight: bold;">
                     </div>
                 <?php endif; ?>
                 <div class="grupo-campo">
-                    <label>Matrícula Control Escolar</label>
+                    <label>Matrícula</label>
                     <input type="text" name="Matricula_escolar" value="<?php echo htmlspecialchars($matricula_escolar); ?>" placeholder="Ej. 20260015 (Opcional)" maxlength="30">
                 </div>
                 <div class="grupo-campo">

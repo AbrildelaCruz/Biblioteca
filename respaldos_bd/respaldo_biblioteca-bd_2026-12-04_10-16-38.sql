@@ -1,11 +1,12 @@
 -- Respaldo Automatico de Base de Datos: biblioteca-bd
--- Fecha de generacion: 04/12/2026 08:32:29
+-- Fecha de generacion: 04/12/2026 10:16:38
 SET FOREIGN_KEY_CHECKS=0;
 
 DROP TABLE IF EXISTS `alumnos`;
 CREATE TABLE `alumnos` (
   `id_Alumnos` int(11) NOT NULL AUTO_INCREMENT,
   `Matricula` varchar(30) DEFAULT NULL,
+  `Matricula_escolar` varchar(30) DEFAULT NULL,
   `Nombre` varchar(100) NOT NULL,
   `Apellido_Paterno` varchar(100) NOT NULL DEFAULT '',
   `Apellido_Materno` varchar(100) NOT NULL DEFAULT '',
@@ -13,13 +14,21 @@ CREATE TABLE `alumnos` (
   `Familia` varchar(100) DEFAULT NULL,
   `Piso` varchar(20) DEFAULT NULL,
   `Grupo` varchar(20) DEFAULT NULL,
+  `Generacion` varchar(20) DEFAULT NULL,
   `Renovación` date DEFAULT NULL,
   PRIMARY KEY (`id_Alumnos`),
   UNIQUE KEY `Matricula` (`Matricula`)
-) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-INSERT INTO `alumnos` VALUES("13", "SUL-26-001", "Guadalupe", "Santos", "García", "Hna. Griseida", "Sta.Bernardita", "2", "502", NULL);
-INSERT INTO `alumnos` VALUES("14", "SUL-26-014", "Diana", "Sánchez", "García", "Hna. Rosario", "Sta.Adela", "3", "503", NULL);
+INSERT INTO `alumnos` VALUES("13", "SUL-26-001", NULL, "Guadalupe", "Santos", "García", "Hna. Griseida", "Sta.Bernardita", "2", "502", NULL, NULL);
+INSERT INTO `alumnos` VALUES("14", "SUL-26-014", NULL, "Diana", "Sánchez", "García", "Hna. Rosario", "Sta.Adela", "3", "503", NULL, NULL);
+INSERT INTO `alumnos` VALUES("15", "SUL-26-015", NULL, "Diana", "Yañez", "Becerril", "Hna. Rosario", "Sta.Adela", "3", "502", NULL, NULL);
+INSERT INTO `alumnos` VALUES("16", "SUL-26-016", NULL, "Melany Zoé", "Navarrete", "Martínez", "Hna. Alma", "Sta. Susana", "4", "502", NULL, NULL);
+INSERT INTO `alumnos` VALUES("17", "SUL-26-017", NULL, "Heidy", "Matínez", "Castellanos", "Hna. Griseida", "Sta.Bernardita", "2", "501", NULL, NULL);
+INSERT INTO `alumnos` VALUES("18", "SUL-26-018", NULL, "Abril", "de la Cruz", "Galindo", "Hna. Griseida", "Sta.Bernardita", "2", "501", NULL, NULL);
+INSERT INTO `alumnos` VALUES("19", "SUL-26-019", NULL, "Ailyn", "Escalante", "Cortés", "Hna. Cruz", "Sta.Magdalena", "5", "2°D", NULL, NULL);
+INSERT INTO `alumnos` VALUES("20", "SUL-26-020", NULL, "Karen Jaret", "Narciso", "Gonzales", "Hna.Roberta", "Sta.Amalia", "4", "3°I", NULL, NULL);
+INSERT INTO `alumnos` VALUES("21", "SUL-26-021", NULL, "Sarhaí", "Molina", "Santos", "Hna.Bruna", "Sta. Rebeca", "5", "202", NULL, NULL);
 
 DROP TABLE IF EXISTS `inventario`;
 CREATE TABLE `inventario` (
@@ -52,8 +61,8 @@ CREATE TABLE `libros` (
 
 INSERT INTO `libros` VALUES("1", "A ninguna de las tres", "Fernando calderon", "Novela y Narrativa", "\'Porrúa", "970-07-0221-9", "1972", "México", "Español", "22cm,b/n pág.159", "Romanticismo.-siglo XIX.-literatura mexicana", "5", "3", "3", "862.5/ C35");
 INSERT INTO `libros` VALUES("2", "Al faro", "Virginia Woolf", "Novela y Narrativa", "Porrúa", "970-07-1400-0", "1927", "Reino Unido", "Español", "22cm,b/n pág.228", "Modernismo.-siglo XX.-literatura modernista", "5", "4", "1", "823.91/ W66");
-INSERT INTO `libros` VALUES("3", "Al polo norte", "Emilio Salgari", "Aventuras y Juvenil", "Porrúa", "968-432-469-4", "1898", "Italia", "Español", "22cm,b/n pág.151", "Romanticismo.-siglo XIX.-literatura de aventuras", "5", "4", "1", NULL);
-INSERT INTO `libros` VALUES("4", "Alemania", "Enrique Heine", "Novela y Narrativa", "Porrúa", "968-452-469-2", "1991", "Alemania", "Español", "22cm,b/n pág.181", "Romanticismo.-siglo XIX.-literatura alemana", "10", "8", "2", "");
+INSERT INTO `libros` VALUES("3", "Al polo norte", "Emilio Salgari", "Aventuras y Juvenil", "Porrúa", "968-432-469-4", "1898", "Italia", "Español", "22cm,b/n pág.151", "Romanticismo.-siglo XIX.-literatura de aventuras", "5", "3", "2", NULL);
+INSERT INTO `libros` VALUES("4", "Alemania", "Enrique Heine", "Novela y Narrativa", "Porrúa", "968-452-469-2", "1991", "Alemania", "Español", "22cm,b/n pág.181", "Romanticismo.-siglo XIX.-literatura alemana", "10", "7", "3", "");
 INSERT INTO `libros` VALUES("6", "Almacén de antigüedades", "Carlos Dickens", "Novela y Narrativa", "Porrúa", "968-452-754-3", "1841", "Reino Unido", "Español", "22cm,b/n pág.351", "Realismo.-Siglo XIX.-literatura inglesa", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("7", "Amadis de Gaula", "Arturo Souto", "Novela y Narrativa", "Porrúa", "970-07-1563-9", "1508", "España", "Español", "22cm,b/n pág.307", "Edad Media.-siglos XIV y XV.-literatura española", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("8", "Amalia", "José Mármol", "Novela y Narrativa", "Porrúa", "970-07-1834-4", "1855", "Buenos Aires", "Español", "22cm,b/n pág.584", "Romanticismo.-siglo XIX.-literatura argentina", "5", "5", "0", NULL);
@@ -131,7 +140,7 @@ INSERT INTO `libros` VALUES("79", "El ingenioso hidalgo", "Alonso Fernández de 
 INSERT INTO `libros` VALUES("80", "El jorobado", "Paul Féval", "Novela y Narrativa", "Porrúa", "968-452-170-7", "1857", "Francia", "Español", "22cm,b/n pág.391", "Romanticismo.-siglo XIX.-literatura francesa", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("81", "El judío errante", "Eugenio Sue", "Novela y Narrativa", "Porrúa", "968-452-610-5", "1861", "Francia", "Español", "22cm,b/n pág.693", "Romanticismo.-siglo XIX.-literatura francesa", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("82", "El libro de las tierras vírgenes", "Rudyard Kipling", "Novela y Narrativa", "Porrúa", "970-07-1969-2", "1998", "Reino Unido", "Español", "22cm,b/n pág.229", "Realismo.-siglo XIX.-literatura británica", "5", "5", "0", NULL);
-INSERT INTO `libros` VALUES("83", "El lirio en el valle", "Honorato de Balzac", "Novela y Narrativa", "Porrúa", "970-07-2027-6", "1972", "Francia", "Español", "22cm,b/n pág.173", "Realismo.-siglo XIX.-literatura francesa", "5", "5", "0", NULL);
+INSERT INTO `libros` VALUES("83", "El lirio en el valle", "Honorato de Balzac", "Novela y Narrativa", "Porrúa", "970-07-2027-6", "1972", "Francia", "Español", "22cm,b/n pág.173", "Realismo.-siglo XIX.-literatura francesa", "5", "4", "1", NULL);
 INSERT INTO `libros` VALUES("84", "El llamado de la selva", "Jack London", "Novela y Narrativa", "Porrúa", "970-07-1873-5", "1614", "Estados Unidos", "Español", "22cm,b/n pág.199", "Realismo.-siglo XX.-literatura estadounidense", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("85", "El mar", "Jack London", "Novela y Narrativa", "Porrúa", "968-432-421-9", "1986", "Estados Unidos", "Español", "22cm,b/n pág.200", "Realismo.-siglo XX.-literatura estadounidense", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("86", "El mito de Sísifo", "Albert Camus", "Novela y Narrativa", "Porrúa", "970-07-1688-0", "1844", "Francia", "Español", "22cm,b/n pág.195", "Existencialismo.-siglo XX.-literatura francesa", "5", "5", "0", NULL);
@@ -144,7 +153,7 @@ INSERT INTO `libros` VALUES("92", "El periquillo sarniento", "José Joaquín Fer
 INSERT INTO `libros` VALUES("93", "El poder y la gloria", "Graham Greene", "Novela y Narrativa", "Porrúa", "970-07-1636-8", "1941", "Reino Unido", "Español", "22cm,b/n pág.174", "Realismo.-siglo XX.-literatura británica", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("94", "El príncipe idiota", "Fedor M. Dostoievski", "Novela y Narrativa", "Porrúa", "968-432-679-0", "1859", "Rusia", "Español", "22cm,b/n pág.193", "Realismo.-siglo XIX.-literatura rusa", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("95", "El príncipe idiota", "Paul Féval", "Novela y Narrativa", "Porrúa", "968-452-170-7", "1908", "Francia", "Español", "22cm,b/n pág.290", "Realismo.-siglo XIX.-literatura francesa", "5", "5", "0", NULL);
-INSERT INTO `libros` VALUES("96", "El principito", "Antoine de Saint-Exupéry", "Novela y Narrativa", "Porrúa", "970-07-2742-4", "1938", "Francia", "Español", "22cm,b/n pág.88", "Modernismo.-siglo XX.-literatura francesa", "5", "5", "0", NULL);
+INSERT INTO `libros` VALUES("96", "El principito", "Antoine de Saint-Exupéry", "Novela y Narrativa", "Porrúa", "970-07-2742-4", "1938", "Francia", "Español", "22cm,b/n pág.88", "Modernismo.-siglo XX.-literatura francesa", "5", "4", "1", NULL);
 INSERT INTO `libros` VALUES("97", "El ramayana", "Valmiki", "Novela y Narrativa", "Porrúa", "970-07-2033-x", "0", "India", "Español", "22cm,b/n pág.107", "Antigüedad.-siglo III.-literatura hindú", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("98", "El rey del mar", "Emilio Salgari", "Aventuras y Juvenil", "Porrúa", "970-07-1625-2", "1816", "Italia", "Español", "22cm,b/n pág.239", "Realismo.-siglo XIX.-literatura de aventuras", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("99", "El romanticismo", "Raimundo Lazo", "Novela y Narrativa", "Porrúa", "968-432-377-0", "1940", "Imperio Romano", "Español", "22cm,b/n pág.235", "Romántico.-siglo III d.C.-literatura latina", "5", "5", "0", NULL);
@@ -184,7 +193,7 @@ INSERT INTO `libros` VALUES("132", "Iliada", "Homero", "Novela y Narrativa", "Po
 INSERT INTO `libros` VALUES("133", "Infancia adolescencia juventud", "León Tolstoi", "Novela y Narrativa", "Porrúa", "968-432-817-5", "1971", "Rusia", "Español", "22cm,b/n pág.380", "Realismo.-siglo XIX.-literatura rusa", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("134", "Indagación de la literatura española", "Arqueles Vela", "Novela y Narrativa", "Porrúa", "970-07-1597-3", "1894", "México", "Español", "22cm,b/n pág.225", "Contemporánea.-siglo XX.-literatura mexicana", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("135", "Ivanhoe o el cruzado", "Walter Scott", "Novela y Narrativa", "Porrúa", "970-07-0137-4", "1877", "Escocia", "Español", "22cm,b/n pág.275", "Modernismo.-siglo XIX.-literatura cubana", "5", "5", "0", NULL);
-INSERT INTO `libros` VALUES("136", "Joyas de la amistad", "Anónimo", "Novela y Narrativa", "Porrúa", "970-07-077-4", "1965", "Francia", "Español", "22cm,b/n pág.376", "Romanticismo.-siglo XIX.-literatura francesa", "5", "5", "0", NULL);
+INSERT INTO `libros` VALUES("136", "Joyas de la amistad", "Anónimo", "Novela y Narrativa", "Porrúa", "970-07-077-4", "1965", "Francia", "Español", "22cm,b/n pág.376", "Romanticismo.-siglo XIX.-literatura francesa", "5", "4", "1", NULL);
 INSERT INTO `libros` VALUES("137", "Juanita la larga", "Juan Valera", "Novela y Narrativa", "Porrúa", "968-432-104-X", "1891", "España", "Español", "22cm,b/n pág.220", "Romanticismo.-siglo XIX.-Novela española", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("138", "Karaban", "Julio Verne", "Aventuras y Juvenil", "Porrúa", "968-452-272-X", "2001", "Francia", "Español", "22cm,b/n pág.251", "Realismo.-siglo XIX.-literatura francesa", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("139", "Libro del buen amor", "Arcipreste De Hita", "Novela y Narrativa", "Porrúa", "970-07-2143-4", "1852", "España", "Español", "22cm,b/n pág.397", "Edad Media.-siglo XIV.-literatura española", "5", "5", "0", NULL);
@@ -194,7 +203,7 @@ INSERT INTO `libros` VALUES("142", "La batalla de los arapiles", "Benito Pérez 
 INSERT INTO `libros` VALUES("143", "La bacante", "Guy de Maupassant", "Novela y Narrativa", "Porrúa", "970-07-2250-3", "1963", "Francia", "Español", "22cm,b/n pág.311", "Realismo.-siglo XIX.-literatura francesa", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("144", "La cabaña del tío tom", "Harriet Beecher Stowe", "Novela y Narrativa", "Porrúa", "970-07-1608-2", "1874", "Estados Unidos", "Español", "22cm,b/n pág.279", "Realismo.-siglo XIX.-literatura estadounidense", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("145", "La caída de un empire", "Emilio Salgari", "Aventuras y Juvenil", "Porrúa", "968-452-467-7", "1884", "Italia", "Español", "22cm,b/n pág.223", "Aventuras.-siglo XX.-literatura italiana", "5", "5", "0", NULL);
-INSERT INTO `libros` VALUES("146", "La ciudad de los milagros", "Emilio Salgari", "Aventuras y Juvenil", "Porrúa", "968-452-255-0", "1973", "Italia", "Español", "22cm,b/n pág.232", "Aventuras.-siglo XX.-literatura italiana", "5", "5", "0", NULL);
+INSERT INTO `libros` VALUES("146", "La ciudad de los milagros", "Emilio Salgari", "Aventuras y Juvenil", "Porrúa", "968-452-255-0", "1973", "Italia", "Español", "22cm,b/n pág.232", "Aventuras.-siglo XX.-literatura italiana", "5", "4", "1", NULL);
 INSERT INTO `libros` VALUES("147", "La campana de yuta", "Emilio Salgari", "Aventuras y Juvenil", "Porrúa", "968-452-255-0", "1968", "Italia", "Español", "22cm,b/n pág.228", "Aventuras.-siglo XX.-literatura italiana", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("148", "La carreta", "Enrique Amorim", "Novela y Narrativa", "Porrúa", "968-432-027-4", "1999", "Uruguay", "Español", "22cm,b/n pág.332", "Realismo.-siglo XX.-literatura uruguaya", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("149", "La cazadora de cabelleras", "Emilio Salgari", "Aventuras y Juvenil", "Porrúa", "968-452-277-0", "1875", "Italia", "Español", "22cm,b/n pág.255", "Romanticismo.-siglo XIX.-literatura italiana", "5", "5", "0", NULL);
@@ -242,7 +251,7 @@ INSERT INTO `libros` VALUES("190", "Las once comedias", "Aristófanes", "Teatro 
 INSERT INTO `libros` VALUES("191", "Las siete tragedias", "Sófocles", "Teatro y Dramaturgia", "Porrúa", "970-07-1780-3", "1971", "España/México", "Español", "22cm,b/n pág.222", "Antigüedad.-siglo V d.C.-literatura griega", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("192", "Lázaro de Tormes", "Anónimo", "Novela y Narrativa", "Porrúa", "970-07-0033-X", "1872", "España", "Español", "22cm,b/n pág.190", "Renacimiento.-siglo XVI.-literatura española", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("193", "Lecciones Preliminares de filosofía", "Manuel García Morente", "Filosofía y Ciencia", "Porrúa", "968-432-241-0", "1993", "España", "Español", "22cm,b/n pág.302", "Neoclasicismo.-siglo XX.-Filosofía", "5", "5", "0", NULL);
-INSERT INTO `libros` VALUES("194", "Lectura para mujeres", "Gabriela Mistral", "Novela y Narrativa", "Porrúa", "968-432-537-1", "1985", "México", "Español", "22cm,b/n pág.255", "Modernismo.-siglo XX.-literatura mexicana", "5", "5", "0", NULL);
+INSERT INTO `libros` VALUES("194", "Lectura para mujeres", "Gabriela Mistral", "Novela y Narrativa", "Porrúa", "968-432-537-1", "1985", "México", "Español", "22cm,b/n pág.255", "Modernismo.-siglo XX.-literatura mexicana", "5", "4", "1", NULL);
 INSERT INTO `libros` VALUES("195", "Lecturas Españolas", "Azorín", "Novela y Narrativa", "Porrúa", "970-07-1568-X", "1972", "España", "Español", "22cm,b/n pág.297", "siglo XX.-literatura española", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("196", "Leyendas Históricas", "Juan de Dios Peza", "Cuento y Relato", "Porrúa", "970-07-1032-4", "1970", "México", "Español", "22cm,b/n pág.242", "Modernismo.-siglo XIX.-literatura mexicana", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("197", "Los amotinados de la bounty", "Julio Verne", "Aventuras y Juvenil", "Porrúa", "968-452-252-2", "1985", "Francia", "Español", "22cm,b/n pág.267", "Realismo.-siglo XIX.-literatura francesa", "5", "5", "0", NULL);
@@ -331,7 +340,7 @@ INSERT INTO `libros` VALUES("279", "Tu eres la paz", "Gregorio Martinez sierra",
 INSERT INTO `libros` VALUES("280", "Viajes de colón", "Martín Fernandes de Navarrete", "Historia y Biografía", "Porrua", "968-452-189-8", "1984", "España", "Español", "22cm,b/n, pág.351", "Historiografía.- siglo XIX.- Literatura medieval XIX", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("281", "Viajes de gulliver", "Jonathan Swift", "Historia y Biografía", "Porrua", "970-07-1609-0", "1830", "Irlanda", "Español", "22cm,b/n pág.219", "Neoclasicismo.-siglo XVIII.-literatura irlandesa", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("282", "Vida de Marcos de Obregon", "Vicente Espinel", "Novela y Narrativa", "Porrúa", "978-970-07-0232-2", "1869", "España", "Español", "22cm,B/N,Pag.245", "Realismo.-siglo XIX.-literatura española", "5", "5", "0", NULL);
-INSERT INTO `libros` VALUES("283", "Vida del buscón", "Lazarillo de Tormes", "Novela y Narrativa", "Porrua", "970-07-0033-x", "1972", "España", "Español", "22cm,b/n, pág.190", "Barroco.- siglo XVI.- Literatura española", "5", "5", "0", NULL);
+INSERT INTO `libros` VALUES("283", "Vida del buscón", "Lazarillo de Tormes", "Novela y Narrativa", "Porrua", "970-07-0033-x", "1972", "España", "Español", "22cm,b/n, pág.190", "Barroco.- siglo XVI.- Literatura española", "5", "4", "1", NULL);
 INSERT INTO `libros` VALUES("284", "Voces de Oriente", "S/A", "Novela y Narrativa", "Porrua", "968-432-802-8", "1929", "España", "Español", "22cm,b/n, pág.195", "Humanismo.- siglo XX.-Literatura mexicana", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("285", "Yolanda", "Emilio Salgari", "Aventuras y Juvenil", "Porrúa", "970-07-2264-3", "1835", "Italia", "Español", "22cm,B/N,pag. 171", "Romanticismo.-siglo XVII.-Novela de aventuras, Piratas", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("286", "La fontana de oro", "Benito Perez Galdos", "Novela y Narrativa", "Porrúa", "968-432-810-9", "1970", "España", "Español", "22cm,B/N,pag.248", NULL, "5", "5", "0", NULL);
@@ -343,7 +352,7 @@ INSERT INTO `libros` VALUES("291", "La vuelta de los muertos", "Vicente Riva Pal
 INSERT INTO `libros` VALUES("292", "Leyendas Historicas Mexicanas y otros relatos", "Heriberto Frias", "Cuento y Relato", "Porrúa", "968-452-971-6", "1834", "Mexico", "Español", "22cm,B/N,pag.420", NULL, "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("293", "Don Juan Tenorio y El puñal del godo", "Jose Zorrilla", "Teatro y Dramaturgia", "Porrúa", "970-07-2665-8", "1984", "España", "Español", "22cm,B/N,pag.144", "Romanticismo.-siglo XlX .-Literatura española", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("294", "Keraban el testarudo", "Julio Verne", "Aventuras y Juvenil", "Porrúa", "968-452-272-x", "1493", "Francia", "Español", "22cm,B/N,pag.251", NULL, "5", "5", "0", NULL);
-INSERT INTO `libros` VALUES("295", "Alicia en el pais de las maravillas (Ej. 2)", "Lewis Carroll", "Novela y Narrativa", "Porrúa", "970-07-6752-4", "1926", "Reino Unido", "Español", "22cm,B/N,pag.235", NULL, "5", "4", "1", NULL);
+INSERT INTO `libros` VALUES("295", "Alicia en el pais de las maravillas (Ej. 2)", "Lewis Carroll", "Novela y Narrativa", "Porrúa", "970-07-6752-4", "1926", "Reino Unido", "Español", "22cm,B/N,pag.235", NULL, "5", "3", "2", NULL);
 INSERT INTO `libros` VALUES("296", "Almacen de antigüedades", "Carlos Dickens", "Novela y Narrativa", "Porrúa", "968-452-754-3", "1893", "Reino Unido", "Español", "22cm,B/N,pag.357", NULL, "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("297", "Graziella", "Alfonso de Lamartine", "Novela y Narrativa", "Porrúa", "968-432-610-6", "1889", "Francia", "Español", "22cm,B/N,pag.184", NULL, "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("298", "Comedias", "Moliere", "Teatro y Dramaturgia", "Porrúa", "968-432-206-2", "1967", "Francia", "Español", "22cm,B/N,pag.161", NULL, "5", "5", "0", NULL);
@@ -353,7 +362,7 @@ INSERT INTO `libros` VALUES("301", "EL ultimo verano de Klingsor", "Hermann Hess
 INSERT INTO `libros` VALUES("302", "20 poemas de amor y una canción desesperada", "Pablo Neruda", "Poesía", "Porrúa", "970-07-1752-6", "0", "Chile", "Español", "22cm,B/N,pag.160", "Posmodernismo.-siglo XX.-literatura hispanoamericana", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("303", "Jerusalen liberada", "Torcuato Tasso", "Novela y Narrativa", "Porrúa", "970-07-2526-X", "0", "Italia", "Español", "22cm,B/N,pag.320", "Renacimiento.-siglo XVI.-literatura italiana", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("304", "Veinte mil leguas de viaje submarino", "Julio Verne", "Aventuras y Juvenil", "Porrúa", "970-07-2416-0", "0", "Francia", "Español", "22cm,B/N,pag.351", "Realismo.-siglo XIX.-literatura francesa", "5", "5", "0", NULL);
-INSERT INTO `libros` VALUES("305", "El extranjero", "Albert Camus", "Novela y Narrativa", "Grupo Editorial Planeta", "978-607-07-3854-8", "2019", "Argentina", "Español", "En buen estado", "fqwf", "4", "4", "0", "28751");
+INSERT INTO `libros` VALUES("305", "El extranjero", "Albert Camus", "Novela y Narrativa", "Grupo Editorial Planeta", "978-607-07-3854-8", "2019", "Argentina", "Español", "En buen estado", "fqwf", "4", "3", "1", "28751");
 INSERT INTO `libros` VALUES("306", "El extranjero", "Albert Camus", "Novela y Narrativa", "Grupo Editorial Planeta", "978-607-07-3854-8", "2019", "Argentina", "Español", "En buen estado", "fqwf", "5", "5", "0", "28751");
 
 DROP TABLE IF EXISTS `prestamos`;
@@ -373,10 +382,21 @@ CREATE TABLE `prestamos` (
   KEY `id_alumnos` (`id_alumnos`),
   KEY `id_profesores` (`id_profesores`),
   KEY `id_libros` (`id_libro`)
-) ENGINE=InnoDB AUTO_INCREMENT=38 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=49 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 INSERT INTO `prestamos` VALUES("36", "13", NULL, "4", "1", "Prestado", "2026-12-03", "2026-12-12", NULL, NULL, "0");
 INSERT INTO `prestamos` VALUES("37", NULL, "40", "9", "1", "Apartado", "2026-12-03", "2026-12-05", NULL, NULL, "0");
+INSERT INTO `prestamos` VALUES("38", "14", NULL, "295", "1", "Prestado", "2026-12-04", "2026-12-13", NULL, NULL, "0");
+INSERT INTO `prestamos` VALUES("39", NULL, "41", "3", "1", "Apartado", "2026-12-04", "2026-12-06", NULL, NULL, "0");
+INSERT INTO `prestamos` VALUES("40", "15", NULL, "136", "1", "Prestado", "2026-12-04", "2026-12-13", NULL, NULL, "0");
+INSERT INTO `prestamos` VALUES("41", "16", NULL, "146", "1", "Prestado", "2026-12-04", "2026-12-13", NULL, NULL, "0");
+INSERT INTO `prestamos` VALUES("42", "17", NULL, "96", "1", "Prestado", "2026-12-04", "2026-12-13", NULL, NULL, "0");
+INSERT INTO `prestamos` VALUES("43", "18", NULL, "283", "1", "Prestado", "2026-12-04", "2026-12-13", NULL, NULL, "0");
+INSERT INTO `prestamos` VALUES("44", NULL, "42", "4", "1", "Prestado", "2026-12-04", "2026-12-13", NULL, NULL, "0");
+INSERT INTO `prestamos` VALUES("45", "19", NULL, "194", "1", "Prestado", "2026-12-04", "2026-12-13", NULL, NULL, "0");
+INSERT INTO `prestamos` VALUES("46", NULL, "43", "305", "1", "Prestado", "2026-12-04", "2026-12-13", NULL, NULL, "0");
+INSERT INTO `prestamos` VALUES("47", "14", NULL, "83", "1", "Prestado", "2026-12-04", "2026-12-13", NULL, NULL, "0");
+INSERT INTO `prestamos` VALUES("48", "20", NULL, "302", "1", "Prestado", "2026-12-04", "2026-12-25", "2026-12-04", "Excelente", "2");
 
 DROP TABLE IF EXISTS `profesores`;
 CREATE TABLE `profesores` (
@@ -388,8 +408,11 @@ CREATE TABLE `profesores` (
   `Materia` varchar(100) DEFAULT NULL,
   PRIMARY KEY (`id_profesores`),
   UNIQUE KEY `Matricula` (`Matricula`)
-) ENGINE=InnoDB AUTO_INCREMENT=41 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=44 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 INSERT INTO `profesores` VALUES("40", "DOC-26-001", "Adrián Isaac", "Escalante", "Tellez", "Informática, Contabilidad y Electrónica");
+INSERT INTO `profesores` VALUES("41", "DOC-26-041", "Aline Guadalupe", "Cortés", "Cabrera", "Informática, Contabilidad y Electrónica");
+INSERT INTO `profesores` VALUES("42", "DOC-26-042", "Luis", "Demetrio", "Vergaras", "Idiomas");
+INSERT INTO `profesores` VALUES("43", "DOC-26-043", "Martha Leticia", "Figueroa", "Figueroa", "Lengua y Comunicación");
 
 SET FOREIGN_KEY_CHECKS=1;
