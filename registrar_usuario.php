@@ -212,7 +212,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $materia = is_array($materias_arr) ? implode(', ', $materias_arr) : trim($materias_arr);
 
         if ($materia === '') {
-            if ($materia === '') {
             $_SESSION['mensaje'] = "⚠️ Selecciona al menos una Academia para el docente.";
             $_SESSION['tipoMensaje'] = "error";
             header("Location: registrar_usuario.php");
