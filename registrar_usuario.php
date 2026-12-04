@@ -388,9 +388,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <?php endforeach; ?>
                 </div>
             </div>
-             </div>
-            </div>
-
             <button type="submit" class="boton-guardar" style="width: 100%; margin-top: 10px;">
                 <?php echo $modo_editar ? 'Actualizar Usuario' : 'Guardar Usuario'; ?>
             </button>

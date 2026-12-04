@@ -70,6 +70,10 @@ $categorias_disponibles = [
                 $cat_libro = $libro['Categoria'] ?? 'Novela y Narrativa';
             ?>
             <div class="tarjeta-libro" data-categoria="<?php echo htmlspecialchars($cat_libro); ?>">
+                <div class="tarjeta-libro" data-categoria="<?php echo htmlspecialchars($cat_libro); ?>">
+    <img src="logobiblioteca.png" alt="Logo Villa de los Niños" class="logo-tarjeta">
+
+    <div class="info-libro-completa">
                 <div class="info-libro-completa">
                     <span class="etiqueta-cat-tarjeta">
                         <?php echo htmlspecialchars($cat_libro); ?>
