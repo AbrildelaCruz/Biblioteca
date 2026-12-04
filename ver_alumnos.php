@@ -15,7 +15,7 @@ require_once 'conexion.php';
     <link rel="stylesheet" href="style.css?v=<?php echo time(); ?>">
     <link rel="icon" type="image/png" href="logobiblioteca.png">
 </head>
-<body class="body2">
+<body class="body2 fondo-biblioteca3">
 
     <h2 style="text-align: center; color: #0F4C81; margin-top: 30px;">👥 Alumnos Registrados en el Sistema</h2>
 

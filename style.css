@@ -1794,6 +1794,38 @@ body.pagina-registro::before {
     background: url('biblioteca.jpeg') center center / cover no-repeat;
 }
 
+/* Fondo exclusivo del formulario de registro de usuarios */
+body.registrar-usuario {
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+}
+
+body.registrar-usuario::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url('biblioteca3.jpeg') center center / cover no-repeat;
+}
+
+/* Fondo biblioteca3 para los listados de alumnos y profesores */
+body.fondo-biblioteca3 {
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+}
+
+body.fondo-biblioteca3::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url('biblioteca3.jpeg') center center / cover no-repeat;
+}
+
 .barra-filtro-grupo-inline {
     display: flex;
     justify-content: space-between;

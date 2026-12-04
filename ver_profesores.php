@@ -34,7 +34,7 @@ $resultado = $stmt->get_result();
     <link rel="stylesheet" href="style.css?v=<?php echo time(); ?>">
     <link rel="icon" type="image/png" href="logobiblioteca.png">
 </head>
-<body class="body2">
+<body class="body2 fondo-biblioteca3">
 
     <?php if ($mensaje !== ''): ?>
         <div class="alerta <?php echo $tipoMensaje; ?>"
