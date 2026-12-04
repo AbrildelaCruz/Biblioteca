@@ -34,6 +34,7 @@ $grado_filtro = trim($_GET['grado'] ?? '');
 if (!in_array($grado_filtro, ['', '1', '2', '3', '4', '5'], true)) {
     $grado_filtro = '';
 }
+$gen_filtro = trim($_GET['gen'] ?? '');
 
 $meses_nombres = [
     1 => 'Enero', 2 => 'Febrero', 3 => 'Marzo', 4 => 'Abril',
@@ -76,17 +77,18 @@ function obtenerGradoVilla($grupo) {
 }
 
 $ciclo_base = ((int)date('n') >= 8) ? $anio_actual : ($anio_actual - 1);
+
 $grados_villa = [
-    '1' => ['titulo' => '1° Grado', 'nivel' => 'Secundaria', 'gen' => ($ciclo_base - 1989) - 1],
-    '2' => ['titulo' => '2° Grado', 'nivel' => 'Secundaria', 'gen' => ($ciclo_base - 1989) - 2],
-    '3' => ['titulo' => '3° Grado', 'nivel' => 'Secundaria', 'gen' => ($ciclo_base - 1989) - 3],
-    '4' => ['titulo' => '4° Grado', 'nivel' => 'Bachillerato', 'gen' => ($ciclo_base - 1989) - 4],
-    '5' => ['titulo' => '5° Grado', 'nivel' => 'Bachillerato', 'gen' => ($ciclo_base - 1989) - 5],
+    '1' => ['titulo' => '1° Grado', 'nivel' => 'Secundaria'],
+    '2' => ['titulo' => '2° Grado', 'nivel' => 'Secundaria'],
+    '3' => ['titulo' => '3° Grado', 'nivel' => 'Secundaria'],
+    '4' => ['titulo' => '4° Grado', 'nivel' => 'Bachillerato'],
+    '5' => ['titulo' => '5° Grado', 'nivel' => 'Bachillerato'],
 ];
 
 if ($vista === 'general') {
     $res_top_alumnas = $conexion->query("SELECT 
-        IFNULL(a.Matricula, 'S/M') AS matricula,
+        COALESCE(NULLIF(TRIM(a.Matricula_escolar), ''), a.Matricula, 'S/M') AS matricula,
         TRIM(CONCAT_WS(' ', a.Nombre, a.Apellido_Paterno, a.Apellido_Materno)) AS nombre,
         IFNULL(NULLIF(a.Grupo, ''), '-') AS grupo,
         COUNT(p.id_prestamo) AS total_libros
@@ -124,7 +126,7 @@ if ($vista === 'general') {
     $res_gr = $conexion->query("SELECT 
         COALESCE(NULLIF(TRIM(a.Grupo), ''), 'Sin Grupo') AS grupo,
         IFNULL(NULLIF(TRIM(a.Piso), ''), '-') AS piso,
-        IFNULL(a.Matricula, 'S/M') AS matricula,
+        COALESCE(NULLIF(TRIM(a.Matricula_escolar), ''), a.Matricula, 'S/M') AS matricula,
         TRIM(CONCAT_WS(' ', a.Nombre, a.Apellido_Paterno, a.Apellido_Materno)) AS nombre,
         IFNULL(NULLIF(TRIM(a.Familia), ''), '-') AS familia,
         COUNT(p.id_prestamo) AS total_libros,
@@ -153,35 +155,46 @@ if ($vista === 'general') {
     }
 
 } else {
-    $res_gen = $conexion->query("SELECT 
-        COALESCE(NULLIF(TRIM(a.Grupo), ''), 'Sin Grupo') AS grupo,
-        IFNULL(a.Matricula, 'S/M') AS matricula,
-        TRIM(CONCAT_WS(' ', a.Nombre, a.Apellido_Paterno, a.Apellido_Materno)) AS nombre,
-        COUNT(p.id_prestamo) AS total_libros,
-        SUM(CASE WHEN p.fecha_devolucion_real IS NOT NULL AND IFNULL(p.estado_libro, '') != 'Perdido' THEN 1 ELSE 0 END) AS devueltos
-        FROM alumnos a
-        INNER JOIN prestamos p ON a.id_Alumnos = p.id_alumnos
-        WHERE 1=1 $filtro_where
-        GROUP BY a.id_Alumnos
-        ORDER BY total_libros DESC, nombre ASC");
+    // VISTA GENERACIONES: Conectada directamente a la columna a.Generacion de alumnos
+    $lista_generaciones = [];
+    $res_gens = $conexion->query("SELECT DISTINCT TRIM(Generacion) AS gen FROM alumnos WHERE Generacion IS NOT NULL AND TRIM(Generacion) != '' ORDER BY CAST(TRIM(Generacion) AS UNSIGNED) DESC, gen DESC");
+    if ($res_gens) {
+        while ($rg = $res_gens->fetch_assoc()) {
+            $lista_generaciones[] = $rg['gen'];
+        }
+    }
 
     $generaciones_ranking = [];
-    foreach ($grados_villa as $num_g => $info_g) {
-        $generaciones_ranking[$num_g] = [
-            'gen' => $info_g['gen'],
-            'titulo' => $info_g['titulo'],
-            'nivel' => $info_g['nivel'],
+    foreach ($lista_generaciones as $g_item) {
+        if ($gen_filtro !== '' && $gen_filtro !== $g_item) {
+            continue;
+        }
+        $generaciones_ranking[$g_item] = [
+            'gen' => $g_item,
             'total_prestamos' => 0,
             'alumnas' => []
         ];
     }
 
+    $res_gen = $conexion->query("SELECT 
+        TRIM(a.Generacion) AS generacion,
+        COALESCE(NULLIF(TRIM(a.Grupo), ''), 'Sin Grupo') AS grupo,
+        COALESCE(NULLIF(TRIM(a.Matricula_escolar), ''), a.Matricula, 'S/M') AS matricula,
+        TRIM(CONCAT_WS(' ', a.Nombre, a.Apellido_Paterno, a.Apellido_Materno)) AS nombre,
+        COUNT(p.id_prestamo) AS total_libros,
+        SUM(CASE WHEN p.fecha_devolucion_real IS NOT NULL AND IFNULL(p.estado_libro, '') != 'Perdido' THEN 1 ELSE 0 END) AS devueltos
+        FROM alumnos a
+        INNER JOIN prestamos p ON a.id_Alumnos = p.id_alumnos
+        WHERE a.Generacion IS NOT NULL AND TRIM(a.Generacion) != '' $filtro_where
+        GROUP BY a.id_Alumnos
+        ORDER BY total_libros DESC, nombre ASC");
+
     if ($res_gen) {
         while ($f = $res_gen->fetch_assoc()) {
-            $g_num = obtenerGradoVilla($f['grupo']);
-            if ($g_num !== '' && isset($generaciones_ranking[$g_num])) {
-                $generaciones_ranking[$g_num]['total_prestamos'] += (int)$f['total_libros'];
-                $generaciones_ranking[$g_num]['alumnas'][] = $f;
+            $g_val = $f['generacion'];
+            if (isset($generaciones_ranking[$g_val])) {
+                $generaciones_ranking[$g_val]['total_prestamos'] += (int)$f['total_libros'];
+                $generaciones_ranking[$g_val]['alumnas'][] = $f;
             }
         }
     }
@@ -203,22 +216,23 @@ if ($vista === 'general') {
         <div class="barra-superior-est">
             <div>
                 <h2 class="titulo-estadisticas">📊 Estadísticas de Lectura</h2>
-                <p class="subtitulo-estadisticas">Periodo: <strong><?php echo $titulo_periodo; ?></strong> • Biblioteca Sullivan</p>
+                <p class="subtitulo-estadisticas">Periodo: <strong><?php echo $titulo_periodo; ?></strong> • Ciclo <?php echo $ciclo_base . '-' . ($ciclo_base + 1); ?> • Biblioteca Sullivan</p>
             </div>
 
             <div class="tabs-vista-est">
                 <a href="estadisticas.php?vista=general&anio=<?php echo $anio_filtro; ?>&mes=<?php echo $mes_filtro; ?>" class="btn-vista-est <?php echo $vista === 'general' ? 'activo' : ''; ?>">📊 General</a>
-                <a href="estadisticas.php?vista=grupos&anio=<?php echo $anio_filtro; ?>&mes=<?php echo $mes_filtro; ?>" class="btn-vista-est <?php echo $vista === 'grupos' ? 'activo' : ''; ?>">🏫 Grupos</a>
+                 <a href="estadisticas.php?vista=grupos&anio=<?php echo $anio_filtro; ?>&mes=<?php echo $mes_filtro; ?>" class="btn-vista-est <?php echo $vista === 'grupos' ? 'activo' : ''; ?>">🏫 Grupos</a>
                 <a href="estadisticas.php?vista=generaciones&anio=<?php echo $anio_filtro; ?>&mes=<?php echo $mes_filtro; ?>" class="btn-vista-est <?php echo $vista === 'generaciones' ? 'activo' : ''; ?>">🎖️ Generaciones</a>
             </div>
 
             <div class="filtros-periodo">
-                <a href="estadisticas.php?vista=<?php echo $vista; ?>&grado=<?php echo urlencode($grado_filtro); ?>&grupo=<?php echo urlencode($grupo_filtro); ?>" class="btn-periodo <?php echo $periodo === 'todo' ? 'activo' : ''; ?>">📂 Todo</a>
+                <a href="estadisticas.php?vista=<?php echo $vista; ?>&grado=<?php echo urlencode($grado_filtro); ?>&grupo=<?php echo urlencode($grupo_filtro); ?>&gen=<?php echo urlencode($gen_filtro); ?>" class="btn-periodo <?php echo $periodo === 'todo' ? 'activo' : ''; ?>">📂 Todo</a>
 
                 <form method="GET" action="estadisticas.php" class="filtros-periodo">
                     <input type="hidden" name="vista" value="<?php echo htmlspecialchars($vista); ?>">
                     <input type="hidden" name="grado" value="<?php echo htmlspecialchars($grado_filtro); ?>">
                     <input type="hidden" name="grupo" value="<?php echo htmlspecialchars($grupo_filtro); ?>">
+                    <input type="hidden" name="gen" value="<?php echo htmlspecialchars($gen_filtro); ?>">
 
                     <select name="anio" class="select-grupo-est" onchange="this.form.submit()">
                         <option value="0">📆 Todos los años</option>
@@ -370,7 +384,7 @@ if ($vista === 'general') {
                                 </div>
                             </div>
 
-                            <div class="tabla-responsiva">
+                            <div class="tabla-responsiva-mini">
                                 <table class="tabla-mini">
                                     <thead>
                                         <tr>
@@ -383,7 +397,7 @@ if ($vista === 'general') {
                                             <th class="centrado">Devueltos</th>
                                             <th class="centrado">Activos</th>
                                         </tr>
-                                         </thead>
+                                    </thead>
                                     <tbody>
                                         <?php
                                         $pos = 1;
@@ -415,56 +429,74 @@ if ($vista === 'general') {
 
         <?php else: ?>
 
-            <div class="grid-tarjetas-grupos">
-                <?php foreach ($generaciones_ranking as $num_g => $info_gen): ?>
-                    <div class="tarjeta-grupo-est">
-                        <div class="encabezado-grupo-est">
-                            <div>
-                                <h3 class="titulo-grupo-est">🎖️ Generación <?php echo $info_gen['gen']; ?></h3>
-                                <span class="sub-grupo-est"><?php echo $info_gen['titulo'] . ' • ' . $info_gen['nivel']; ?></span>
-                            </div>
-                            <div class="resumen-badges-grupo">
-                                <span class="badge-grupo-total">📚 <?php echo $info_gen['total_prestamos']; ?> libros</span>
-                            </div>
-                        </div>
-
-                        <div class="tabla-responsiva">
-                            <table class="tabla-mini">
-                                <thead>
-                                    <tr>
-                                        <th class="centrado">Lugar</th>
-                                        <th>Matrícula</th>
-                                        <th>Alumna</th>
-                                        <th>Grupo</th>
-                                        <th class="centrado">Total</th>
-                                        <th class="centrado">Devueltos</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <?php if (!empty($info_gen['alumnas'])):
-                                        $pos = 1;
-                                        $medallas = [1 => '🥇 1°', 2 => '🥈 2°', 3 => '🥉 3°'];
-                                        foreach (array_slice($info_gen['alumnas'], 0, 5) as $al):
-                                            $icono_pos = $medallas[$pos] ?? ($pos . '°');
-                                    ?>
-                                        <tr>
-                                            <td class="medalla"><?php echo $icono_pos; ?></td>
-                                            <td><small class="matricula-est"><?php echo htmlspecialchars($al['matricula']); ?></small></td>
-                                            <td><strong><?php echo htmlspecialchars($al['nombre']); ?></strong></td>
-                                            <td><?php echo htmlspecialchars($al['grupo']); ?></td>
-                                            <td class="centrado"><span class="badge-total-lecturas"><?php echo (int)$al['total_libros']; ?> libros</span></td>
-                                            <td class="centrado texto-devuelto-est"><?php echo (int)$al['devueltos']; ?></td>
-                                        </tr>
-                                    <?php $pos++; endforeach;
-                                    else: ?>
-                                        <tr><td colspan="6" class="texto-vacio-est">Sin lecturas registradas en esta generación.</td></tr>
-                                    <?php endif; ?>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+            <div class="barra-grados-est">
+                <a href="estadisticas.php?vista=generaciones&anio=<?php echo $anio_filtro; ?>&mes=<?php echo $mes_filtro; ?>"
+                   class="ficha-grado-est <?php echo $gen_filtro === '' ? 'activa' : ''; ?>">
+                    🎖️ Todas las Generaciones
+                </a>
+                <?php foreach ($lista_generaciones as $g_op): ?>
+                    <a href="estadisticas.php?vista=generaciones&anio=<?php echo $anio_filtro; ?>&mes=<?php echo $mes_filtro; ?>&gen=<?php echo urlencode($g_op); ?>"
+                       class="ficha-grado-est <?php echo $gen_filtro === $g_op ? 'activa' : ''; ?>">
+                        🎖️ Gen. <?php echo htmlspecialchars($g_op); ?>
+                    </a>
                 <?php endforeach; ?>
             </div>
+
+            <?php if (!empty($generaciones_ranking)): ?>
+                <div class="grid-tarjetas-grupos">
+                    <?php foreach ($generaciones_ranking as $info_gen): ?>
+                        <div class="tarjeta-grupo-est">
+                            <div class="encabezado-grupo-est">
+                                <div>
+                                    <h3 class="titulo-grupo-est">🎖️ Generación <?php echo htmlspecialchars($info_gen['gen']); ?></h3>
+                                    <span class="sub-grupo-est">Ranking de lecturas registradas</span>
+                                </div>
+                                <div class="resumen-badges-grupo">
+                                    <span class="badge-grupo-total">📚 <?php echo $info_gen['total_prestamos']; ?> libros</span>
+                                </div>
+                            </div>
+
+                            <div class="tabla-responsiva-mini">
+                                <table class="tabla-mini">
+                                    <thead>
+                                        <tr>
+                                            <th class="centrado">Lugar</th>
+                                            <th>Matrícula</th>
+                                            <th>Alumna</th>
+                                            <th>Grupo</th>
+                                            <th class="centrado">Total</th>
+                                            <th class="centrado">Devueltos</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php if (!empty($info_gen['alumnas'])):
+                                            $pos = 1;
+                                            $medallas = [1 => '🥇 1°', 2 => '🥈 2°', 3 => '🥉 3°'];
+                                            $limite = ($gen_filtro !== '') ? 15 : 5;
+                                            foreach (array_slice($info_gen['alumnas'], 0, $limite) as $al):
+                                                $icono_pos = $medallas[$pos] ?? ($pos . '°');
+                                        ?>
+                                            <tr>
+                                                <td class="medalla"><?php echo $icono_pos; ?></td>
+                                                <td><small class="matricula-est"><?php echo htmlspecialchars($al['matricula']); ?></small></td>
+                                                <td><strong><?php echo htmlspecialchars($al['nombre']); ?></strong></td>
+                                                <td><?php echo htmlspecialchars($al['grupo']); ?></td>
+                                                <td class="centrado"><span class="badge-total-lecturas"><?php echo (int)$al['total_libros']; ?> libros</span></td>
+                                                <td class="centrado texto-devuelto-est"><?php echo (int)$al['devueltos']; ?></td>
+                                            </tr>
+                                        <?php $pos++; endforeach;
+                                        else: ?>
+                                            <tr><td colspan="6" class="texto-vacio-est">Sin lecturas registradas en esta generación.</td></tr>
+                                        <?php endif; ?>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php else: ?>
+                <div class="panel-ranking"><p class="texto-vacio-est">Aún no hay alumnas registradas con número de Generación asignado.</p></div>
+            <?php endif; ?>
 
         <?php endif; ?>
 

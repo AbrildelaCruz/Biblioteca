@@ -1761,8 +1761,21 @@ body.body2::-webkit-scrollbar-thumb:hover {
 
 /* Fondo exclusivo del catálogo interactivo */
 body.scroll-catalogo {
-    background: linear-gradient(rgba(12, 24, 38, 0.38), rgba(12, 24, 38, 0.38)),
-        url('biblioteca4.jpeg') center / cover fixed no-repeat !important;
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+}
+
+body.scroll-catalogo::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url('biblioteca4.jpeg');
+    background-position: center center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
 }
 
 .barra-filtro-grupo-inline {
