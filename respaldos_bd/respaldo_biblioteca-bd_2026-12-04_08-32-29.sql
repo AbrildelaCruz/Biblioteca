@@ -1,5 +1,5 @@
 -- Respaldo Automatico de Base de Datos: biblioteca-bd
--- Fecha de generacion: 01/12/2026 08:19:02
+-- Fecha de generacion: 04/12/2026 08:32:29
 SET FOREIGN_KEY_CHECKS=0;
 
 DROP TABLE IF EXISTS `alumnos`;
@@ -16,19 +16,10 @@ CREATE TABLE `alumnos` (
   `Renovación` date DEFAULT NULL,
   PRIMARY KEY (`id_Alumnos`),
   UNIQUE KEY `Matricula` (`Matricula`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-INSERT INTO `alumnos` VALUES("1", "SUL-26-001", "Itzel", "Matínez", "López", "Hna. Rosario", "Sta. Adela", "3", "502", NULL);
-INSERT INTO `alumnos` VALUES("2", "SUL-26-002", "Abril de la Cruz", "", "", "Hna. Griseida", "Sta. Bernardita", "2", "501", NULL);
-INSERT INTO `alumnos` VALUES("3", "SUL-26-003", "Heidy Vanessa", "", "", "Hna. Griseida", "Sta. Bernardita", "2", "501", NULL);
-INSERT INTO `alumnos` VALUES("4", "SUL-26-004", "Sara", "", "", "Hna. Aneli", "Sta. Mónica", "5", "1°Q", NULL);
-INSERT INTO `alumnos` VALUES("5", "SUL-26-005", "Alexa Merino", "", "", "Hna. Lucia", "Sta. Mariana", "6", "202", NULL);
-INSERT INTO `alumnos` VALUES("7", "SUL-26-007", "Maria del Pilar", "", "", "Hna. Rosa", "Sta. Emili", "6", "1°A", NULL);
-INSERT INTO `alumnos` VALUES("8", "SUL-26-008", "Aslinn", "Alejo", "Santos", "Hna.Alma", "Sta. Natalia", "4", "501", NULL);
-INSERT INTO `alumnos` VALUES("9", "SUL-26-009", "Rubi", "Cocotle", "Rodriguez", "Hna. Griseida", "Sta. Bernardita", "2", "501", NULL);
-INSERT INTO `alumnos` VALUES("10", "SUL-26-010", "Abigailda", "Juárez", "", "Hna. Roberta", "Sta. Irene", "4", "3°N", NULL);
-INSERT INTO `alumnos` VALUES("11", "SUL-26-011", "Guadalupe", "Ramírez", "Sánchez", "Hna. Gabriela", "Sta. Rita", "3", "602", NULL);
-INSERT INTO `alumnos` VALUES("12", "SUL-26-012", "Abril", "de la Cruz", "Galindo", "Hna. Griseida", "Sta.Bernardita", "2", "501", NULL);
+INSERT INTO `alumnos` VALUES("13", "SUL-26-001", "Guadalupe", "Santos", "García", "Hna. Griseida", "Sta.Bernardita", "2", "502", NULL);
+INSERT INTO `alumnos` VALUES("14", "SUL-26-014", "Diana", "Sánchez", "García", "Hna. Rosario", "Sta.Adela", "3", "503", NULL);
 
 DROP TABLE IF EXISTS `inventario`;
 CREATE TABLE `inventario` (
@@ -62,12 +53,11 @@ CREATE TABLE `libros` (
 INSERT INTO `libros` VALUES("1", "A ninguna de las tres", "Fernando calderon", "Novela y Narrativa", "\'Porrúa", "970-07-0221-9", "1972", "México", "Español", "22cm,b/n pág.159", "Romanticismo.-siglo XIX.-literatura mexicana", "5", "3", "3", "862.5/ C35");
 INSERT INTO `libros` VALUES("2", "Al faro", "Virginia Woolf", "Novela y Narrativa", "Porrúa", "970-07-1400-0", "1927", "Reino Unido", "Español", "22cm,b/n pág.228", "Modernismo.-siglo XX.-literatura modernista", "5", "4", "1", "823.91/ W66");
 INSERT INTO `libros` VALUES("3", "Al polo norte", "Emilio Salgari", "Aventuras y Juvenil", "Porrúa", "968-432-469-4", "1898", "Italia", "Español", "22cm,b/n pág.151", "Romanticismo.-siglo XIX.-literatura de aventuras", "5", "4", "1", NULL);
-INSERT INTO `libros` VALUES("4", "Alemania", "Enrique Heine", "Novela y Narrativa", "Porrúa", "968-452-469-2", "1991", "Alemania", "Español", "22cm,b/n pág.181", "Romanticismo.-siglo XIX.-literatura alemana", "10", "9", "1", "");
-INSERT INTO `libros` VALUES("5", "Alicia en el pais de las maravillas", "Lewis Carroll", "Novela y Narrativa", "Porrúa", "970-07-6752-3", "1865", "Reino Unido", "Español", "22cm,b/n pág.230", "Romanticismo.-siglo XIX.-literatura inglesa", "5", "5", "0", NULL);
+INSERT INTO `libros` VALUES("4", "Alemania", "Enrique Heine", "Novela y Narrativa", "Porrúa", "968-452-469-2", "1991", "Alemania", "Español", "22cm,b/n pág.181", "Romanticismo.-siglo XIX.-literatura alemana", "10", "8", "2", "");
 INSERT INTO `libros` VALUES("6", "Almacén de antigüedades", "Carlos Dickens", "Novela y Narrativa", "Porrúa", "968-452-754-3", "1841", "Reino Unido", "Español", "22cm,b/n pág.351", "Realismo.-Siglo XIX.-literatura inglesa", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("7", "Amadis de Gaula", "Arturo Souto", "Novela y Narrativa", "Porrúa", "970-07-1563-9", "1508", "España", "Español", "22cm,b/n pág.307", "Edad Media.-siglos XIV y XV.-literatura española", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("8", "Amalia", "José Mármol", "Novela y Narrativa", "Porrúa", "970-07-1834-4", "1855", "Buenos Aires", "Español", "22cm,b/n pág.584", "Romanticismo.-siglo XIX.-literatura argentina", "5", "5", "0", NULL);
-INSERT INTO `libros` VALUES("9", "Amaya o los vascos en el siglo VIII", "Francisco Navarro Villoslada", "Novela y Narrativa", "Porrúa", "968-452-223-1", "1879", "España", "Español", "22cm,b/n pág.588", "Realismo.-siglo XIX.-literatura española", "5", "5", "0", NULL);
+INSERT INTO `libros` VALUES("9", "Amaya o los vascos en el siglo VIII", "Francisco Navarro Villoslada", "Novela y Narrativa", "Porrúa", "968-452-223-1", "1879", "España", "Español", "22cm,b/n pág.588", "Realismo.-siglo XIX.-literatura española", "5", "4", "1", NULL);
 INSERT INTO `libros` VALUES("10", "Análisis de la expresión literaria", "Arqueles Vela", "Novela y Narrativa", "Porrúa", "970-07-1597-3", "1965", "México", "Español", "22cm,b/n pág.225", "Contemporánea.-siglo XX.-literatura mexicana", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("11", "Antología", "Alfonso el Sabio", "Novela y Narrativa", "Porrúa", "970-07-2114-0", "1889", "España", "Español", "22cm,b/n pág.238", "Edad Media.-siglo XIII.-literatura española", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("12", "Arcipreste de talavera", "Alfonso Martínez De Toledo", "Novela y Narrativa", "Porrúa", "970-07-2143-4", "1498", "España", "Español", "22cm,b/n pág.397", "Edad Media.-siglos XIV y XV.-literatura española", "10", "10", "0", "");
@@ -383,43 +373,10 @@ CREATE TABLE `prestamos` (
   KEY `id_alumnos` (`id_alumnos`),
   KEY `id_profesores` (`id_profesores`),
   KEY `id_libros` (`id_libro`)
-) ENGINE=InnoDB AUTO_INCREMENT=36 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=38 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-INSERT INTO `prestamos` VALUES("1", NULL, "8", "3", "1", "Prestado", "2026-10-20", "2026-10-20", "2026-11-03", "Excelente", NULL);
-INSERT INTO `prestamos` VALUES("2", NULL, "12", "12", "1", "Prestado", "2026-10-22", "2026-10-31", "2026-11-03", "Excelente", NULL);
-INSERT INTO `prestamos` VALUES("3", NULL, "13", "5", "1", "Prestado", "2026-10-22", "2026-10-31", "2026-10-29", "Excelente", NULL);
-INSERT INTO `prestamos` VALUES("4", NULL, "1", "289", "1", "Prestado", "2026-10-22", "2026-10-31", "2026-11-03", "Excelente", NULL);
-INSERT INTO `prestamos` VALUES("5", NULL, "14", "1", "1", "Prestado", "2026-10-22", "2026-10-31", "2026-11-03", "Excelente", NULL);
-INSERT INTO `prestamos` VALUES("6", NULL, "15", "6", "1", "Prestado", "2026-10-22", "2026-10-31", "2026-11-03", "Excelente", NULL);
-INSERT INTO `prestamos` VALUES("7", NULL, "15", "13", "1", "Prestado", "2026-10-22", "2026-10-31", "2026-11-03", "Excelente", NULL);
-INSERT INTO `prestamos` VALUES("8", NULL, "16", "5", "5", "Prestado", "2026-10-23", "2026-10-31", "2026-10-29", "Excelente", NULL);
-INSERT INTO `prestamos` VALUES("9", "6", NULL, "2", "1", "Prestado", "2026-11-03", "2026-11-12", "2026-11-03", "Excelente", "0");
-INSERT INTO `prestamos` VALUES("10", "6", NULL, "2", "1", "Prestado", "2026-11-03", "2026-11-12", "2026-11-05", "Excelente", "0");
-INSERT INTO `prestamos` VALUES("11", NULL, "34", "1", "1", "Prestado", "2026-11-05", "2026-11-14", "2026-11-06", "Excelente", "0");
-INSERT INTO `prestamos` VALUES("12", "2", NULL, "5", "1", "Prestado", "2026-11-05", "2026-11-14", "2026-11-06", "Excelente", "0");
-INSERT INTO `prestamos` VALUES("13", NULL, "22", "16", "1", "Prestado", "2026-11-05", "2026-11-14", "2026-11-06", "Excelente", "0");
-INSERT INTO `prestamos` VALUES("14", NULL, "22", "1", "1", "Prestado", "2026-11-05", "2026-11-14", "2026-11-06", "Excelente", "0");
-INSERT INTO `prestamos` VALUES("15", NULL, "33", "6", "1", "Prestado", "2026-11-05", "2026-11-14", "2026-11-06", "Excelente", "0");
-INSERT INTO `prestamos` VALUES("16", NULL, "34", "7", "1", "Prestado", "2026-11-05", "2026-11-14", "2026-11-12", "Excelente", "0");
-INSERT INTO `prestamos` VALUES("17", "3", NULL, "6", "1", "Apartado", "2026-11-06", "2026-11-08", "2026-11-09", "Excelente", "0");
-INSERT INTO `prestamos` VALUES("18", "3", NULL, "9", "1", "Prestado", "2026-11-06", "2026-11-15", "2026-11-12", "Excelente", "0");
-INSERT INTO `prestamos` VALUES("19", "2", NULL, "1", "1", "Prestado", "2026-11-06", "2026-11-15", "2026-11-12", "Excelente", "0");
-INSERT INTO `prestamos` VALUES("20", NULL, "32", "1", "1", "Prestado", "2026-11-06", "2026-11-15", "2026-11-12", "Excelente", "0");
-INSERT INTO `prestamos` VALUES("21", NULL, "35", "1", "1", "Prestado", "2026-11-12", "2026-11-21", "2026-11-12", "Excelente", "0");
-INSERT INTO `prestamos` VALUES("22", "2", NULL, "3", "1", "Prestado", "2026-11-12", "2026-11-21", "2026-11-12", "Excelente", "0");
-INSERT INTO `prestamos` VALUES("23", "2", NULL, "4", "1", "Prestado", "2026-11-13", "2026-11-29", "2026-11-20", "Excelente", "0");
-INSERT INTO `prestamos` VALUES("24", "3", NULL, "4", "1", "Apartado", "2026-11-13", "2026-11-15", "2026-11-17", "Excelente", "0");
-INSERT INTO `prestamos` VALUES("25", "1", NULL, "4", "1", "Prestado", "2026-11-13", "2026-11-22", "2026-11-23", "Excelente", "0");
-INSERT INTO `prestamos` VALUES("26", NULL, "22", "4", "1", "Prestado", "2026-11-13", "2026-11-22", NULL, NULL, "0");
-INSERT INTO `prestamos` VALUES("27", "4", NULL, "4", "1", "Prestado", "2026-11-13", "2026-11-22", "2026-11-19", "Excelente", "0");
-INSERT INTO `prestamos` VALUES("28", NULL, "29", "1", "1", "Prestado", "2026-11-17", "2026-11-26", NULL, NULL, "0");
-INSERT INTO `prestamos` VALUES("29", "7", NULL, "2", "1", "Prestado", "2026-11-17", "2026-11-26", "2026-11-30", "Excelente", "0");
-INSERT INTO `prestamos` VALUES("30", "1", NULL, "1", "1", "Prestado", "2026-11-23", "2026-12-23", NULL, "Renovado", "2");
-INSERT INTO `prestamos` VALUES("31", NULL, "22", "305", "1", "Prestado", "2026-11-23", "2026-12-02", "2026-11-23", "Perdido", "0");
-INSERT INTO `prestamos` VALUES("32", "5", NULL, "3", "1", "Prestado", "2026-11-30", "2026-12-09", NULL, NULL, "0");
-INSERT INTO `prestamos` VALUES("33", "10", NULL, "1", "1", "Prestado", "2026-11-26", "2026-12-05", NULL, NULL, "0");
-INSERT INTO `prestamos` VALUES("34", "11", NULL, "2", "1", "Prestado", "2026-11-26", "2026-12-05", NULL, NULL, "0");
-INSERT INTO `prestamos` VALUES("35", NULL, "26", "295", "1", "Prestado", "2026-11-30", "2026-12-09", NULL, NULL, "0");
+INSERT INTO `prestamos` VALUES("36", "13", NULL, "4", "1", "Prestado", "2026-12-03", "2026-12-12", NULL, NULL, "0");
+INSERT INTO `prestamos` VALUES("37", NULL, "40", "9", "1", "Apartado", "2026-12-03", "2026-12-05", NULL, NULL, "0");
 
 DROP TABLE IF EXISTS `profesores`;
 CREATE TABLE `profesores` (
@@ -431,21 +388,8 @@ CREATE TABLE `profesores` (
   `Materia` varchar(100) DEFAULT NULL,
   PRIMARY KEY (`id_profesores`),
   UNIQUE KEY `Matricula` (`Matricula`)
-) ENGINE=InnoDB AUTO_INCREMENT=40 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=41 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-INSERT INTO `profesores` VALUES("22", "DOC-26-022", "Camila", "", "", "Manufactura del Vestido");
-INSERT INTO `profesores` VALUES("24", "DOC-26-024", "LuzMaria", "", "", "Lengua y Comunicacion");
-INSERT INTO `profesores` VALUES("25", "DOC-26-025", "Ada", "", "", "Educacion Fisica Y Artes");
-INSERT INTO `profesores` VALUES("26", "DOC-26-026", "Alilne", "", "", "Iformatica, Contabilidad y Electronica");
-INSERT INTO `profesores` VALUES("28", "DOC-26-028", "Ana", "", "", "Iformatica, Contabilidad y Electronica");
-INSERT INTO `profesores` VALUES("29", "DOC-26-029", "Brisa", "", "", "Manufactura del Vestido");
-INSERT INTO `profesores` VALUES("30", "DOC-26-030", "Moserrath", "", "", "Educacion Fisica Y Artes");
-INSERT INTO `profesores` VALUES("31", "DOC-26-031", "Alexa", "", "", "Gastronomia y Enfermeria");
-INSERT INTO `profesores` VALUES("32", "DOC-26-032", "Zoe", "", "", "Iformatica, Contabilidad y Electronica");
-INSERT INTO `profesores` VALUES("33", "DOC-26-033", "Ambar", "", "", "Lengua y Comunicacion");
-INSERT INTO `profesores` VALUES("34", "DOC-26-034", "Soledad", "", "", "Manufactura del Vestido");
-INSERT INTO `profesores` VALUES("35", "DOC-26-035", "Laura", "", "", "Informatica, Contabilidad y Electronica");
-INSERT INTO `profesores` VALUES("36", "DOC-26-036", "Iván Rueda Galván", "", "", "Educacion Fisica Y Artes");
-INSERT INTO `profesores` VALUES("39", "DOC-26-037", "LuzMaria", "De los Santos", "Sanchez", "Lengua y Comunicacion");
+INSERT INTO `profesores` VALUES("40", "DOC-26-001", "Adrián Isaac", "Escalante", "Tellez", "Informática, Contabilidad y Electrónica");
 
 SET FOREIGN_KEY_CHECKS=1;

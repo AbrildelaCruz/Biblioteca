@@ -146,20 +146,20 @@ if (isset($_GET['perdido_id'])) {
 }
 
 // ==========================================
-// 4. CONVERTIR APARTADO A PRÉSTAMO ACTIVO (+9 DÍAS DESDE HOY)
+// 4. CONVERTIR APARTADO A PRÉSTAMO ACTIVO (+7 DÍAS DESDE HOY)
 // ==========================================
 if (isset($_GET['convertir_prestamo_id'])) {
     $id_apartado = filter_input(INPUT_GET, 'convertir_prestamo_id', FILTER_VALIDATE_INT);
 
     if ($id_apartado) {
         $fecha_nueva_salida = date('Y-m-d');
-        $fecha_nueva_limite = date('Y-m-d', strtotime('+9 days'));
+        $fecha_nueva_limite = date('Y-m-d', strtotime('+7 days'));
 
         $stmt_conv = $conexion->prepare("UPDATE prestamos SET tipo_movimiento = 'Prestado', fecha_salida = ?, fecha_devolucion_esperada = ? WHERE id_prestamo = ? AND tipo_movimiento = 'Apartado' AND fecha_devolucion_real IS NULL");
         $stmt_conv->bind_param("ssi", $fecha_nueva_salida, $fecha_nueva_limite, $id_apartado);
 
         if ($stmt_conv->execute() && $stmt_conv->affected_rows > 0) {
-            $_SESSION['mensaje'] = "📖 ¡Apartado convertido a Préstamo! Nueva fecha límite de entrega: " . date('d/m/Y', strtotime($fecha_nueva_limite)) . " (9 días).";
+            $_SESSION['mensaje'] = "📖 ¡Apartado convertido a Préstamo! Nueva fecha límite de entrega: " . date('d/m/Y', strtotime($fecha_nueva_limite)) . " (7 días).";
             $_SESSION['tipoMensaje'] = 'exito';
         } else {
             $_SESSION['mensaje'] = "⚠️ No se pudo convertir el apartado (verifica que siga activo).";
@@ -194,7 +194,7 @@ if ($filtro_actual === 'pendientes') {
 // ==========================================
 // CONFIGURACIÓN GLOBAL DEL PAGINADOR
 // ==========================================
-$registros_por_pagina = 12;
+$registros_por_pagina = 10;
 
 $pagina_actual = isset($_GET['pagina']) ? filter_input(INPUT_GET, 'pagina', FILTER_VALIDATE_INT) : 1;
 if (!$pagina_actual || $pagina_actual < 1) {
@@ -206,13 +206,12 @@ $inicio = ($pagina_actual - 1) * $registros_por_pagina;
 $total_res = $conexion->query("SELECT COUNT(*) AS total FROM prestamos p $condicion_where");
 $total_filas = $total_res->fetch_assoc()['total'] ?? 0;
 $total_paginas = ceil($total_filas / $registros_por_pagina);
-
-// ==========================================
-// CONSULTAR EL HISTORIAL DE PRÉSTAMOS
+ //==========================================
+// CONSULTAR EL HISTORIAL DE PRÉSTAMOS (ASCENDENTE)
 // ==========================================
 $sql_bitacora = "SELECT 
                     p.id_prestamo,
-                             l.Titulo AS Libro,
+                    l.Titulo AS Libro,
                     COALESCE(
                         NULLIF(TRIM(CONCAT_WS(' ', a.Nombre, a.Apellido_Paterno, a.Apellido_Materno)), ''),
                         NULLIF(TRIM(CONCAT_WS(' ', prof.Nombre, prof.Apellido_Paterno, prof.Apellido_Materno)), ''),
@@ -230,7 +229,7 @@ $sql_bitacora = "SELECT
                  LEFT JOIN alumnos a ON p.id_alumnos = a.id_Alumnos
                  LEFT JOIN profesores prof ON p.id_profesores = prof.id_profesores
                  $condicion_where
-                 ORDER BY p.id_prestamo DESC
+                 ORDER BY p.id_prestamo ASC
                  LIMIT $registros_por_pagina OFFSET $inicio";
 
 $resultado_bitacora = $conexion->query($sql_bitacora);
@@ -303,7 +302,7 @@ $resultado_bitacora = $conexion->query($sql_bitacora);
             <?php if ($resultado_bitacora && $resultado_bitacora->num_rows > 0): ?>
                 <?php 
                 $fecha_hoy_timestamp = strtotime($fecha_hoy);
-                $contador_visual = $total_filas - $inicio;
+                $contador_visual = $inicio + 1;
                 
                 while ($fila = $resultado_bitacora->fetch_assoc()):
                     $entregado = ($fila['fecha_devolucion_real'] !== null);
@@ -366,14 +365,14 @@ $resultado_bitacora = $conexion->query($sql_bitacora);
                                     <a href="prestamos.php?filtro=<?php echo urlencode($filtro_actual); ?>&devolver_id=<?php echo $fila['id_prestamo']; ?>" class="btn-accion-recibir" onclick="return confirm('¿Confirmas la entrega física del libro?');">📥 Recibir</a>
                                     <a href="prestamos.php?filtro=<?php echo urlencode($filtro_actual); ?>&renovar_id=<?php echo $fila['id_prestamo']; ?>" class="btn-accion-renovar" onclick="return confirm('¿Deseas renovar este préstamo por 7 días adicionales?');">🔄 Renovar (+7d)</a>
                                 <?php endif; ?>
-                                <a href="prestamos.php?filtro=<?php echo urlencode($filtro_actual); ?>&perdido_id=<?php echo $fila['id_prestamo']; ?>" class="btn-accion-perdido" onclick="return confirm('⚠️ ¿Seguro que deseas reportar este libro como PERDIDO permanentemente? Esto afectará los totales.');">❌ Perdido</a>
+                                 <a href="prestamos.php?filtro=<?php echo urlencode($filtro_actual); ?>&perdido_id=<?php echo $fila['id_prestamo']; ?>" class="btn-accion-perdido" onclick="return confirm('⚠️ ¿Seguro que deseas reportar este libro como PERDIDO permanentemente? Esto afectará los totales.');">❌ Perdido</a>
                                 <?php else: ?>
                                 <span class="texto-completado">Completado</span>
                             <?php endif; ?>
                         </td>
                     </tr>
                 <?php 
-                    $contador_visual--;
+                    $contador_visual++;
                 endwhile; ?>
             <?php else: ?>
                 <tr>

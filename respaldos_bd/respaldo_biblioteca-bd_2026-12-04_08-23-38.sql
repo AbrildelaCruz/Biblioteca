@@ -1,5 +1,5 @@
 -- Respaldo Automatico de Base de Datos: biblioteca-bd
--- Fecha de generacion: 01/12/2026 09:30:26
+-- Fecha de generacion: 04/12/2026 08:23:38
 SET FOREIGN_KEY_CHECKS=0;
 
 DROP TABLE IF EXISTS `alumnos`;
@@ -16,7 +16,9 @@ CREATE TABLE `alumnos` (
   `Renovación` date DEFAULT NULL,
   PRIMARY KEY (`id_Alumnos`),
   UNIQUE KEY `Matricula` (`Matricula`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `alumnos` VALUES("13", "SUL-26-001", "Guadalupe", "Santos", "García", "Hna. Griseida", "Sta.Bernardita", "2", "502", NULL);
 
 DROP TABLE IF EXISTS `inventario`;
 CREATE TABLE `inventario` (
@@ -50,12 +52,12 @@ CREATE TABLE `libros` (
 INSERT INTO `libros` VALUES("1", "A ninguna de las tres", "Fernando calderon", "Novela y Narrativa", "\'Porrúa", "970-07-0221-9", "1972", "México", "Español", "22cm,b/n pág.159", "Romanticismo.-siglo XIX.-literatura mexicana", "5", "3", "3", "862.5/ C35");
 INSERT INTO `libros` VALUES("2", "Al faro", "Virginia Woolf", "Novela y Narrativa", "Porrúa", "970-07-1400-0", "1927", "Reino Unido", "Español", "22cm,b/n pág.228", "Modernismo.-siglo XX.-literatura modernista", "5", "4", "1", "823.91/ W66");
 INSERT INTO `libros` VALUES("3", "Al polo norte", "Emilio Salgari", "Aventuras y Juvenil", "Porrúa", "968-432-469-4", "1898", "Italia", "Español", "22cm,b/n pág.151", "Romanticismo.-siglo XIX.-literatura de aventuras", "5", "4", "1", NULL);
-INSERT INTO `libros` VALUES("4", "Alemania", "Enrique Heine", "Novela y Narrativa", "Porrúa", "968-452-469-2", "1991", "Alemania", "Español", "22cm,b/n pág.181", "Romanticismo.-siglo XIX.-literatura alemana", "10", "9", "1", "");
+INSERT INTO `libros` VALUES("4", "Alemania", "Enrique Heine", "Novela y Narrativa", "Porrúa", "968-452-469-2", "1991", "Alemania", "Español", "22cm,b/n pág.181", "Romanticismo.-siglo XIX.-literatura alemana", "10", "8", "2", "");
 INSERT INTO `libros` VALUES("5", "Alicia en el pais de las maravillas", "Lewis Carroll", "Novela y Narrativa", "Porrúa", "970-07-6752-3", "1865", "Reino Unido", "Español", "22cm,b/n pág.230", "Romanticismo.-siglo XIX.-literatura inglesa", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("6", "Almacén de antigüedades", "Carlos Dickens", "Novela y Narrativa", "Porrúa", "968-452-754-3", "1841", "Reino Unido", "Español", "22cm,b/n pág.351", "Realismo.-Siglo XIX.-literatura inglesa", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("7", "Amadis de Gaula", "Arturo Souto", "Novela y Narrativa", "Porrúa", "970-07-1563-9", "1508", "España", "Español", "22cm,b/n pág.307", "Edad Media.-siglos XIV y XV.-literatura española", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("8", "Amalia", "José Mármol", "Novela y Narrativa", "Porrúa", "970-07-1834-4", "1855", "Buenos Aires", "Español", "22cm,b/n pág.584", "Romanticismo.-siglo XIX.-literatura argentina", "5", "5", "0", NULL);
-INSERT INTO `libros` VALUES("9", "Amaya o los vascos en el siglo VIII", "Francisco Navarro Villoslada", "Novela y Narrativa", "Porrúa", "968-452-223-1", "1879", "España", "Español", "22cm,b/n pág.588", "Realismo.-siglo XIX.-literatura española", "5", "5", "0", NULL);
+INSERT INTO `libros` VALUES("9", "Amaya o los vascos en el siglo VIII", "Francisco Navarro Villoslada", "Novela y Narrativa", "Porrúa", "968-452-223-1", "1879", "España", "Español", "22cm,b/n pág.588", "Realismo.-siglo XIX.-literatura española", "5", "4", "1", NULL);
 INSERT INTO `libros` VALUES("10", "Análisis de la expresión literaria", "Arqueles Vela", "Novela y Narrativa", "Porrúa", "970-07-1597-3", "1965", "México", "Español", "22cm,b/n pág.225", "Contemporánea.-siglo XX.-literatura mexicana", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("11", "Antología", "Alfonso el Sabio", "Novela y Narrativa", "Porrúa", "970-07-2114-0", "1889", "España", "Español", "22cm,b/n pág.238", "Edad Media.-siglo XIII.-literatura española", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("12", "Arcipreste de talavera", "Alfonso Martínez De Toledo", "Novela y Narrativa", "Porrúa", "970-07-2143-4", "1498", "España", "Español", "22cm,b/n pág.397", "Edad Media.-siglos XIV y XV.-literatura española", "10", "10", "0", "");
@@ -371,7 +373,10 @@ CREATE TABLE `prestamos` (
   KEY `id_alumnos` (`id_alumnos`),
   KEY `id_profesores` (`id_profesores`),
   KEY `id_libros` (`id_libro`)
-) ENGINE=InnoDB AUTO_INCREMENT=36 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=38 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `prestamos` VALUES("36", "13", NULL, "4", "1", "Prestado", "2026-12-03", "2026-12-12", NULL, NULL, "0");
+INSERT INTO `prestamos` VALUES("37", NULL, "40", "9", "1", "Apartado", "2026-12-03", "2026-12-05", NULL, NULL, "0");
 
 DROP TABLE IF EXISTS `profesores`;
 CREATE TABLE `profesores` (
@@ -383,6 +388,8 @@ CREATE TABLE `profesores` (
   `Materia` varchar(100) DEFAULT NULL,
   PRIMARY KEY (`id_profesores`),
   UNIQUE KEY `Matricula` (`Matricula`)
-) ENGINE=InnoDB AUTO_INCREMENT=40 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=41 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `profesores` VALUES("40", "DOC-26-001", "Adrián Isaac", "Escalante", "Tellez", "Informática, Contabilidad y Electrónica");
 
 SET FOREIGN_KEY_CHECKS=1;
