@@ -275,9 +275,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <!-- Campos exclusivos de Alumno (Matrícula y Generación arriba para autocompletar rápido) -->
             <div id="campos_alumno_top" style="display: <?php echo ($rol_editar === 'alumno') ? 'grid' : 'none'; ?>; grid-template-columns: 1fr 1fr; gap: 15px;">
                 <div class="grupo-campo">
-                    <label>Matrícula Control Escolar (Autocompleta)</label>
+                    <label>Matrícula</label>
                     <input type="text" name="Matricula_escolar" id="input_matricula_escolar" value="<?php echo htmlspecialchars($matricula_escolar); ?>" placeholder="Escribe la matrícula (ej. 32119)" maxlength="30" autocomplete="off">
-                    <small id="estado_busqueda_mat" style="display:block; margin-top:4px; font-weight:600; color:#475569;">Escribe la matrícula para jalar los datos de Control Escolar.</small>
                 </div>
                 <div class="grupo-campo">
                     <label>Generación *</label>
@@ -287,7 +286,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <?php if ($modo_editar && $rol_editar === 'alumno'): ?>
                 <div class="grupo-campo">
-                    <label>Matrícula del Sistema (Automática)</label>
+                    <label>Matrícula del Sistema</label>
                     <input type="text" value="<?php echo htmlspecialchars($matricula); ?>" readonly style="background: #F1F5F9; color: #475569; font-weight: bold;">
                 </div>
             <?php endif; ?>

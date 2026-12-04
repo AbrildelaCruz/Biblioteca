@@ -1778,6 +1778,22 @@ body.scroll-catalogo::before {
     background-repeat: no-repeat !important;
 }
 
+/* Fondo exclusivo del panel principal */
+body.pagina-registro {
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+}
+
+body.pagina-registro::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url('biblioteca.jpeg') center center / cover no-repeat;
+}
+
 .barra-filtro-grupo-inline {
     display: flex;
     justify-content: space-between;
