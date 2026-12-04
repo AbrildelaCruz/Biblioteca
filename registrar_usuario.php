@@ -283,25 +283,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro de Usuarios - Biblioteca Sullivan</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="logobiblioteca.png">
-</head>
-<body class="body2">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Registro de Usuarios - Biblioteca Sullivan</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" type="image/png" href="logobiblioteca.png">
+    </head>
+    <body class="body2">
 
-    <?php if ($mensaje !== ''): ?>
-        <div class="alerta <?php echo $tipoMensaje; ?>" style="padding: 12px; margin: 15px auto; max-width: 750px; text-align: center; border-radius: 8px; font-weight: bold; background-color: <?php echo $tipoMensaje === 'exito' ? '#d4edda' : '#f8d7da'; ?>; color: <?php echo $tipoMensaje === 'exito' ? '#155724' : '#721c24'; ?>;">
-            <?php echo $mensaje; ?>
-        </div>
-    <?php endif; ?>
+        <?php if ($mensaje !== ''): ?>
+            <div class="alerta <?php echo $tipoMensaje; ?>" style="padding: 12px; margin: 15px auto; max-width: 750px; text-align: center; border-radius: 8px; font-weight: bold; background-color: <?php echo $tipoMensaje === 'exito' ? '#d4edda' : '#f8d7da'; ?>; color: <?php echo $tipoMensaje === 'exito' ? '#155724' : '#721c24'; ?>;">
+                <?php echo $mensaje; ?>
+            </div>
+        <?php endif; ?>
 
-    <div class="contenedor-formulario" style="max-width: 780px;">
-        <h2><?php echo $modo_editar ? '📝 Modificar Usuario' : '👥 Registro de Usuarios'; ?></h2>
+        <div class="contenedor-formulario" style="max-width: 780px;">
+            <h2><?php echo $modo_editar ? '📝 Modificar Usuario' : '👥 Registro de Usuarios'; ?></h2>
 
-        <form method="POST" action="registrar_usuario.php" style="display: flex; flex-direction: column; gap: 16px;">
+            <form method="POST" action="registrar_usuario.php" style="display: flex; flex-direction: column; gap: 16px;">
             <input type="hidden" name="id_editar" value="<?php echo $id_editar; ?>">
 
             <div class="grupo-campo">
@@ -411,14 +411,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <a class="z2" href="registro.php">REGRESAR</a>
     </div>
 
-    <script>
-    function alternarCamposRol() {
-        const rol = document.getElementById('select_rol').value;
-        const esAlumno = (rol === 'alumno');
-        document.getElementById('campos_alumno').style.display = esAlumno ? 'grid' : 'none';
-        document.getElementById('campos_profesor').style.display = (rol === 'profesor') ? 'block' : 'none';
-        document.getElementById('input_generacion_alumno').required = esAlumno;
-    }
-    </script>
-</body>
+        <script>
+            function alternarCamposRol() {
+            const rol = document.getElementById('select_rol').value;
+            const esAlumno = (rol === 'alumno');
+            document.getElementById('campos_alumno').style.display = esAlumno ? 'grid' : 'none';
+            document.getElementById('campos_profesor').style.display = (rol === 'profesor') ? 'block' : 'none';
+            document.getElementById('input_generacion_alumno').required = esAlumno;
+            }
+        </script>
+    </body>
 </html>
