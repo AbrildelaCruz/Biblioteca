@@ -19,9 +19,9 @@ require_once 'conexion.php';
 
     <h2 style="text-align: center; color: #0F4C81; margin-top: 30px;">👥 Alumnos Registrados en el Sistema</h2>
 
-    <div class="contenedor-busqueda" style="width: 90%; max-width: 550px; margin: 20px auto; text-align: center;">
+    <div class="contenedor-busqueda" style="width: 90%; max-width: 580px; margin: 20px auto; text-align: center;">
         <input type="text" id="buscador-alumnos" class="input-busqueda" 
-               placeholder="🔍 Buscar por matrícula (ej. SUL-26-001), nombre, familia o grupo..." 
+               placeholder="🔍 Buscar por matrícula sistema, escolar, nombre, grupo o generación..." 
                style="width: 100%; padding: 12px 20px; font-size: 15px; border: 2px solid #DDE6ED; border-radius: 30px; outline: none; box-sizing: border-box; box-shadow: 0 4px 6px rgba(15, 76, 129, 0.03);">
     </div>
 
@@ -29,17 +29,19 @@ require_once 'conexion.php';
         <a href="registrar_usuario.php" style="background-color: #2A9D8F; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;">➕ Agregar Nuevo Usuario</a>
     </div>
 
-    <div class="tabla-responsiva" style="max-width: 1250px;">
+    <div class="tabla-responsiva" style="max-width: 1380px;">
         <table class="tabla-datos">
             <thead>
                 <tr>
                     <th style="text-align: center;">#</th>
-                    <th>Matrícula</th>
+                    <th>Matrícula Sistema</th>
+                    <th>Matrícula Escolar</th>
                     <th>Nombre Completo</th>
                     <th>Madre Encargada</th>
                     <th>Familia</th>
                     <th style="text-align: center;">Piso</th>
                     <th style="text-align: center;">Grupo</th>
+                    <th style="text-align: center;">Generación</th>
                     <th style="text-align: center;">Acciones</th>
                 </tr>
             </thead>
@@ -53,6 +55,8 @@ require_once 'conexion.php';
                     while ($fila = $resultado->fetch_assoc()) {
                         $id_actual = (int) $fila['id_Alumnos'];
                         $mat = htmlspecialchars($fila['Matricula'] ?? 'Sin matrícula');
+                        $mat_esc = trim($fila['Matricula_escolar'] ?? '');
+                        $gen = trim($fila['Generacion'] ?? '');
                         $nombre_completo = trim(implode(' ', array_filter([
                             $fila['Nombre'] ?? '',
                             $fila['Apellido_Paterno'] ?? '',
@@ -62,11 +66,13 @@ require_once 'conexion.php';
                         echo "<tr>";
                         echo "<td style='font-weight: bold; color: #0F4C81; text-align: center;'>" . $contador_visual . "</td>";
                         echo "<td><span style='padding: 4px 10px; background: #D1FAE5; color: #065F46; border-radius: 12px; font-weight: bold; font-size: 12px; white-space: nowrap;'>" . $mat . "</span></td>";
+                        echo "<td>" . ($mat_esc !== '' ? "<span style='padding: 4px 10px; background: #FEF3C7; color: #92400E; border-radius: 12px; font-weight: bold; font-size: 12px; white-space: nowrap;'>" . htmlspecialchars($mat_esc) . "</span>" : "<span style='color:#94A3B8; font-size:12px;'>Pendiente</span>") . "</td>";
                         echo "<td><b>" . htmlspecialchars($nombre_completo) . "</b></td>";
                         echo "<td>" . htmlspecialchars($fila['Madre_encargada'] ?: '-') . "</td>";
                         echo "<td>" . htmlspecialchars($fila['Familia'] ?: '-') . "</td>";
                         echo "<td style='text-align: center;'>" . htmlspecialchars($fila['Piso'] ?: '-') . "</td>";
                         echo "<td style='text-align: center; font-weight: 600;'>" . htmlspecialchars($fila['Grupo'] ?: '-') . "</td>";
+                        echo "<td style='text-align: center;'>" . ($gen !== '' ? "<span style='padding: 3px 9px; background: #E0F2FE; color: #0369A1; border-radius: 10px; font-weight: bold; font-size: 12px;'>Gen. " . htmlspecialchars($gen) . "</span>" : "<span style='color:#94A3B8;'>-</span>") . "</td>";
                         echo "<td style='text-align: center;'>";
                         echo "<a href='registrar_usuario.php?editar_rol=alumno&editar_id=" . $id_actual . "' class='btn-editar'>✏️ Editar</a> ";
                         echo "<a href='registrar_usuario.php?eliminar_rol=alumno&eliminar_id=" . $id_actual . "' class='btn-eliminar' onclick='return confirm(\"¿Estás segura de que deseas eliminar permanentemente a este alumno?\");'>🗑️ Eliminar</a>";
@@ -75,7 +81,7 @@ require_once 'conexion.php';
                         $contador_visual--;
                     }
                 } else {
-                    echo "<tr><td colspan='8' style='text-align: center;'>No hay alumnos registrados todavía.</td></tr>";
+                    echo "<tr><td colspan='10' style='text-align: center;'>No hay alumnos registrados todavía.</td></tr>";
                 }
                 ?>
             </tbody>
