@@ -70,9 +70,6 @@ $categorias_disponibles = [
                 $cat_libro = $libro['Categoria'] ?? 'Novela y Narrativa';
             ?>
             <div class="tarjeta-libro" data-categoria="<?php echo htmlspecialchars($cat_libro); ?>">
-                <div class="tarjeta-libro" data-categoria="<?php echo htmlspecialchars($cat_libro); ?>">
-    <img src="logobiblioteca.png" alt="Logo Villa de los Niños" class="logo-tarjeta">
-
     <div class="info-libro-completa">
                 <div class="info-libro-completa">
                     <span class="etiqueta-cat-tarjeta">
@@ -126,7 +123,9 @@ $categorias_disponibles = [
             <p class="texto-inventario-vacio">No hay libros registrados en el inventario.</p>
         <?php endif; ?>
     </div>
-
+<div class="tarjeta-libro" data-categoria="<?php echo htmlspecialchars($cat_libro); ?>">
+    <img src="logobiblioteca.png" alt="Logo Villa de los Niños" class="logo-tarjeta">
+</div>
     <!-- CONTENEDOR DEL PAGINADOR -->
     <div class="paginador paginador-catalogo" id="paginador-interactivo"></div>
 

@@ -2061,18 +2061,16 @@ body.body2::-webkit-scrollbar-thumb:hover {
     padding: 0 20px;
 }
 
-* Asegura que la tarjeta sea la referencia de posición */
 .tarjeta-libro {
     position: relative;
-    padding-top: 55px; /* Espacio arriba para que el texto no tape el logo */
+    padding-top: 55px; 
 }
 
-/* Posiciona el logo arriba a la izquierda */
 .logo-tarjeta {
     position: absolute;
     top: 12px;
     left: 12px;
-    width: 45px;       /* Ajusta el tamaño según prefieras */
+    width: 45px;
     height: auto;
     object-fit: contain;
     z-index: 2;
