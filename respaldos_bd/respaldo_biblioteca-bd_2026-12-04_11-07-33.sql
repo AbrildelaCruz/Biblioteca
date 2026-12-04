@@ -1,11 +1,12 @@
 -- Respaldo Automatico de Base de Datos: biblioteca-bd
--- Fecha de generacion: 04/12/2026 09:26:14
+-- Fecha de generacion: 04/12/2026 11:07:33
 SET FOREIGN_KEY_CHECKS=0;
 
 DROP TABLE IF EXISTS `alumnos`;
 CREATE TABLE `alumnos` (
   `id_Alumnos` int(11) NOT NULL AUTO_INCREMENT,
   `Matricula` varchar(30) DEFAULT NULL,
+  `Matricula_escolar` varchar(30) DEFAULT NULL,
   `Nombre` varchar(100) NOT NULL,
   `Apellido_Paterno` varchar(100) NOT NULL DEFAULT '',
   `Apellido_Materno` varchar(100) NOT NULL DEFAULT '',
@@ -13,20 +14,21 @@ CREATE TABLE `alumnos` (
   `Familia` varchar(100) DEFAULT NULL,
   `Piso` varchar(20) DEFAULT NULL,
   `Grupo` varchar(20) DEFAULT NULL,
+  `Generacion` varchar(20) DEFAULT NULL,
   `Renovación` date DEFAULT NULL,
   PRIMARY KEY (`id_Alumnos`),
   UNIQUE KEY `Matricula` (`Matricula`)
 ) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-INSERT INTO `alumnos` VALUES("13", "SUL-26-001", "Guadalupe", "Santos", "García", "Hna. Griseida", "Sta.Bernardita", "2", "502", NULL);
-INSERT INTO `alumnos` VALUES("14", "SUL-26-014", "Diana", "Sánchez", "García", "Hna. Rosario", "Sta.Adela", "3", "503", NULL);
-INSERT INTO `alumnos` VALUES("15", "SUL-26-015", "Diana", "Yañez", "Becerril", "Hna. Rosario", "Sta.Adela", "3", "502", NULL);
-INSERT INTO `alumnos` VALUES("16", "SUL-26-016", "Melany Zoé", "Navarrete", "Martínez", "Hna. Alma", "Sta. Susana", "4", "502", NULL);
-INSERT INTO `alumnos` VALUES("17", "SUL-26-017", "Heidy", "Matínez", "Castellanos", "Hna. Griseida", "Sta.Bernardita", "2", "501", NULL);
-INSERT INTO `alumnos` VALUES("18", "SUL-26-018", "Abril", "de la Cruz", "Galindo", "Hna. Griseida", "Sta.Bernardita", "2", "501", NULL);
-INSERT INTO `alumnos` VALUES("19", "SUL-26-019", "Ailyn", "Escalante", "Cortés", "Hna. Cruz", "Sta.Magdalena", "5", "2°D", NULL);
-INSERT INTO `alumnos` VALUES("20", "SUL-26-020", "Karen Jaret", "Narciso", "Gonzales", "Hna.Roberta", "Sta.Amalia", "4", "3°I", NULL);
-INSERT INTO `alumnos` VALUES("21", "SUL-26-021", "Sarhaí", "Molina", "Santos", "Hna.Bruna", "Sta. Rebeca", "5", "202", NULL);
+INSERT INTO `alumnos` VALUES("13", "SUL-26-001", NULL, "Guadalupe", "Santos", "García", "Hna. Griseida", "Sta.Bernardita", "2", "502", NULL, NULL);
+INSERT INTO `alumnos` VALUES("14", "SUL-26-014", NULL, "Diana", "Sánchez", "García", "Hna. Rosario", "Sta.Adela", "3", "503", NULL, NULL);
+INSERT INTO `alumnos` VALUES("15", "SUL-26-015", NULL, "Diana", "Yañez", "Becerril", "Hna. Rosario", "Sta.Adela", "3", "502", NULL, NULL);
+INSERT INTO `alumnos` VALUES("16", "SUL-26-016", NULL, "Melany Zoé", "Navarrete", "Martínez", "Hna. Alma", "Sta. Susana", "4", "502", NULL, NULL);
+INSERT INTO `alumnos` VALUES("17", "SUL-26-017", NULL, "Heidy", "Matínez", "Castellanos", "Hna. Griseida", "Sta.Bernardita", "2", "501", NULL, NULL);
+INSERT INTO `alumnos` VALUES("18", "SUL-26-018", NULL, "Abril", "de la Cruz", "Galindo", "Hna. Griseida", "Sta.Bernardita", "2", "501", NULL, NULL);
+INSERT INTO `alumnos` VALUES("19", "SUL-26-019", NULL, "Ailyn", "Escalante", "Cortés", "Hna. Cruz", "Sta.Magdalena", "5", "2°D", NULL, NULL);
+INSERT INTO `alumnos` VALUES("20", "SUL-26-020", NULL, "Karen Jaret", "Narciso", "Gonzales", "Hna.Roberta", "Sta.Amalia", "4", "3°I", NULL, NULL);
+INSERT INTO `alumnos` VALUES("21", "SUL-26-021", NULL, "Sarhaí", "Molina", "Santos", "Hna.Bruna", "Sta. Rebeca", "5", "202", NULL, NULL);
 
 DROP TABLE IF EXISTS `inventario`;
 CREATE TABLE `inventario` (
@@ -357,11 +359,22 @@ INSERT INTO `libros` VALUES("298", "Comedias", "Moliere", "Teatro y Dramaturgia"
 INSERT INTO `libros` VALUES("299", "La campana de huesca", "Antonio Cánovas del Castillo", "Novela y Narrativa", "Porrúa", "968-432-950-4", "0", "España", "Español", "22cm,B/N,pag.198", NULL, "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("300", "Madame Bovary", "Gustavo Flaubert", "Novela y Narrativa", "Porrúa", "970-07-2852-8", "0", "España", "Español", "22cm,B/N,pag.195", NULL, "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("301", "EL ultimo verano de Klingsor", "Hermann Hesse", "Novela y Narrativa", "Porrúa", "970-07-1301-6", "0", "Alemania", "Español", "22cm,B/N,pag.257", NULL, "5", "5", "0", NULL);
-INSERT INTO `libros` VALUES("302", "20 poemas de amor y una canción desesperada", "Pablo Neruda", "Poesía", "Porrúa", "970-07-1752-6", "0", "Chile", "Español", "22cm,B/N,pag.160", "Posmodernismo.-siglo XX.-literatura hispanoamericana", "5", "4", "1", NULL);
+INSERT INTO `libros` VALUES("302", "20 poemas de amor y una canción desesperada", "Pablo Neruda", "Poesía", "Porrúa", "970-07-1752-6", "0", "Chile", "Español", "22cm,B/N,pag.160", "Posmodernismo.-siglo XX.-literatura hispanoamericana", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("303", "Jerusalen liberada", "Torcuato Tasso", "Novela y Narrativa", "Porrúa", "970-07-2526-X", "0", "Italia", "Español", "22cm,B/N,pag.320", "Renacimiento.-siglo XVI.-literatura italiana", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("304", "Veinte mil leguas de viaje submarino", "Julio Verne", "Aventuras y Juvenil", "Porrúa", "970-07-2416-0", "0", "Francia", "Español", "22cm,B/N,pag.351", "Realismo.-siglo XIX.-literatura francesa", "5", "5", "0", NULL);
 INSERT INTO `libros` VALUES("305", "El extranjero", "Albert Camus", "Novela y Narrativa", "Grupo Editorial Planeta", "978-607-07-3854-8", "2019", "Argentina", "Español", "En buen estado", "fqwf", "4", "3", "1", "28751");
 INSERT INTO `libros` VALUES("306", "El extranjero", "Albert Camus", "Novela y Narrativa", "Grupo Editorial Planeta", "978-607-07-3854-8", "2019", "Argentina", "Español", "En buen estado", "fqwf", "5", "5", "0", "28751");
+
+DROP TABLE IF EXISTS `padron_escolar`;
+CREATE TABLE `padron_escolar` (
+  `matricula_escolar` varchar(30) NOT NULL,
+  `nombre` varchar(100) NOT NULL,
+  `apellido_paterno` varchar(100) NOT NULL,
+  `apellido_materno` varchar(100) DEFAULT '',
+  `grado` varchar(10) DEFAULT '',
+  `generacion` varchar(20) DEFAULT '',
+  PRIMARY KEY (`matricula_escolar`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 DROP TABLE IF EXISTS `prestamos`;
 CREATE TABLE `prestamos` (
@@ -394,7 +407,7 @@ INSERT INTO `prestamos` VALUES("44", NULL, "42", "4", "1", "Prestado", "2026-12-
 INSERT INTO `prestamos` VALUES("45", "19", NULL, "194", "1", "Prestado", "2026-12-04", "2026-12-13", NULL, NULL, "0");
 INSERT INTO `prestamos` VALUES("46", NULL, "43", "305", "1", "Prestado", "2026-12-04", "2026-12-13", NULL, NULL, "0");
 INSERT INTO `prestamos` VALUES("47", "14", NULL, "83", "1", "Prestado", "2026-12-04", "2026-12-13", NULL, NULL, "0");
-INSERT INTO `prestamos` VALUES("48", "20", NULL, "302", "1", "Apartado", "2026-12-04", "2026-12-06", NULL, NULL, "0");
+INSERT INTO `prestamos` VALUES("48", "20", NULL, "302", "1", "Prestado", "2026-12-04", "2026-12-25", "2026-12-04", "Excelente", "2");
 
 DROP TABLE IF EXISTS `profesores`;
 CREATE TABLE `profesores` (

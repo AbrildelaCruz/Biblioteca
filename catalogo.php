@@ -248,7 +248,7 @@ $campos_grid = [
     <link rel="icon" type="image/png" href="logobiblioteca.png">
 </head>
 
-<body class="body2">
+<body class="body2 catalogo-admin">
 
 
     <?php if ($mensaje !== ''): ?>

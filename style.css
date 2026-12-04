@@ -1760,13 +1760,15 @@ body.body2::-webkit-scrollbar-thumb:hover {
 }
 
 /* Fondo exclusivo del catálogo interactivo */
-body.scroll-catalogo {
+body.scroll-catalogo,
+body.catalogo-admin {
     position: relative;
     isolation: isolate;
     background: transparent !important;
 }
 
-body.scroll-catalogo::before {
+body.scroll-catalogo::before,
+body.catalogo-admin::before {
     content: "";
     position: fixed;
     inset: 0;
