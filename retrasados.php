@@ -87,7 +87,7 @@ $resultado_retrasados = $conexion->query($sql_retrasados);
     <link rel="stylesheet" href="style.css?v=<?php echo time(); ?>">
     <link rel="icon" type="image/png" href="logobiblioteca.png">
 </head>
-<body class="body2">
+<body class="body2 pagina-retrasados" style="background-image: url('./biblioteca4.jpeg') !important; background-position: center center !important; background-size: cover !important; background-repeat: no-repeat !important; background-attachment: fixed !important;">
     <div class="contenedor-burbujas">
         <div class="burbuja"></div>
         <div class="burbuja"></div>
