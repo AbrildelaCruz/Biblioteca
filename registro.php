@@ -54,13 +54,14 @@ require_once 'conexion.php';
                     <a class="bton-4" href="ver_catalogo.php">📊 Ver Inventario Completo</a>
                 </div>
 
-                <!-- BLOQUE 2: OPERACIÓN DIARIA -->
+                 <!-- BLOQUE 2: OPERACIÓN DIARIA -->
                 <div class="seccion-menu" style="width: 100%; text-align: center;">
                     <span class="subtitulo-menu">⚡ Operación de Préstamos</span>
                     <a class="bton-3" href="catalogo_interactivo.php">🟢 Catálogo Interactivo</a>
                     <a class="bton-4" href="prestamos.php">📋 Bitácora de Préstamos</a>
                     <a class="bton-4" href="retrasados.php" style="background-color: #FEE2E2 !important; color: #991B1B !important; border-color: #FCA5A5 !important;">⚠️ Entregas Retrasadas</a>
                     <a class="bton-4 bton-estadisticas" href="estadisticas.php">📊 Estadísticas</a>
+                </div> <!-- 👈 ESTE ES EL QUE FALTABA -->
             </div>
         </div>
 

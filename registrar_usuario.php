@@ -254,9 +254,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="contenedor-formulario" style="max-width: 780px;">
         <h2><?php echo $modo_editar ? '📝 Modificar Usuario' : '👥 Registro de Usuarios'; ?></h2>
 
-        <form method="POST" action="registrar_usuario.php" style="display: flex; flex-direction: column; gap: 16px;">
+         <form method="POST" action="registrar_usuario.php" style="display: flex; flex-direction: column; gap: 16px;">
             <input type="hidden" name="id_editar" value="<?php echo $id_editar; ?>">
-            <input type="hidden" name="Generacion" id="input_generacion_alumno" value="<?php echo htmlspecialchars($generacion); ?>">
 
             <div class="grupo-campo">
                 <label>Rol del Usuario *</label>
@@ -269,27 +268,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <div id="campos_alumno_top" style="display: <?php echo ($rol_editar === 'alumno') ? 'block' : 'none'; ?>;">
                 <div class="grupo-campo">
-                    <label>Matrícula*</label>
-                    <input type="text" name="Matricula_escolar" id="input_matricula_escolar" value="<?php echo htmlspecialchars($matricula_escolar); ?>" placeholder="Escribe la matrícula (ej. 32119)" maxlength="30" autocomplete="off">
+                    <label>Matrícula *</label>
+                    <input type="text" name="Matricula_escolar" id="input_matricula_escolar" value="<?php echo htmlspecialchars($matricula_escolar); ?>" placeholder="Escribe la matrícula o busca por nombre abajo" maxlength="30" autocomplete="off">
                     <small id="estado_busqueda_mat" style="display:block; margin-top:5px; font-weight:600; color:#475569;"></small>
                 </div>
             </div>
 
             <?php if ($modo_editar && $rol_editar === 'alumno'): ?>
                 <div class="grupo-campo">
-                    <label>Matrícula </label>
+                    <label>Matrícula del Sistema</label>
                     <input type="text" value="<?php echo htmlspecialchars($matricula); ?>" readonly style="background: #F1F5F9; color: #475569; font-weight: bold;">
-                </div>
-                    <div class="grupo-campo">
-                    <label>Generación</label>
-                    <input type="hidden" name="Generacion" id="input_generacion_alumno" value="<?php echo htmlspecialchars($generacion); ?>">
                 </div>
             <?php endif; ?>
 
             <div class="grid-dos-columnas" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px;">
-                <div class="grupo-campo">
+                <div class="grupo-campo" style="position: relative;">
                     <label>Nombre(s) *</label>
-                    <input type="text" name="Nombre" id="input_nombre" value="<?php echo htmlspecialchars($nombre); ?>" maxlength="100" required>
+                    <input type="text" name="Nombre" id="input_nombre" value="<?php echo htmlspecialchars($nombre); ?>" maxlength="100" autocomplete="off" required>
+                    <div id="sugerencias_nombre" style="display:none; position:absolute; top:100%; left:0; right:0; background:#fff; border:1px solid #CBD5E1; border-radius:6px; max-height:220px; overflow-y:auto; z-index:1000; box-shadow:0 4px 6px rgba(0,0,0,0.1);"></div>
                 </div>
                 <div class="grupo-campo">
                     <label>Apellido Paterno *</label>
@@ -299,27 +295,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <label>Apellido Materno</label>
                     <input type="text" name="Apellido_Materno" id="input_ap_materno" value="<?php echo htmlspecialchars($apellido_materno); ?>" maxlength="100">
                 </div>
-                 
             </div>
 
             <div id="campos_alumno" style="display: <?php echo ($rol_editar === 'alumno') ? 'grid' : 'none'; ?>; grid-template-columns: 1fr 1fr; gap: 15px;">
                 <div class="grupo-campo">
                     <label>Madre Encargada *</label>
-                    <input type="text" name="Madre_encargada" value="<?php echo htmlspecialchars($madre_encargada); ?>" placeholder="" maxlength="100">
+                    <input type="text" name="Madre_encargada" value="<?php echo htmlspecialchars($madre_encargada); ?>" maxlength="100">
                 </div>
                 <div class="grupo-campo">
                     <label>Familia *</label>
-                    <input type="text" name="Familia" value="<?php echo htmlspecialchars($familia); ?>" placeholder="" maxlength="100">
+                    <input type="text" name="Familia" value="<?php echo htmlspecialchars($familia); ?>" maxlength="100">
                 </div>
                 <div class="grupo-campo">
                     <label>Piso *</label>
-                    <input type="text" name="Piso" value="<?php echo htmlspecialchars($piso); ?>" placeholder="" maxlength="20">
+                    <input type="text" name="Piso" value="<?php echo htmlspecialchars($piso); ?>" maxlength="20">
                 </div>
                 <div class="grupo-campo">
                     <label>Grado / Grupo *</label>
-                    <input type="text" name="Grupo" value="<?php echo htmlspecialchars($grupo); ?>" placeholder="" maxlength="20">
+                    <input type="text" name="Grupo" value="<?php echo htmlspecialchars($grupo); ?>" maxlength="20">
                 </div>
-                
+                <div class="grupo-campo">
+                    <label>Generación *</label>
+                    <input type="text" name="Generacion" id="input_generacion" value="<?php echo htmlspecialchars($generacion); ?>" maxlength="20">
+                </div>
             </div>
 
             <div id="campos_profesor" style="display: <?php echo ($rol_editar === 'profesor') ? 'block' : 'none'; ?>;">
@@ -355,7 +353,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php if ($modo_editar): ?>
                 <a href="<?php echo ($rol_editar === 'alumno') ? 'ver_alumnos.php' : 'ver_profesores.php'; ?>" style="text-align: center; color: #DC3545; font-weight: bold; text-decoration: none;">❌ Cancelar Edición</a>
             <?php endif; ?>
-            </form>
+        </form>
 
         <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;">
             <a href="ver_alumnos.php" style="flex: 1; text-align: center; background-color: #0F4C81; color: white; padding: 10px; border-radius: 6px; text-decoration: none; font-weight: bold;">👥 Ver Alumnos</a>
@@ -375,8 +373,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         document.getElementById('campos_alumno_top').style.display = esAlumno ? 'block' : 'none';
         document.getElementById('campos_alumno').style.display = esAlumno ? 'grid' : 'none';
         document.getElementById('campos_profesor').style.display = (rol === 'profesor') ? 'block' : 'none';
-   document.getElementById('input_generacion').value = data.datos.generacion || '';
-            }
+    }
 
     const inputMatEscolar = document.getElementById('input_matricula_escolar');
     const estadoBusqueda = document.getElementById('estado_busqueda_mat');
@@ -389,7 +386,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if (mat.length < 3) {
                 estadoBusqueda.style.color = '#475569';
-                estadoBusqueda.textContent = 'Escribe la matrícula para jalar Nombre y Apellidos automáticamente.';
+                estadoBusqueda.textContent = '';
                 return;
             }
 
@@ -401,17 +398,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             document.getElementById('input_nombre').value = data.datos.nombre || '';
                             document.getElementById('input_ap_paterno').value = data.datos.apellido_paterno || '';
                             document.getElementById('input_ap_materno').value = data.datos.apellido_materno || '';
+                            document.getElementById('input_generacion').value = data.datos.generacion || '';
                             estadoBusqueda.style.color = '#15803D';
-                            estadoBusqueda.textContent = '✅ Encontrada: ' + data.datos.nombre + ' ' + data.datos.apellido_paterno + ' ' + (data.datos.apellido_materno || '');
+                            estadoBusqueda.textContent = '✅ Encontrada: ' + data.datos.nombre + ' ' + data.datos.apellido_paterno;
                         } else {
                             estadoBusqueda.style.color = '#B45309';
-                            estadoBusqueda.textContent = '⚠️ Matrícula no encontrada en el padrón (puedes llenar los datos manualmente).';
+                            estadoBusqueda.textContent = '⚠️ Matrícula no encontrada en el padrón.';
                         }
                     })
-                    .catch(err => console.error('Error buscando matrícula:', err));
+                    .catch(err => console.error('Error:', err));
             }, 250);
         });
     }
-    </script>
-</body>
-</html>
+
+    // Búsqueda al escribir el Nombre
+    const inputNombre = document.getElementById('input_nombre');
+    const boxSugerencias = document.getElementById('sugerencias_nombre');
+    let timerNom = null;
+
+    if (inputNombre && boxSugerencias) {
+        inputNombre.addEventListener('input', function () {
+            clearTimeout(timerNom);
+            const rol = document.getElementById('select_rol').value;
+            const texto = this.value.trim();
