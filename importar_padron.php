@@ -100,7 +100,7 @@ $total_padron = $conexion->query("SELECT COUNT(*) AS t FROM padron_escolar")->fe
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="logobiblioteca.png">
 </head>
-<body class="body2">
+<body class="body2 pagina-importar-padron">
     <div class="contenedor-formulario" style="max-width: 650px;">
         <h2>📥 Cargar Listas de Control Escolar</h2>
         <p style="text-align:center; color:#475569; margin-bottom:20px;">

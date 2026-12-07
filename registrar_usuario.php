@@ -5,9 +5,6 @@ if (!isset($_SESSION['admin_autenticado']) || $_SESSION['admin_autenticado'] !==
     exit();
 }
 require_once 'conexion.php';
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
 
 $mensaje = $_SESSION['mensaje'] ?? '';
 $tipoMensaje = $_SESSION['tipoMensaje'] ?? '';
@@ -16,7 +13,6 @@ unset($_SESSION['mensaje'], $_SESSION['tipoMensaje']);
 $modo_editar = false;
 $rol_editar = '';
 $id_editar = '';
-
 $matricula = '';
 $matricula_escolar = '';
 $nombre = '';
@@ -100,7 +96,6 @@ if (isset($_GET['eliminar_rol'], $_GET['eliminar_id'])) {
         exit();
     }
 }
-
 // 3. PROCESAR FORMULARIO (REGISTRAR O ACTUALIZAR)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $rol = trim($_POST['rol'] ?? '');
@@ -109,6 +104,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nombre = trim($_POST['Nombre'] ?? '');
     $apellido_paterno = trim($_POST['Apellido_Paterno'] ?? '');
     $apellido_materno = trim($_POST['Apellido_Materno'] ?? '');
+
 
     if ($rol === '' || $nombre === '' || $apellido_paterno === '') {
         $_SESSION['mensaje'] = "⚠️ Selecciona el rol y llena al menos Nombre y Apellido Paterno.";
@@ -126,7 +122,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $grupo = trim($_POST['Grupo'] ?? '');
         $generacion = trim($_POST['Generacion'] ?? '');
 
-        // Validar únicamente por Matrícula Escolar (permite alumnos homónimos sin fallar)
         if ($matricula_escolar !== null) {
             if ($id_post) {
                 $stmt_mat = $conexion->prepare("SELECT id_Alumnos, Nombre, Apellido_Paterno FROM alumnos WHERE TRIM(Matricula_escolar) = ? AND id_Alumnos != ?");
@@ -152,7 +147,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt->bind_param("sssssssssi", $matricula_escolar, $nombre, $apellido_paterno, $apellido_materno, $madre_encargada, $familia, $piso, $grupo, $generacion, $id_post);
                 $msg_ok = "✅ Alumno actualizado correctamente.";
             } else {
-                // Generar matrícula automática del sistema (SUL-26-XXX)
                 $res_max = $conexion->query("SELECT IFNULL(MAX(id_Alumnos), 0) + 1 AS sig FROM alumnos");
                 $sig = intval($res_max->fetch_assoc()['sig']);
                 do {
@@ -179,7 +173,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 throw new Exception($conexion->error);
             }
-        } catch (Throwable $e) {
+              } catch (Throwable $e) {
             $_SESSION['mensaje'] = ($e->getCode() == 1062)
                 ? "⚠️ Ya existe un alumno registrado con esa Matrícula de Control Escolar."
                 : "❌ Error al guardar alumno: " . $e->getMessage();
@@ -212,7 +206,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $chk = $conexion->prepare("SELECT id_profesores FROM profesores WHERE Matricula = ?");
                     $chk->bind_param("s", $matricula);
                     $chk->execute();
-                     $existe_mat = $chk->get_result()->num_rows > 0;
+                    $existe_mat = $chk->get_result()->num_rows > 0;
                     $chk->close();
                     if ($existe_mat) $sig++;
                 } while ($existe_mat);
@@ -262,6 +256,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <form method="POST" action="registrar_usuario.php" style="display: flex; flex-direction: column; gap: 16px;">
             <input type="hidden" name="id_editar" value="<?php echo $id_editar; ?>">
+            <input type="hidden" name="Generacion" id="input_generacion_alumno" value="<?php echo htmlspecialchars($generacion); ?>">
 
             <div class="grupo-campo">
                 <label>Rol del Usuario *</label>
@@ -272,26 +267,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </select>
             </div>
 
-            <!-- Campos exclusivos de Alumno (Matrícula y Generación arriba para autocompletar rápido) -->
-            <div id="campos_alumno_top" style="display: <?php echo ($rol_editar === 'alumno') ? 'grid' : 'none'; ?>; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div id="campos_alumno_top" style="display: <?php echo ($rol_editar === 'alumno') ? 'block' : 'none'; ?>;">
                 <div class="grupo-campo">
-                    <label>Matrícula</label>
+                    <label>Matrícula*</label>
                     <input type="text" name="Matricula_escolar" id="input_matricula_escolar" value="<?php echo htmlspecialchars($matricula_escolar); ?>" placeholder="Escribe la matrícula (ej. 32119)" maxlength="30" autocomplete="off">
-                </div>
-                <div class="grupo-campo">
-                    <label>Generación *</label>
-                    <input type="text" name="Generacion" id="input_generacion_alumno" value="<?php echo htmlspecialchars($generacion); ?>" placeholder="Ej. 36 (1°), 35 (2°)... 32 (5°)" maxlength="20" <?php echo ($rol_editar === 'alumno') ? 'required' : ''; ?>>
+                    <small id="estado_busqueda_mat" style="display:block; margin-top:5px; font-weight:600; color:#475569;"></small>
                 </div>
             </div>
 
             <?php if ($modo_editar && $rol_editar === 'alumno'): ?>
                 <div class="grupo-campo">
-                    <label>Matrícula del Sistema</label>
+                    <label>Matrícula </label>
                     <input type="text" value="<?php echo htmlspecialchars($matricula); ?>" readonly style="background: #F1F5F9; color: #475569; font-weight: bold;">
                 </div>
             <?php endif; ?>
 
-            <!-- Nombre dividido en 3 campos para ambos roles -->
             <div class="grid-dos-columnas" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px;">
                 <div class="grupo-campo">
                     <label>Nombre(s) *</label>
@@ -307,27 +297,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
             </div>
 
-            <!-- Datos complementarios de Alumno -->
             <div id="campos_alumno" style="display: <?php echo ($rol_editar === 'alumno') ? 'grid' : 'none'; ?>; grid-template-columns: 1fr 1fr; gap: 15px;">
                 <div class="grupo-campo">
-                    <label>Madre Encargada</label>
-                    <input type="text" name="Madre_encargada" value="<?php echo htmlspecialchars($madre_encargada); ?>" maxlength="100">
+                    <label>Madre Encargada *</label>
+                    <input type="text" name="Madre_encargada" value="<?php echo htmlspecialchars($madre_encargada); ?>" placeholder="" maxlength="100">
                 </div>
                 <div class="grupo-campo">
-                    <label>Familia</label>
-                    <input type="text" name="Familia" value="<?php echo htmlspecialchars($familia); ?>" maxlength="100">
+                    <label>Familia *</label>
+                    <input type="text" name="Familia" value="<?php echo htmlspecialchars($familia); ?>" placeholder="" maxlength="100">
                 </div>
                 <div class="grupo-campo">
-                    <label>Piso</label>
-                    <input type="text" name="Piso" value="<?php echo htmlspecialchars($piso); ?>" maxlength="20">
+                    <label>Piso *</label>
+                    <input type="text" name="Piso" value="<?php echo htmlspecialchars($piso); ?>" placeholder="" maxlength="20">
                 </div>
                 <div class="grupo-campo">
-                    <label>Grupo</label>
-                    <input type="text" name="Grupo" value="<?php echo htmlspecialchars($grupo); ?>" maxlength="20">
+                    <label>Grado / Grupo *</label>
+                    <input type="text" name="Grupo" value="<?php echo htmlspecialchars($grupo); ?>" placeholder="" maxlength="20">
+                </div>
+                 <div class="grupo-campo">
+                    <label>Generacion *</label>
+                    <input type="text" name="Generacion" value="<?php echo htmlspecialchars($generacion); ?>" placeholder="" maxlength="20">
                 </div>
             </div>
 
-            <!-- Campos exclusivos de Profesor -->
             <div id="campos_profesor" style="display: <?php echo ($rol_editar === 'profesor') ? 'block' : 'none'; ?>;">
                 <label style="font-weight: 600; font-size: 14px; color: #1E293B; display: block; margin-bottom: 8px;">Academia / Materia(s) *</label>
                 <div class="grid-checkboxes">
@@ -362,6 +354,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <a href="<?php echo ($rol_editar === 'alumno') ? 'ver_alumnos.php' : 'ver_profesores.php'; ?>" style="text-align: center; color: #DC3545; font-weight: bold; text-decoration: none;">❌ Cancelar Edición</a>
             <?php endif; ?>
         </form>
+             </form>
 
         <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;">
             <a href="ver_alumnos.php" style="flex: 1; text-align: center; background-color: #0F4C81; color: white; padding: 10px; border-radius: 6px; text-decoration: none; font-weight: bold;">👥 Ver Alumnos</a>
@@ -378,10 +371,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     function alternarCamposRol() {
         const rol = document.getElementById('select_rol').value;
         const esAlumno = (rol === 'alumno');
-        document.getElementById('campos_alumno_top').style.display = esAlumno ? 'grid' : 'none';
+        document.getElementById('campos_alumno_top').style.display = esAlumno ? 'block' : 'none';
         document.getElementById('campos_alumno').style.display = esAlumno ? 'grid' : 'none';
         document.getElementById('campos_profesor').style.display = (rol === 'profesor') ? 'block' : 'none';
-        document.getElementById('input_generacion_alumno').required = esAlumno;
     }
 
     const inputMatEscolar = document.getElementById('input_matricula_escolar');
@@ -395,7 +387,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if (mat.length < 3) {
                 estadoBusqueda.style.color = '#475569';
-                estadoBusqueda.textContent = 'Escribe la matrícula para jalar los datos de Control Escolar.';
+                estadoBusqueda.textContent = 'Escribe la matrícula para jalar Nombre y Apellidos automáticamente.';
                 return;
             }
 
@@ -407,12 +399,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             document.getElementById('input_nombre').value = data.datos.nombre || '';
                             document.getElementById('input_ap_paterno').value = data.datos.apellido_paterno || '';
                             document.getElementById('input_ap_materno').value = data.datos.apellido_materno || '';
-                            document.getElementById('input_generacion_alumno').value = data.datos.generacion || '';
                             estadoBusqueda.style.color = '#15803D';
-                            estadoBusqueda.textContent = '✅ Encontrada en Control Escolar: ' + data.datos.nombre + ' ' + data.datos.apellido_paterno + ' (Gen. ' + data.datos.generacion + ')';
+                            estadoBusqueda.textContent = '✅ Encontrada: ' + data.datos.nombre + ' ' + data.datos.apellido_paterno + ' ' + (data.datos.apellido_materno || '');
                         } else {
                             estadoBusqueda.style.color = '#B45309';
-                            estadoBusqueda.textContent = '⚠️ Matrícula no encontrada en el padrón cargado (puedes llenar los datos manualmente).';
+                            estadoBusqueda.textContent = '⚠️ Matrícula no encontrada en el padrón (puedes llenar los datos manualmente).';
                         }
                     })
                     .catch(err => console.error('Error buscando matrícula:', err));

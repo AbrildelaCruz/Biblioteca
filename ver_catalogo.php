@@ -53,7 +53,7 @@ $resultado = $stmt->get_result();
     <link rel="icon" type="image/png" href="logobiblioteca.png">
 </head>
 
-<body class="body2">
+<body class="body2 pagina-ver-catalogo">
 
     <?php if ($mensaje !== ''): ?>
         <div class="alerta <?php echo $tipoMensaje; ?>"

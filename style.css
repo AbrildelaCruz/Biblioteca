@@ -824,6 +824,46 @@ html:has(body.body2), body.body2 {
     padding-bottom: 80px !important; /* Espacio abajo para que el botón REGRESAR no estorbe */
 }
 
+body.body2.pagina-importar-padron {
+    background: url('biblioteca3.jpeg') center center / cover fixed no-repeat !important;
+}
+
+body.body2.pagina-prestamos {
+    background: url('./biblioteca4.jpeg') center center / cover fixed no-repeat !important;
+}
+
+body.body2.pagina-nuevo-prestamo {
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+}
+
+body.body2.pagina-nuevo-prestamo .fondo-nuevo-prestamo {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    object-fit: cover;
+}
+
+body.body2.pagina-nuevo-prestamo .contenedor-formulario {
+    background-color: rgba(255, 255, 255, 0.76);
+}
+
+html:has(body.pagina-ver-catalogo) {
+    background: url('biblioteca4.jpeg') center center / cover fixed no-repeat !important;
+}
+
+body.body2.pagina-ver-catalogo {
+    background: transparent !important;
+}
+
+body.body2.pagina-ver-catalogo .tabla-catalogo {
+    background-color: rgba(255, 255, 255, 0.78) !important;
+}
+
 /* 2. Tablas desplegadas completas a lo largo de la página (sin barra interna vertical) */
 .tabla-responsiva {
     width: 95% !important;

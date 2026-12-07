@@ -245,7 +245,7 @@ $resultado_bitacora = $conexion->query($sql_bitacora);
     <link rel="icon" type="image/png" href="logobiblioteca.png">
 </head>
 
-<body class="body2">
+<body class="body2 pagina-prestamos" style="background-image: url('./biblioteca4.jpeg') !important; background-position: center center !important; background-size: cover !important; background-repeat: no-repeat !important; background-attachment: fixed !important;">
 
     <?php if ($mensaje !== ''): ?>
         <div class="alerta <?php echo $tipoMensaje; ?>"
