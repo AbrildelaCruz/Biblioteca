@@ -296,7 +296,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <input type="text" value="<?php echo htmlspecialchars($matricula); ?>" readonly style="background: #F1F5F9; color: #475569; font-weight: bold;">
                 </div>
             <?php endif; ?>
-
+ 
             <div id="campos_alumno" style="display: <?php echo ($rol_editar === 'alumno') ? 'grid' : 'none'; ?>; grid-template-columns: 1fr 1fr; gap: 15px;">
                 <div class="grupo-campo">
                     <label>Madre Encargada *</label>
