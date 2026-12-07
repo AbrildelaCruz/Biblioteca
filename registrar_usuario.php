@@ -297,22 +297,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
             <?php endif; ?>
 
-            <div class="grid-dos-columnas" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px;">
-                <div class="grupo-campo" style="position: relative;">
-                    <label>Nombre(s) *</label>
-                    <input type="text" name="Nombre" id="input_nombre" value="<?php echo htmlspecialchars($nombre); ?>" maxlength="100" autocomplete="off" required>
-                    <div id="sugerencias_nombre" style="display:none; position:absolute; top:100%; left:0; right:0; background:#fff; border:1px solid #CBD5E1; border-radius:6px; max-height:220px; overflow-y:auto; z-index:1000; box-shadow:0 4px 6px rgba(0,0,0,0.1);"></div>
-                </div>
-                <div class="grupo-campo">
-                    <label>Apellido Paterno *</label>
-                    <input type="text" name="Apellido_Paterno" id="input_ap_paterno" value="<?php echo htmlspecialchars($apellido_paterno); ?>" maxlength="100" required>
-                </div>
-                <div class="grupo-campo">
-                    <label>Apellido Materno</label>
-                    <input type="text" name="Apellido_Materno" id="input_ap_materno" value="<?php echo htmlspecialchars($apellido_materno); ?>" maxlength="100">
-                </div>
-            </div>
-
             <div id="campos_alumno" style="display: <?php echo ($rol_editar === 'alumno') ? 'grid' : 'none'; ?>; grid-template-columns: 1fr 1fr; gap: 15px;">
                 <div class="grupo-campo">
                     <label>Madre Encargada *</label>
