@@ -295,6 +295,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <label>Apellido Materno</label>
                     <input type="text" name="Apellido_Materno" id="input_ap_materno" value="<?php echo htmlspecialchars($apellido_materno); ?>" maxlength="100">
                 </div>
+                 <div class="grupo-campo">
+                    <label>Generación</label>
+                    <input type="text" name="Generacion" id="input_generacion" value="<?php echo htmlspecialchars($generacion); ?>" maxlength="100">
+                </div>
             </div>
 
             <div id="campos_alumno" style="display: <?php echo ($rol_editar === 'alumno') ? 'grid' : 'none'; ?>; grid-template-columns: 1fr 1fr; gap: 15px;">
@@ -314,10 +318,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <label>Grado / Grupo *</label>
                     <input type="text" name="Grupo" value="<?php echo htmlspecialchars($grupo); ?>" placeholder="" maxlength="20">
                 </div>
-                 <div class="grupo-campo">
-                    <label>Generacion *</label>
-                    <input type="text" name="Generacion" value="<?php echo htmlspecialchars($generacion); ?>" placeholder="" maxlength="20">
-                </div>
+                
             </div>
 
             <div id="campos_profesor" style="display: <?php echo ($rol_editar === 'profesor') ? 'block' : 'none'; ?>;">
