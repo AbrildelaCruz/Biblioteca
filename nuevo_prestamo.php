@@ -23,7 +23,7 @@ unset($_SESSION['mensaje'], $_SESSION['tipoMensaje']);
     <link rel="icon" type="image/png" href="logobiblioteca.png">
 </head>
 <body class="body2 pagina-nuevo-prestamo">
-    <img src="./biblioteca2.jpeg" alt="" aria-hidden="true" class="fondo-nuevo-prestamo">
+    <img src="./biblioteca4.jpeg" alt="" aria-hidden="true" class="fondo-nuevo-prestamo">
 
     <?php if ($mensaje !== ''): ?>
         <div class="alerta <?php echo $tipoMensaje; ?>" style="padding: 12px; margin: 15px auto; max-width: 700px; text-align: center; border-radius: 6px; font-weight: bold; background-color: <?php echo $tipoMensaje === 'exito' ? '#d4edda' : '#f8d7da'; ?>; color: <?php echo $tipoMensaje === 'exito' ? '#155724' : '#721c24'; ?>;">

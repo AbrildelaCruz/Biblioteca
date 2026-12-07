@@ -280,6 +280,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <label>Matrícula </label>
                     <input type="text" value="<?php echo htmlspecialchars($matricula); ?>" readonly style="background: #F1F5F9; color: #475569; font-weight: bold;">
                 </div>
+                    <div class="grupo-campo">
+                    <label>Generación</label>
+                    <input type="hidden" name="Generacion" id="input_generacion_alumno" value="<?php echo htmlspecialchars($generacion); ?>">
+                </div>
             <?php endif; ?>
 
             <div class="grid-dos-columnas" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px;">
@@ -295,10 +299,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <label>Apellido Materno</label>
                     <input type="text" name="Apellido_Materno" id="input_ap_materno" value="<?php echo htmlspecialchars($apellido_materno); ?>" maxlength="100">
                 </div>
-                 <div class="grupo-campo">
-                    <label>Generación</label>
-                    <input type="text" name="Generacion" id="input_generacion" value="<?php echo htmlspecialchars($generacion); ?>" maxlength="100">
-                </div>
+                 
             </div>
 
             <div id="campos_alumno" style="display: <?php echo ($rol_editar === 'alumno') ? 'grid' : 'none'; ?>; grid-template-columns: 1fr 1fr; gap: 15px;">
@@ -354,8 +355,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php if ($modo_editar): ?>
                 <a href="<?php echo ($rol_editar === 'alumno') ? 'ver_alumnos.php' : 'ver_profesores.php'; ?>" style="text-align: center; color: #DC3545; font-weight: bold; text-decoration: none;">❌ Cancelar Edición</a>
             <?php endif; ?>
-        </form>
-             </form>
+            </form>
 
         <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;">
             <a href="ver_alumnos.php" style="flex: 1; text-align: center; background-color: #0F4C81; color: white; padding: 10px; border-radius: 6px; text-decoration: none; font-weight: bold;">👥 Ver Alumnos</a>
@@ -375,7 +375,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         document.getElementById('campos_alumno_top').style.display = esAlumno ? 'block' : 'none';
         document.getElementById('campos_alumno').style.display = esAlumno ? 'grid' : 'none';
         document.getElementById('campos_profesor').style.display = (rol === 'profesor') ? 'block' : 'none';
-    }
+   document.getElementById('input_generacion').value = data.datos.generacion || '';
+            }
 
     const inputMatEscolar = document.getElementById('input_matricula_escolar');
     const estadoBusqueda = document.getElementById('estado_busqueda_mat');

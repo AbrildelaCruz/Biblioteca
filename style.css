@@ -1689,10 +1689,22 @@ body.body2::-webkit-scrollbar-thumb:hover {
     gap: 20px;
 }
 
+/* Tarjetas claras para los tres rankings sobre la imagen de fondo */
+body.pagina-estadisticas .panel-ranking {
+    background: rgba(255, 255, 255, 0.97);
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+}
+
 .tabla-mini {
     width: 100%;
     border-collapse: collapse;
     font-size: 13px;
+    background: #FFFFFF;
+    border-radius: 8px;
+    overflow: hidden;
 }
 
 .tabla-mini th {
@@ -1708,6 +1720,15 @@ body.body2::-webkit-scrollbar-thumb:hover {
     padding: 9px 10px;
     border-bottom: 1px solid #E2E8F0;
     color: #1E293B;
+    background: rgba(255, 255, 255, 0.98);
+}
+
+body.pagina-estadisticas .tabla-mini tbody tr:nth-child(even) td {
+    background: #F7FAFF;
+}
+
+body.pagina-estadisticas .tabla-mini tbody tr:hover td {
+    background: #EAF2FC;
 }
 
 .tabla-mini .centrado {

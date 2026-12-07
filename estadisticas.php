@@ -209,7 +209,7 @@ if ($vista === 'general') {
     <link rel="stylesheet" href="style.css?v=<?php echo time(); ?>">
     <link rel="icon" type="image/png" href="logobiblioteca.png">
 </head>
-<body class="body2">
+<body class="body2 pagina-estadisticas" style="background-image: url('./biblioteca4.jpeg') !important; background-position: center center !important; background-size: cover !important; background-repeat: no-repeat !important; background-attachment: fixed !important;">
 
     <div class="contenedor-estadisticas">
 
