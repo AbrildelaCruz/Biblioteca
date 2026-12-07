@@ -96,6 +96,7 @@ if (isset($_GET['eliminar_rol'], $_GET['eliminar_id'])) {
         exit();
     }
 }
+
 // 3. PROCESAR FORMULARIO (REGISTRAR O ACTUALIZAR)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $rol = trim($_POST['rol'] ?? '');
@@ -104,7 +105,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nombre = trim($_POST['Nombre'] ?? '');
     $apellido_paterno = trim($_POST['Apellido_Paterno'] ?? '');
     $apellido_materno = trim($_POST['Apellido_Materno'] ?? '');
-
 
     if ($rol === '' || $nombre === '' || $apellido_paterno === '') {
         $_SESSION['mensaje'] = "⚠️ Selecciona el rol y llena al menos Nombre y Apellido Paterno.";
@@ -173,7 +173,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 throw new Exception($conexion->error);
             }
-              } catch (Throwable $e) {
+        } catch (Throwable $e) {
             $_SESSION['mensaje'] = ($e->getCode() == 1062)
                 ? "⚠️ Ya existe un alumno registrado con esa Matrícula de Control Escolar."
                 : "❌ Error al guardar alumno: " . $e->getMessage();
@@ -210,8 +210,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $chk->close();
                     if ($existe_mat) $sig++;
                 } while ($existe_mat);
-
-                $stmt = $conexion->prepare("INSERT INTO profesores (Matricula, Nombre, Apellido_Paterno, Apellido_Materno, Materia) VALUES (?, ?, ?, ?, ?)");
+                 $stmt = $conexion->prepare("INSERT INTO profesores (Matricula, Nombre, Apellido_Paterno, Apellido_Materno, Materia) VALUES (?, ?, ?, ?, ?)");
                 $stmt->bind_param("sssss", $matricula, $nombre, $apellido_paterno, $apellido_materno, $materia);
                 $msg_ok = "✅ Profesor registrado correctamente con matrícula $matricula.";
             }
@@ -254,7 +253,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="contenedor-formulario" style="max-width: 780px;">
         <h2><?php echo $modo_editar ? '📝 Modificar Usuario' : '👥 Registro de Usuarios'; ?></h2>
 
-         <form method="POST" action="registrar_usuario.php" style="display: flex; flex-direction: column; gap: 16px;">
+        <form method="POST" action="registrar_usuario.php" style="display: flex; flex-direction: column; gap: 16px;">
             <input type="hidden" name="id_editar" value="<?php echo $id_editar; ?>">
 
             <div class="grupo-campo">
@@ -381,7 +380,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (inputMatEscolar) {
         inputMatEscolar.addEventListener('input', function () {
-            clearTimeout(timerMat);
+                 clearTimeout(timerMat);
             const mat = this.value.trim();
 
             if (mat.length < 3) {
@@ -411,7 +410,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         });
     }
 
-    // Búsqueda al escribir el Nombre
     const inputNombre = document.getElementById('input_nombre');
     const boxSugerencias = document.getElementById('sugerencias_nombre');
     let timerNom = null;
@@ -421,3 +419,53 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             clearTimeout(timerNom);
             const rol = document.getElementById('select_rol').value;
             const texto = this.value.trim();
+
+            if (rol !== 'alumno' || texto.length < 3) {
+                boxSugerencias.style.display = 'none';
+                return;
+            }
+
+            timerNom = setTimeout(() => {
+                fetch('buscar_matricula_escolar.php?q=' + encodeURIComponent(texto))
+                    .then(res => res.json())
+                    .then(data => {
+                        boxSugerencias.innerHTML = '';
+                        if (data.resultados && data.resultados.length > 0) {
+                            data.resultados.forEach(alumna => {
+                                const item = document.createElement('div');
+                                item.style.padding = '8px 12px';
+                                item.style.cursor = 'pointer';
+                                item.style.borderBottom = '1px solid #F1F5F9';
+                                item.style.fontSize = '13px';
+                                item.innerHTML = `<strong>${alumna.nombre} ${alumna.apellido_paterno} ${alumna.apellido_materno || ''}</strong><br><small style="color:#0F4C81;">Matrícula: ${alumna.matricula_escolar} | Gen: ${alumna.generacion || 'N/A'}</small>`;
+                                
+                                item.addEventListener('click', () => {
+                                    document.getElementById('input_matricula_escolar').value = alumna.matricula_escolar || '';
+                                    document.getElementById('input_nombre').value = alumna.nombre || '';
+                                    document.getElementById('input_ap_paterno').value = alumna.apellido_paterno || '';
+                                    document.getElementById('input_ap_materno').value = alumna.apellido_materno || '';
+                                    document.getElementById('input_generacion').value = alumna.generacion || '';
+                                    estadoBusqueda.style.color = '#15803D';
+                                    estadoBusqueda.textContent = '✅ Alumna seleccionada (Matrícula: ' + alumna.matricula_escolar + ')';
+                                    boxSugerencias.style.display = 'none';
+                                });
+                                boxSugerencias.appendChild(item);
+                            });
+                            boxSugerencias.style.display = 'block';
+                        } else {
+                            boxSugerencias.style.display = 'none';
+                        }
+                    })
+                    .catch(err => console.error('Error:', err));
+            }, 250);
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!inputNombre.contains(e.target) && !boxSugerencias.contains(e.target)) {
+                boxSugerencias.style.display = 'none';
+            }
+        });
+    }
+    </script>
+</body>
+</html>
