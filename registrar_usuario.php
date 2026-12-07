@@ -264,15 +264,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <option value="profesor" <?php echo ($rol_editar === 'profesor') ? 'selected' : ''; ?>>Profesor</option>
                 </select>
             </div>
-
             <div id="campos_alumno_top" style="display: <?php echo ($rol_editar === 'alumno') ? 'block' : 'none'; ?>;">
-                <div class="grupo-campo">
-                    <label>Matrícula *</label>
-                    <input type="text" name="Matricula_escolar" id="input_matricula_escolar" value="<?php echo htmlspecialchars($matricula_escolar); ?>" placeholder="Escribe la matrícula o busca por nombre abajo" maxlength="30" autocomplete="off">
-                    <small id="estado_busqueda_mat" style="display:block; margin-top:5px; font-weight:600; color:#475569;"></small>
-                </div>
-            </div>
+    <div class="grupo-campo">
+        <label>Matrícula *</label>
+        <input type="text" name="Matricula_escolar" id="input_matricula_escolar" value="<?php echo htmlspecialchars($matricula_escolar); ?>" placeholder="Escribe la matrícula (ej. 32119)" maxlength="30" autocomplete="off">
+        <small id="estado_busqueda_mat" style="display:block; margin-top:5px; font-weight:600; color:#475569;"></small>
+    </div>
+</div>
 
+<!-- 2. CUADROS INDEPENDIENTES DE NOMBRE Y APELLIDOS -->
+<div class="grid-dos-columnas" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px;">
+    <div class="grupo-campo" style="position: relative;">
+        <label>Nombre(s) *</label>
+        <input type="text" name="Nombre" id="input_nombre" value="<?php echo htmlspecialchars($nombre); ?>" placeholder="Escribe el nombre para buscar" maxlength="100" autocomplete="off" required>
+        <div id="sugerencias_nombre" style="display:none; position:absolute; top:100%; left:0; right:0; background:#fff; border:1px solid #CBD5E1; border-radius:6px; max-height:220px; overflow-y:auto; z-index:1000; box-shadow:0 4px 6px rgba(0,0,0,0.1);"></div>
+    </div>
+    <div class="grupo-campo">
+        <label>Apellido Paterno *</label>
+        <input type="text" name="Apellido_Paterno" id="input_ap_paterno" value="<?php echo htmlspecialchars($apellido_paterno); ?>" maxlength="100" required>
+    </div>
+    <div class="grupo-campo">
+        <label>Apellido Materno</label>
+        <input type="text" name="Apellido_Materno" id="input_ap_materno" value="<?php echo htmlspecialchars($apellido_materno); ?>" maxlength="100">
+    </div>
+</div>
+
+          
             <?php if ($modo_editar && $rol_editar === 'alumno'): ?>
                 <div class="grupo-campo">
                     <label>Matrícula del Sistema</label>
