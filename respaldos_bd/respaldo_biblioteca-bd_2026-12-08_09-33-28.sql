@@ -1,5 +1,5 @@
 -- Respaldo Automatico de Base de Datos: biblioteca-bd
--- Fecha de generacion: 07/12/2026 16:15:20
+-- Fecha de generacion: 08/12/2026 09:33:28
 SET FOREIGN_KEY_CHECKS=0;
 
 DROP TABLE IF EXISTS `alumnos`;

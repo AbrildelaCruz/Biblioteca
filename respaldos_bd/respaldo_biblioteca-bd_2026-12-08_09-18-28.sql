@@ -1,5 +1,5 @@
 -- Respaldo Automatico de Base de Datos: biblioteca-bd
--- Fecha de generacion: 07/12/2026 15:06:31
+-- Fecha de generacion: 08/12/2026 09:18:28
 SET FOREIGN_KEY_CHECKS=0;
 
 DROP TABLE IF EXISTS `alumnos`;
@@ -18,7 +18,7 @@ CREATE TABLE `alumnos` (
   `Renovación` date DEFAULT NULL,
   PRIMARY KEY (`id_Alumnos`),
   UNIQUE KEY `Matricula` (`Matricula`)
-) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 INSERT INTO `alumnos` VALUES("13", "SUL-26-001", NULL, "Guadalupe", "Santos", "García", "Hna. Griseida", "Sta.Bernardita", "2", "502", NULL, NULL);
 INSERT INTO `alumnos` VALUES("14", "SUL-26-014", NULL, "Diana", "Sánchez", "García", "Hna. Rosario", "Sta.Adela", "3", "503", NULL, NULL);
