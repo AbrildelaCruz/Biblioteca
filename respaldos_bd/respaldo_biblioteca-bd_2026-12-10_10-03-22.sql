@@ -1,5 +1,5 @@
 -- Respaldo Automatico de Base de Datos: biblioteca-bd
--- Fecha de generacion: 08/12/2026 10:56:54
+-- Fecha de generacion: 10/12/2026 10:03:22
 SET FOREIGN_KEY_CHECKS=0;
 
 DROP TABLE IF EXISTS `alumnos`;
@@ -29,15 +29,6 @@ INSERT INTO `alumnos` VALUES("18", "SUL-26-018", NULL, "Abril", "de la Cruz", "G
 INSERT INTO `alumnos` VALUES("19", "SUL-26-019", NULL, "Ailyn", "Escalante", "Cortés", "Hna. Cruz", "Sta.Magdalena", "5", "2°D", NULL, NULL);
 INSERT INTO `alumnos` VALUES("20", "SUL-26-020", NULL, "Karen Jaret", "Narciso", "Gonzales", "Hna.Roberta", "Sta.Amalia", "4", "3°I", NULL, NULL);
 INSERT INTO `alumnos` VALUES("21", "SUL-26-021", NULL, "Sarhaí", "Molina", "Santos", "Hna.Bruna", "Sta. Rebeca", "5", "202", NULL, NULL);
-
-DROP TABLE IF EXISTS `inventario`;
-CREATE TABLE `inventario` (
-  `id_inventario` int(11) NOT NULL,
-  `id_libro` int(11) NOT NULL,
-  `Estado_conservación` varchar(100) DEFAULT NULL,
-  PRIMARY KEY (`id_inventario`),
-  KEY `id_libro` (`id_libro`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 DROP TABLE IF EXISTS `libros`;
 CREATE TABLE `libros` (
