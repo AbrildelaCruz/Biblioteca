@@ -286,7 +286,7 @@ $categorias_disponibles = [
             });
 
             tarjetasFiltradas.slice(inicio, fin).forEach(tarjeta => {
-                tarjeta.style.setProperty('display', 'block', 'important');
+                tarjeta.style.setProperty('display', 'grid', 'important');
             });
 
             generarBotonesPaginador(totalPaginas);
