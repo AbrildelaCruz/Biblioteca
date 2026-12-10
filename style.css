@@ -2120,15 +2120,17 @@ body.fondo-biblioteca3::before {
 }
 
 .titulo-seccion-catalogo {
-    color: #0F4C81;
+    color: #FFFFFF;
     text-align: center;
     margin-top: 20px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
 }
 
 .subtitulo-seccion-catalogo {
     text-align: center;
-    color: #475569;
+    color: #FFFFFF;
     margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
 }
 
 .mensaje-vacio-catalogo {
