@@ -2171,6 +2171,37 @@ body.fondo-biblioteca3::before {
     color: #334155;
 }
 
+body.scroll-catalogo .tarjeta-libro {
+    display: grid !important;
+    grid-template-columns: 84px minmax(0, 1fr) !important;
+    column-gap: 14px;
+    align-items: start;
+}
+
+body.scroll-catalogo .logo-tarjeta-libro {
+    width: 84px;
+    height: 60px;
+    margin: 0;
+}
+
+body.scroll-catalogo .info-libro-completa {
+    min-width: 0;
+    margin-bottom: 14px;
+    text-align: left;
+}
+
+body.scroll-catalogo .info-libro-completa h3.titulo-libro {
+    color: #0B5E55;
+}
+
+body.scroll-catalogo .info-libro-completa p {
+    color: #263746;
+}
+
+body.scroll-catalogo .formulario-prestamo {
+    grid-column: 1 / -1;
+}
+
 .semaforo {
     display: inline-block;
     margin-top: 6px;
