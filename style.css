@@ -746,6 +746,15 @@ body, html {
     box-sizing: border-box !important;
 }
 
+.logo-tarjeta-libro {
+    display: block;
+    width: 84px;
+    height: 60px;
+    margin: 0 0 12px;
+    object-fit: contain;
+    object-position: left center;
+}
+
 /* ==========================================================================
    🔓 SCROLL EXCLUSIVO PARA CATÁLOGO INTERACTIVO
    ========================================================================== */
