@@ -40,9 +40,10 @@ $categorias_disponibles = [
         </div>
     <?php endif; ?>
 
-    
-    <h2 class="titulo-seccion-catalogo">📚 Catálogo</h2>
-    <p class="subtitulo-seccion-catalogo">Busca por categoría o por libro, título o/y autor.</p>
+     <div class="tarjeta-encabezado">
+        <h2>📚 Catálogo</h2>
+        <p>Busca por categoría o por libro, título o/y autor.</p>
+    </div>
 
     <!-- BOTONES DE CATEGORÍAS -->
     <div class="barra-categorias">

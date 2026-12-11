@@ -101,11 +101,11 @@ $resultado_retrasados = $conexion->query($sql_retrasados);
         </div>
     <?php endif; ?>
 
-    <h2 style="text-align: center; color: #991B1B; margin-top: 30px;">⚠️ Módulo de Entregas Retrasadas</h2>
-    <p style="text-align: center; color: #475569; margin-bottom: 20px;">
-        Listado automático de libros vencidos (a partir de <b>1 día</b> de retraso).
-    </p>
-
+        <div class="tarjeta-encabezado">
+        <h2>⚠️ Módulo de Entregas Retrasadas</h2>
+        <p>Listado automático de libros vencidos (a partir de <b>1 día</b> de retraso).</p>
+    </div>
+    
     <div class="tabla-responsiva">
         <table class="tabla-datos" style="max-width: 95%; margin: 20px auto; font-size: 13px;">
             <thead>

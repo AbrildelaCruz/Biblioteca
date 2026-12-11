@@ -1,6 +1,5 @@
 <?php
-session_start();
-include 'conexion.php'; // Tu conexión a la base de datos
+include 'conexion.php'; // Ya inicia sesión y crea la variable $conexion
 
 if (isset($_SESSION['admin_autenticado']) && $_SESSION['admin_autenticado'] === true) {
     header("Location: registro.php");
@@ -12,18 +11,20 @@ $error = "";
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $clave_ingresada = $_POST['password'] ?? '';
 
-    $sql = "SELECT contrasena FROM administradores WHERE usuario = 'admin' LIMIT 1";
-    $resultado = $conn->query($sql);
+    $sql = "SELECT contrasena FROM administrador WHERE usuario = 'admin' LIMIT 1";
+    $resultado = $conexion->query($sql);
 
     if ($resultado && $fila = $resultado->fetch_assoc()) {
-        // password_verify quita el "disfraz" y comprueba si es "biblioteca"
-        if (password_verify($clave_ingresada, $fila['contrasena'])) {
+        // Acepta tanto texto normal ('biblioteca') como contraseña encriptada con hash
+        if ($clave_ingresada === $fila['contrasena'] || password_verify($clave_ingresada, $fila['contrasena'])) {
             $_SESSION['admin_autenticado'] = true;
             header("Location: registro.php");
             exit();
         } else {
             $error = "❌ Contraseña incorrecta. Intenta de nuevo.";
         }
+    } else {
+        $error = "❌ No se encontró el usuario administrador en la base de datos.";
     }
 }
 ?>
