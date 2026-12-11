@@ -114,7 +114,7 @@ $total_padron = $conexion->query("SELECT COUNT(*) AS t FROM padron_escolar")->fe
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="logobiblioteca.png">
     <!-- Librería para leer archivos Excel (.xlsx, .xls) y CSV directamente -->
-    <script src="https://sheetjs.com"></script>
+<script src="https://sheetjs.com"></script>
 </head>
 <body class="body2 pagina-importar-padron" style="background-image: url('./biblioteca3.jpeg') !important; background-position: center center !important; background-size: cover !important; background-repeat: no-repeat !important; background-attachment: fixed !important;">
     <div class="contenedor-formulario" style="max-width: 680px;">
