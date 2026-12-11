@@ -127,7 +127,6 @@ $categorias_disponibles = [
 
     <!-- CONTENEDOR DEL PAGINADOR -->
     <div class="paginador paginador-catalogo" id="paginador-interactivo"></div>
-
     <div class="z1">
         <a class="z2" href="registro.php">REGRESAR</a>
     </div>
@@ -149,8 +148,8 @@ $categorias_disponibles = [
             if (rol === 'alumno' || rol === 'profesor') {
                 wrap.style.display = 'block';
                 input.placeholder = (rol === 'alumno')
-                    ? 'Escribe matrícula (SUL-26-...) o nombre...'
-                    : 'Escribe matrícula (DOC-26-...) o nombre...';
+                    ? 'Matrícula sistema, escolar o nombre...'
+                    : 'Matrícula (DOC-26-...) o nombre...';
                 input.focus();
             } else {
                 wrap.style.display = 'none';
@@ -178,8 +177,12 @@ $categorias_disponibles = [
                             datos.forEach(item => {
                                 const div = document.createElement('div');
                                 div.className = 'item-sug-user';
-                                const extra = (rol === 'alumno') ? ` • Grupo: ${item.grupo}` : '';
-                                div.innerHTML = `<strong>[${item.matricula}]</strong> ${item.nombre} <small>(${extra})</small>`;
+                                if (rol === 'alumno') {
+                                    const esc = item.matricula_escolar ? ` | Esc: ${item.matricula_escolar}` : '';
+                                    div.innerHTML = `<strong>[${item.matricula}${esc}]</strong> ${item.nombre} <small>(Grupo: ${item.grupo})</small>`;
+                                } else {
+                                    div.innerHTML = `<strong>[${item.matricula}]</strong> ${item.nombre} <small>(${item.materia})</small>`;
+                                }
                                 div.onclick = () => seleccionarUsuarioTarjeta(idLibro, rol, item);
                                 cajaSug.appendChild(div);
                             });
@@ -194,7 +197,8 @@ $categorias_disponibles = [
 
         function seleccionarUsuarioTarjeta(idLibro, rol, item) {
             const input = document.getElementById('input_user_' + idLibro);
-            input.value = `[${item.matricula}] ${item.nombre}`;
+            const escTexto = (rol === 'alumno' && item.matricula_escolar) ? ` | Esc: ${item.matricula_escolar}` : '';
+            input.value = `[${item.matricula}${escTexto}] ${item.nombre}`;
             input.readOnly = true;
 
             document.getElementById('btn_limpiar_' + idLibro).style.display = 'inline-block';
@@ -206,12 +210,10 @@ $categorias_disponibles = [
             if (rol === 'alumno') {
                 hiddenAl.value = item.id;
                 hiddenAl.disabled = false;
-                hiddenProf.value = '';
                 hiddenProf.disabled = true;
             } else {
                 hiddenProf.value = item.id;
                 hiddenProf.disabled = false;
-                hiddenAl.value = '';
                 hiddenAl.disabled = true;
             }
         }
@@ -247,7 +249,7 @@ $categorias_disponibles = [
             const filtro = document.getElementById('buscar-libro').value.toLowerCase().trim();
             const todasLasTarjetas = Array.from(document.getElementsByClassName('tarjeta-libro'));
             const mensajeVacio = document.getElementById('mensaje-vacio');
-            
+
             tarjetasFiltradas = [];
 
             todasLasTarjetas.forEach(tarjeta => {
@@ -299,47 +301,53 @@ $categorias_disponibles = [
 
             if (totalPaginas <= 1) return;
 
-            const btnAnterior = document.createElement('a');
-            btnAnterior.href = '#';
-            btnAnterior.textContent = '« Anterior';
-            if (paginaActual === 1) btnAnterior.classList.add('deshabilitado');
-            btnAnterior.onclick = (e) => {
-                e.preventDefault();
-                if (paginaActual > 1) {
-                    paginaActual--;
-                    renderizarPagina();
-                    desplazarAlCatalogo();
-                }
-            };
-            contenedor.appendChild(btnAnterior);
-
-            for (let i = 1; i <= totalPaginas; i++) {
-                const btnNum = document.createElement('a');
-                btnNum.href = '#';
-                btnNum.textContent = i;
-                if (i === paginaActual) btnNum.classList.add('activa');
-                btnNum.onclick = (e) => {
+            const crearBoton = (texto, paginaDestino, esActiva = false, deshabilitado = false) => {
+                const btn = document.createElement('a');
+                btn.href = '#';
+                btn.textContent = texto;
+                if (esActiva) btn.classList.add('activa');
+                if (deshabilitado) btn.classList.add('deshabilitado');
+                btn.onclick = (e) => {
                     e.preventDefault();
-                    paginaActual = i;
-                    renderizarPagina();
-                    desplazarAlCatalogo();
+                    if (!deshabilitado && paginaActual !== paginaDestino) {
+                        paginaActual = paginaDestino;
+                        renderizarPagina();
+                        desplazarAlCatalogo();
+                    }
                 };
-                contenedor.appendChild(btnNum);
+                return btn;
+            };
+
+            const crearPuntos = () => {
+                const span = document.createElement('span');
+                span.className = 'paginador-puntos';
+                span.textContent = '...';
+                return span;
+            };
+
+            contenedor.appendChild(crearBoton('« Anterior', paginaActual - 1, false, paginaActual === 1));
+
+            if (paginaActual > 3) {
+                contenedor.appendChild(crearBoton('1', 1, paginaActual === 1));
+                if (paginaActual > 4) {
+                    contenedor.appendChild(crearPuntos());
+                }
             }
 
-            const btnSiguiente = document.createElement('a');
-            btnSiguiente.href = '#';
-            btnSiguiente.textContent = 'Siguiente »';
-            if (paginaActual === totalPaginas) btnSiguiente.classList.add('deshabilitado');
-            btnSiguiente.onclick = (e) => {
-                e.preventDefault();
-                if (paginaActual < totalPaginas) {
-                    paginaActual++;
-                    renderizarPagina();
-                    desplazarAlCatalogo();
+            const inicioRango = Math.max(1, paginaActual - 2);
+            const finRango = Math.min(totalPaginas, paginaActual + 2);
+
+            for (let i = inicioRango; i <= finRango; i++) {
+                contenedor.appendChild(crearBoton(i, i, i === paginaActual));
+            }
+
+            if (paginaActual < totalPaginas - 2) {
+                if (paginaActual < totalPaginas - 3) {
+                    contenedor.appendChild(crearPuntos());
                 }
-            };
-            contenedor.appendChild(btnSiguiente);
+                contenedor.appendChild(crearBoton(totalPaginas, totalPaginas, paginaActual === totalPaginas));
+            }
+             contenedor.appendChild(crearBoton('Siguiente »', paginaActual + 1, false, paginaActual === totalPaginas));
         }
 
         function desplazarAlCatalogo() {

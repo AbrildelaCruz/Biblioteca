@@ -216,7 +216,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 if (isset($_GET['eliminar_id'])) {
     $id_a_borrar = filter_input(INPUT_GET, 'eliminar_id', FILTER_VALIDATE_INT);
     if ($id_a_borrar) {
-         $stmt_borrar = $conexion->prepare('DELETE FROM libros WHERE id_libro = ?');
+        $stmt_borrar = $conexion->prepare('DELETE FROM libros WHERE id_libro = ?');
         if ($stmt_borrar) {
             $stmt_borrar->bind_param('i', $id_a_borrar);
             if ($stmt_borrar->execute()) {
@@ -233,16 +233,6 @@ if (isset($_GET['eliminar_id'])) {
     exit();
 }
 
-$campos_grid = [
-    ['id' => 'input_Materia', 'name' => 'Encabezamiento_de_Materia', 'label' => 'Encabezamiento de Materia', 'type' => 'text', 'val' => $encabezamiento_de_materia, 'max' => 255],
-    ['id' => 'input_Editorial', 'name' => 'Editorial', 'label' => 'Editorial', 'type' => 'text', 'val' => $editorial, 'max' => 100],
-    ['id' => 'input_ISBN', 'name' => 'ISBN', 'label' => 'ISBN / Código', 'type' => 'text', 'val' => $isbn, 'max' => 50],
-    ['id' => 'input_ano', 'name' => 'ano', 'label' => 'Año', 'type' => 'number', 'val' => $ano, 'max' => 9999],
-    ['id' => 'input_clasificacion', 'name' => 'clasificacion', 'label' => 'Clasificación', 'type' => 'text', 'val' => $clasificacion, 'max' => 100],
-    ['id' => 'input_Pais', 'name' => 'Pais', 'label' => 'País', 'type' => 'text', 'val' => $pais, 'max' => 50],
-    ['id' => 'input_Idioma', 'name' => 'Idioma', 'label' => 'Idioma', 'type' => 'text', 'val' => $idioma, 'max' => 50],
-];
-
 $comprometidos_ui = max($ejemplares_prestados, max(0, $ejemplares_totales - $ejemplares_disponibles));
 $minimo_permitido = $modo_editar ? max(1, $comprometidos_ui) : 1;
 ?>
@@ -251,99 +241,140 @@ $minimo_permitido = $modo_editar ? max(1, $comprometidos_ui) : 1;
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo $modo_editar ? 'Editar Libro' : 'Registrar Libro'; ?> - Biblioteca Sullivan</title>
+    <title><?php echo $modo_editar ? 'Ficha de Edición de Libro' : 'Registro Bibliográfico'; ?> - Biblioteca Sullivan</title>
     <link rel="stylesheet" href="style.css?v=<?php echo time(); ?>">
 </head>
 <body class="body2 catalogo-admin">
     <div class="z1"><a class="z2" href="registro.php">REGRESAR</a></div>
 
     <div class="tarjeta-encabezado">
-        <h2><?php echo $modo_editar ? '✏️ Editar Libro y Ejemplares en Estantería' : '📚 Registrar Nuevo Libro en Catálogo'; ?></h2>
-        <p><?php echo $modo_editar ? 'Modifica los datos bibliográficos o ajusta la cantidad de ejemplares disponibles.' : 'Completa la ficha bibliográfica para dar de alta un nuevo título.'; ?></p>
+        <h2><?php echo $modo_editar ? '🏛️ Ficha Bibliográfica y Control de Ejemplares' : '📚 Alta de Nuevo Título en Catálogo'; ?></h2>
+        <p><?php echo $modo_editar ? 'Edición formal de metadatos, clasificación y existencias físicas en estantería.' : 'Registra los datos bibliográficos completos para incorporar una obra al acervo.'; ?></p>
     </div>
 
-    <div class="contenedor-formulario">
-        <?php if (!empty($mensaje)): ?>
-            <div class="alerta-form <?php echo $tipoMensaje === 'exito' ? 'alerta-exito' : 'alerta-error'; ?>">
-                <?php echo htmlspecialchars($mensaje); ?>
-            </div>
-        <?php endif; ?>
-
-        <?php if ($modo_editar): ?>
-            <div class="resumen-ejemplares">
-                <span>📦 <strong>Inventario actual:</strong></span>
-                <span class="badge-stock">Total: <?php echo $ejemplares_totales; ?></span>
-                <span class="badge-stock en-estanteria">En estantería: <?php echo $ejemplares_disponibles; ?></span>
-                <span class="badge-stock prestados">Prestados/Apartados: <?php echo $comprometidos_ui; ?></span>
-            </div>
-        <?php endif; ?>
-
-        <form action="catalogo.php" method="POST" class="form-grid-contents">
-            <?php if ($modo_editar): ?>
-                <input type="hidden" name="id_libro" value="<?php echo htmlspecialchars($id_libro); ?>">
+    <div class="ficha-bibliografica">
+        <div class="ficha-cuerpo">
+            <?php if (!empty($mensaje)): ?>
+                <div class="alerta-form <?php echo $tipoMensaje === 'exito' ? 'alerta-exito' : 'alerta-error'; ?>">
+                    <?php echo htmlspecialchars($mensaje); ?>
+                </div>
             <?php endif; ?>
 
-            <div class="grupo-campo">
-                <label for="input_Titulo">Título del Libro: *</label>
-                <input type="text" id="input_Titulo" name="Titulo" value="<?php echo htmlspecialchars($titulo); ?>" required maxlength="255" placeholder="Ej. Cien años de soledad">
-            </div>
-
-            <div class="grupo-campo">
-                <label for="input_Autor">Autor(a): *</label>
-                <input type="text" id="input_Autor" name="Autor" value="<?php echo htmlspecialchars($autor); ?>" required maxlength="255" placeholder="Ej. Gabriel García Márquez">
-            </div>
-
-            <div class="grupo-campo">
-                <label for="input_Categoria">Categoría Literaria: *</label>
-                <select id="input_Categoria" name="Categoria" required>
-                    <?php foreach ($categorias_disponibles as $cat): ?>
-                        <option value="<?php echo htmlspecialchars($cat); ?>" <?php echo ($categoria === $cat) ? 'selected' : ''; ?>>
-                            <?php echo htmlspecialchars($cat); ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-
-            <div class="grupo-campo">
-                <label for="input_Ejemplares">Ejemplares Totales en Inventario: *</label>
-                <div class="control-cantidad">
-                    <button type="button" class="btn-qty" onclick="cambiarCantidad(-1, <?php echo $minimo_permitido; ?>)" title="Quitar ejemplar">−</button>
-                    <input type="number" id="input_Ejemplares" name="Ejemplares_totales"
-                           value="<?php echo htmlspecialchars($ejemplares_totales); ?>"
-                           min="<?php echo $minimo_permitido; ?>" max="999" required>
-                    <button type="button" class="btn-qty" onclick="cambiarCantidad(1, <?php echo $minimo_permitido; ?>)" title="Agregar ejemplar">+</button>
+            <?php if ($modo_editar): ?>
+                <div class="panel-inventario-edicion">
+                    <div class="metrica-libro">
+                        <span class="etiqueta">Inventario Total</span>
+                        <span class="valor"><?php echo $ejemplares_totales; ?></span>
+                    </div>
+                    <div class="metrica-libro disponible">
+                        <span class="etiqueta">En Estantería</span>
+                        <span class="valor"><?php echo $ejemplares_disponibles; ?></span>
+                    </div>
+                    <div class="metrica-libro prestado">
+                        <span class="etiqueta">Prestados / Apartados</span>
+                        <span class="valor"><?php echo $comprometidos_ui; ?></span>
+                    </div>
                 </div>
-                <?php if ($modo_editar && $comprometidos_ui > 0): ?>
-                    <small class="nota-minimo">
-                        Mínimo permitido: <strong><?php echo $minimo_permitido; ?></strong> (prestados/apartados).
-                    </small>
+            <?php endif; ?>
+
+            <form action="catalogo.php" method="POST" class="form-grid-contents">
+                <?php if ($modo_editar): ?>
+                    <input type="hidden" name="id_libro" value="<?php echo htmlspecialchars($id_libro); ?>">
                 <?php endif; ?>
-            </div>
 
-            <?php foreach ($campos_grid as $campo): ?>
+                <div class="seccion-ficha">📖 1. Identificación de la Obra</div>
+
                 <div class="grupo-campo">
-                    <label for="<?php echo $campo['id']; ?>"><?php echo $campo['label']; ?>:</label>
-                    <input type="<?php echo $campo['type']; ?>"
-                           id="<?php echo $campo['id']; ?>"
-                           name="<?php echo $campo['name']; ?>"
-                           value="<?php echo htmlspecialchars($campo['val']); ?>"
-                           <?php echo ($campo['type'] === 'number') ? 'min="0" max="9999"' : 'maxlength="' . $campo['max'] . '"'; ?>>
+                    <label for="input_Titulo">Título del Libro *</label>
+                    <input type="text" id="input_Titulo" name="Titulo" value="<?php echo htmlspecialchars($titulo); ?>" required maxlength="255" placeholder="Ej. Cien años de soledad">
                 </div>
-            <?php endforeach; ?>
 
-            <div class="grupo-campo ancho-completo">
-                <label for="input_descripcion">Sinopsis / Descripción:</label>
-                <textarea id="input_descripcion" name="descripcion" rows="3" placeholder="Breve reseña del contenido del libro..."><?php echo htmlspecialchars($descripcion); ?></textarea>
-            </div>
+                <div class="grupo-campo">
+                    <label for="input_Autor">Autor(a) *</label>
+                    <input type="text" id="input_Autor" name="Autor" value="<?php echo htmlspecialchars($autor); ?>" required maxlength="255" placeholder="Ej. Gabriel García Márquez">
+                </div>
 
-            <button type="submit" class="boton-guardar ancho-completo">
-                <?php echo $modo_editar ? '💾 Guardar Cambios del Libro' : '✅ Registrar Libro en Catálogo'; ?>
-            </button>
+                <div class="grupo-campo">
+                    <label for="input_Categoria">Categoría Literaria *</label>
+                    <select id="input_Categoria" name="Categoria" required>
+                        <?php foreach ($categorias_disponibles as $cat): ?>
+                            <option value="<?php echo htmlspecialchars($cat); ?>" <?php echo ($categoria === $cat) ? 'selected' : ''; ?>>
+                                <?php echo htmlspecialchars($cat); ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
 
-            <a href="ver_catalogo.php" class="ancho-completo link-ver-lista">
-                📚 Ver Lista Completa de Libros
-            </a>
-        </form>
+                <div class="grupo-campo">
+                    <label for="input_Materia">Encabezamiento de Materia</label>
+                    <input type="text" id="input_Materia" name="Encabezamiento_de_Materia" value="<?php echo htmlspecialchars($encabezamiento_de_materia); ?>" maxlength="255" placeholder="Ej. Literatura latinoamericana">
+                </div>
+
+                <div class="seccion-ficha">🏷️ 2. Datos Editoriales y Clasificación</div>
+
+                <div class="grupo-campo">
+                    <label for="input_Editorial">Editorial</label>
+                    <input type="text" id="input_Editorial" name="Editorial" value="<?php echo htmlspecialchars($editorial); ?>" maxlength="100" placeholder="Ej. Alfaguara / Porrúa">
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="input_ISBN">ISBN / Código de Barras</label>
+                    <input type="text" id="input_ISBN" name="ISBN" value="<?php echo htmlspecialchars($isbn); ?>" maxlength="50" placeholder="Ej. 978-84-376-0494-7">
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="input_clasificacion">Clasificación (Dewey / Estante)</label>
+                    <input type="text" id="input_clasificacion" name="clasificacion" value="<?php echo htmlspecialchars($clasificacion); ?>" maxlength="100" placeholder="Ej. 863.44 G216">
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="input_ano">Año de Publicación</label>
+                    <input type="number" id="input_ano" name="ano" value="<?php echo htmlspecialchars($ano); ?>" min="0" max="9999" placeholder="Ej. 2018">
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="input_Pais">País de Edición</label>
+                    <input type="text" id="input_Pais" name="Pais" value="<?php echo htmlspecialchars($pais); ?>" maxlength="50" placeholder="Ej. México">
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="input_Idioma">Idioma</label>
+                    <input type="text" id="input_Idioma" name="Idioma" value="<?php echo htmlspecialchars($idioma); ?>" maxlength="50" placeholder="Ej. Español">
+                </div>
+
+                <div class="seccion-ficha">📦 3. Control de Existencias y Sinopsis</div>
+
+                <div class="grupo-campo">
+                    <label for="input_Ejemplares">Ejemplares Totales en Inventario *</label>
+                    <div class="control-cantidad-formal">
+                        <button type="button" class="btn-qty-formal" onclick="cambiarCantidad(-1, <?php echo $minimo_permitido; ?>)" title="Quitar ejemplar">−</button>
+                        <input type="number" id="input_Ejemplares" name="Ejemplares_totales"
+                               value="<?php echo htmlspecialchars($ejemplares_totales); ?>"
+                               min="<?php echo $minimo_permitido; ?>" max="999" required>
+                        <button type="button" class="btn-qty-formal" onclick="cambiarCantidad(1, <?php echo $minimo_permitido; ?>)" title="Agregar ejemplar">+</button>
+                    </div>
+                    <?php if ($modo_editar && $comprometidos_ui > 0): ?>
+                        <small class="nota-minimo">
+                            Mínimo permitido: <strong><?php echo $minimo_permitido; ?></strong> (ejemplares prestados o apartados).
+                        </small>
+                    <?php endif; ?>
+                </div>
+
+                <div class="grupo-campo ancho-completo">
+                    <label for="input_descripcion">Sinopsis / Notas Bibliográficas</label>
+                    <textarea id="input_descripcion" name="descripcion" rows="3" placeholder="Breve descripción del contenido, edición o estado físico del libro..."><?php echo htmlspecialchars($descripcion); ?></textarea>
+                </div>
+
+                <div class="ficha-acciones">
+                    <a href="ver_catalogo.php" class="btn-secundario-formal">
+                        ← Volver al Catálogo
+                    </a>
+                    <button type="submit" class="btn-guardar-formal">
+                        <?php echo $modo_editar ? '💾 Guardar Cambios en Ficha' : '✅ Registrar Obra en Catálogo'; ?>
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
 
     <script>

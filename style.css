@@ -2473,80 +2473,225 @@ body.scroll-catalogo .formulario-prestamo {
     }
 }
 /* ==========================================================================
-   📦 RESUMEN DE INVENTARIO, CONTROLES DE EJEMPLARES Y ALERTAS (catalogo.php)
+   🏛️ FICHA BIBLIOGRÁFICA FORMAL Y ESTÉTICA (catalogo.php)
    ========================================================================== */
-.resumen-ejemplares {
+.ficha-bibliografica {
+    max-width: 880px;
+    margin: 0 auto 40px auto;
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 18px;
+    border: 1px solid #dbe4ee;
+    box-shadow: 0 14px 35px rgba(15, 76, 129, 0.14);
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.ficha-cuerpo {
+    padding: 28px 34px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 24px;
+}
+
+.seccion-ficha {
     grid-column: 1 / -1;
-    background: #f0f9ff;
-    border: 1px solid #bae6fd;
-    border-left: 5px solid #0284c7;
-    border-radius: 10px;
-    padding: 12px 16px;
-    font-size: 13.5px;
-    color: #0c4a6e;
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    justify-content: space-between;
     align-items: center;
+    gap: 10px;
+    padding-bottom: 8px;
+    margin-top: 6px;
+    border-bottom: 2px solid #e2e8f0;
+    color: #0F4C81;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
 }
 
-.badge-stock {
+.seccion-ficha:first-of-type {
+    margin-top: 0;
+}
+
+/* Tarjetas métricas de inventario en modo edición */
+.panel-inventario-edicion {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 14px;
+    padding: 16px 20px;
+}
+
+.metrica-libro {
     background: #ffffff;
-    border: 1px solid #cbd5e1;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 12.5px;
+    border-radius: 10px;
+    padding: 12px 14px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
 }
 
-.badge-stock.en-estanteria {
+.metrica-libro .etiqueta {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.metrica-libro .valor {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0F4C81;
+}
+
+.metrica-libro.disponible .valor {
     color: #15803d;
 }
 
-.badge-stock.prestados {
+.metrica-libro.prestado .valor {
     color: #b45309;
 }
 
-.control-cantidad {
+/* Campos y etiquetas formales */
+.ficha-cuerpo .grupo-campo {
     display: flex;
-    align-items: center;
-    gap: 8px;
+    flex-direction: column;
 }
 
-.btn-qty {
-    width: 38px;
-    height: 38px;
+.ficha-cuerpo .grupo-campo label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 6px;
+}
+
+.ficha-cuerpo .grupo-campo input,
+.ficha-cuerpo .grupo-campo select,
+.ficha-cuerpo .grupo-campo textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 14.5px;
+    color: #1e293b;
+    background: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+.ficha-cuerpo .grupo-campo input:focus,
+.ficha-cuerpo .grupo-campo select:focus,
+.ficha-cuerpo .grupo-campo textarea:focus {
+    outline: none;
+    border-color: #0F4C81;
+    box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.14);
+}
+
+/* Control numérico elegante de ejemplares */
+.control-cantidad-formal {
+    display: flex;
+    align-items: center;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 4px;
+    width: fit-content;
+}
+
+.btn-qty-formal {
+    width: 36px;
+    height: 36px;
     border-radius: 8px;
     border: none;
     background: #0F4C81;
     color: #ffffff;
-    font-size: 20px;
-    font-weight: bold;
+    font-size: 19px;
+    font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.2s;
+    transition: background 0.2s, transform 0.1s;
 }
 
-.btn-qty:hover {
+.btn-qty-formal:hover {
     background: #0a355c;
 }
 
-.control-cantidad input[type="number"] {
+.btn-qty-formal:active {
+    transform: scale(0.95);
+}
+
+.control-cantidad-formal input[type="number"] {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
     text-align: center;
     font-size: 17px;
     font-weight: 800;
     color: #0F4C81;
-    max-width: 100px;
-    margin-bottom: 0;
+    width: 72px;
+    padding: 6px 4px;
+    margin: 0;
 }
 
 .nota-minimo {
     color: #64748b;
-    display: block;
-    margin-top: 4px;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* Barra inferior de acciones */
+.ficha-acciones {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 18px;
+    margin-top: 6px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.btn-guardar-formal {
+    flex: 1 1 240px;
+    padding: 13px 22px;
+    background: linear-gradient(135deg, #0F4C81 0%, #1d6fa5 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 76, 129, 0.25);
+    transition: transform 0.15s, box-shadow 0.2s;
+}
+
+.btn-guardar-formal:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(15, 76, 129, 0.32);
+}
+
+.btn-secundario-formal {
+    padding: 12px 20px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.btn-secundario-formal:hover {
+    background: #e2e8f0;
 }
 
 .alerta-form {
@@ -2574,15 +2719,269 @@ body.scroll-catalogo .formulario-prestamo {
     display: contents;
 }
 
-.link-ver-lista {
-    text-align: center;
-    display: block;
-    margin-top: 6px;
-    color: #0F4C81;
-    font-weight: 700;
-    text-decoration: none;
+@media screen and (max-width: 700px) {
+    .ficha-cuerpo {
+        grid-template-columns: 1fr;
+        padding: 20px 18px;
+    }
+
+    .panel-inventario-edicion {
+        grid-template-columns: 1fr;
+    }
+
+    .ficha-acciones {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
 }
 
-.link-ver-lista:hover {
-    text-decoration: underline;
+/* ==========================================================================
+   🔢 AJUSTE VISUAL DEL PAGINADOR INTERACTIVO
+   ========================================================================== */
+.paginador.paginador-catalogo {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    width: fit-content !important;
+    max-width: 92% !important;
+    margin: 28px auto 95px auto !important; /* Margen inferior para no tapar REGRESAR */
+    padding: 10px 16px !important;
+    background: rgba(15, 23, 42, 0.55) !important;
+    backdrop-filter: blur(6px);
+    border-radius: 12px !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.paginador.paginador-catalogo a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 38px !important;
+    height: 38px !important; /* Evita que se alarguen hacia abajo */
+    padding: 0 12px !important;
+    background-color: #FFFFFF !important;
+    color: #0F4C81 !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 8px !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    box-sizing: border-box !important;
+}
+
+.paginador.paginador-catalogo a:hover {
+    background-color: #E0F2FE !important;
+    border-color: #38BDF8 !important;
+    transform: translateY(-2px);
+}
+
+.paginador.paginador-catalogo a.activa {
+    background: linear-gradient(135deg, #0F4C81 0%, #2D7BC1 100%) !important;
+    color: #FFFFFF !important;
+    border-color: #FFFFFF !important;
+}
+
+.paginador.paginador-catalogo a.deshabilitado {
+    background-color: rgba(255, 255, 255, 0.65) !important;
+    color: #64748B !important;
+    border-color: transparent !important;
+    pointer-events: none !important;
+}
+
+.paginador-puntos {
+    color: #FFFFFF;
+    font-weight: bold;
+    font-size: 15px;
+    padding: 0 4px;
+    user-select: none;
+}
+
+/* ==========================================================================
+   📋 FICHA FORMAL PARA NUEVO PRÉSTAMO (Conservando estructura original)
+   ========================================================================== */
+body.body2.pagina-nuevo-prestamo .contenedor-formulario.ficha-formal-prestamo {
+    max-width: 780px;
+    margin: 0 auto 85px auto;
+    padding: 28px 34px;
+    background-color: rgba(255, 255, 255, 0.96) !important;
+    border-radius: 18px;
+    border: 1px solid #dbe4ee;
+    box-shadow: 0 14px 35px rgba(15, 76, 129, 0.16);
+}
+
+.ficha-formal-prestamo form {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+}
+
+.ficha-formal-prestamo .seccion-ficha {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 7px;
+    margin-top: 6px;
+    border-bottom: 2px solid #e2e8f0;
+    color: #0F4C81;
+    font-size: 13.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.ficha-formal-prestamo .seccion-ficha:first-of-type {
+    margin-top: 0;
+}
+
+.ficha-formal-prestamo .fila-busqueda-inline {
+    display: flex;
+    gap: 8px;
+}
+
+.ficha-formal-prestamo .btn-cambiar-seleccion {
+    display: none;
+    background: #DC3545;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 0 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.ficha-formal-prestamo .btn-cambiar-seleccion:hover {
+    background: #b91c1c;
+}
+
+.ficha-formal-prestamo .lista-desplegable-ajax {
+    display: none;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    background: #FFFFFF;
+    max-height: 190px;
+    overflow-y: auto;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    margin-top: 6px;
+}
+
+.ficha-formal-prestamo .tarjeta-datos-auto {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    padding: 16px 18px;
+    border-radius: 12px;
+    border: 1px solid #bfdbfe;
+    border-left: 5px solid #0F4C81;
+}
+
+.ficha-formal-prestamo .tarjeta-datos-auto input[readonly] {
+    background-color: #FFFFFF !important;
+    color: #1e293b !important;
+    font-weight: 600;
+    border-color: #cbd5e1 !important;
+}
+
+.ficha-formal-prestamo .col-span-2 {
+    grid-column: 1 / -1;
+}
+
+.ficha-formal-prestamo .boton-guardar {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    background: linear-gradient(135deg, #0F4C81 0%, #1d6fa5 100%);
+    border-radius: 10px;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(15, 76, 129, 0.25);
+}
+
+@media screen and (max-width: 650px) {
+    body.body2.pagina-nuevo-prestamo .contenedor-formulario.ficha-formal-prestamo {
+        padding: 20px 16px;
+    }
+
+    .ficha-formal-prestamo .tarjeta-datos-auto {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   📐 INICIAR CONTENIDO DE TARJETAS JUSTO DEBAJO DEL LOGO
+   ========================================================================== */
+body.scroll-catalogo .tarjeta-libro {
+    padding-top: 132px !important; /* 124px donde termina el logo + 8px de aire */
+}
+
+body.scroll-catalogo .info-libro-completa {
+    margin-top: 0 !important;
+    padding-top: 4px !important;
+}
+
+/* ==========================================================================
+   🔍 FIX DE LISTA DESPLEGABLE DE MATRÍCULAS EN TARJETAS (catalogo_interactivo)
+   ========================================================================== */
+.tarjeta-libro {
+    overflow: visible !important;
+}
+
+.sugerencias-usuario-tarjeta {
+    position: relative;
+    z-index: 999;
+    background: #ffffff;
+    border: 1.5px solid #0F4C81;
+    border-radius: 8px;
+    margin-top: 4px;
+    max-height: 170px;
+    overflow-y: auto;
+    box-shadow: 0 8px 20px rgba(15, 76, 129, 0.22);
+}
+
+.item-sug-user {
+    padding: 8px 10px;
+    font-size: 12.5px;
+    color: #1e293b;
+    border-bottom: 1px solid #e2e8f0;
+    cursor: pointer;
+    line-height: 1.35;
+}
+
+.item-sug-user:last-child {
+    border-bottom: none;
+}
+
+.item-sug-user:hover {
+    background-color: #eff6ff;
+    color: #0F4C81;
+}
+
+/* ==========================================================================
+   🔓 VISIBILIDAD DE SUGERENCIAS EN TARJETAS DEL CATÁLOGO INTERACTIVO
+   ========================================================================== */
+body.scroll-catalogo .tarjeta-libro {
+    overflow: visible !important;
+}
+
+body.scroll-catalogo .tarjeta-libro::before {
+    border-radius: 15px 15px 0 0;
+}
+
+.sugerencias-user-catalogo {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 9999 !important;
+    background: #FFFFFF;
+    border: 1.5px solid #0F4C81;
+    border-radius: 8px;
+    max-height: 170px;
+    overflow-y: auto;
+    box-shadow: 0 10px 24px rgba(15, 76, 129, 0.25);
+    text-align: left;
 }

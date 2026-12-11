@@ -32,16 +32,18 @@ unset($_SESSION['mensaje'], $_SESSION['tipoMensaje']);
     <?php endif; ?>
 
     
-        <div class="tarjeta-encabezado">
-    <h2>📖 Nuevo Préstamo o Apartado</h2>
-    <p>Selecciona el lector, elige el libro disponible y define la fecha límite.</p>
-</div>
-        
-        <form action="procesar_movimiento.php" method="POST" id="formPrestamo" onsubmit="return validarFormularioCompleto()" style="display: flex; flex-direction: column; gap: 15px;">
-            
-            <!-- 1. Tipo de Usuario -->
+         <div class="tarjeta-encabezado">
+        <h2>📖 Nuevo Préstamo o Apartado</h2>
+        <p>Selecciona el lector, elige el libro disponible y define el tipo de movimiento.</p>
+    </div>
+
+    <div class="contenedor-formulario ficha-formal-prestamo">
+        <form action="procesar_movimiento.php" method="POST" id="formPrestamo" onsubmit="return validarFormularioCompleto()">
+
+            <div class="seccion-ficha">👤 1. Identificación del Lector</div>
+
             <div class="grupo-campo">
-                <label>1. Tipo de Usuario *</label>
+                <label>Tipo de Usuario *</label>
                 <select name="tipo_usuario" id="tipo_usuario" required onchange="reiniciarBuscadorUsuario()">
                     <option value="">-- Selecciona Alumno o Profesor --</option>
                     <option value="alumno">Alumno</option>
@@ -49,21 +51,20 @@ unset($_SESSION['mensaje'], $_SESSION['tipoMensaje']);
                 </select>
             </div>
 
-            <!-- 2. Buscador de Usuario por Matrícula o Nombre -->
             <div class="grupo-campo" id="bloque_busqueda" style="display: none;">
-                <label id="etiqueta_busqueda">2. Buscar por Matrícula *</label>
-                <div style="display: flex; gap: 8px;">
+                <label id="etiqueta_busqueda">Buscar por Matrícula *</label>
+                <div class="fila-busqueda-inline">
                     <input type="text" id="input_matricula" autocomplete="off" placeholder="Escribe matrícula o nombre..." onkeyup="buscarPorMatricula()">
-                    <button type="button" id="btn_cambiar_usuario" onclick="limpiarSeleccionUsuario()" style="display: none; background: #DC3545; color: white; border: none; border-radius: 8px; padding: 0 14px; font-weight: bold; cursor: pointer;">Cambiar</button>
+                    <button type="button" id="btn_cambiar_usuario" class="btn-cambiar-seleccion" onclick="limpiarSeleccionUsuario()">Cambiar</button>
                 </div>
-                <div id="lista_coincidencias" style="display: none; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; max-height: 180px; overflow-y: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-top: 5px;"></div>
+                <div id="lista_coincidencias" class="lista-desplegable-ajax"></div>
 
                 <input type="hidden" name="id_alumno" id="hidden_id_alumno" disabled>
                 <input type="hidden" name="id_profesor" id="hidden_id_profesor" disabled>
             </div>
 
             <!-- Datos Autocompletados de Alumno -->
-            <div id="datos_auto_alumno" class="grid-dos-columnas" style="display: none; grid-template-columns: 1fr 1fr; gap: 12px; background: #F8FAFC; padding: 15px; border-radius: 8px; border: 1px solid #DDE6ED;">
+            <div id="datos_auto_alumno" class="tarjeta-datos-auto">
                 <div class="grupo-campo"><label>Matrícula</label><input type="text" id="auto_al_matricula" readonly></div>
                 <div class="grupo-campo"><label>Nombre Completo</label><input type="text" id="auto_al_nombre" readonly></div>
                 <div class="grupo-campo"><label>Madre Encargada</label><input type="text" id="auto_al_madre" readonly></div>
@@ -73,48 +74,50 @@ unset($_SESSION['mensaje'], $_SESSION['tipoMensaje']);
             </div>
 
             <!-- Datos Autocompletados de Profesor -->
-            <div id="datos_auto_profesor" class="grid-dos-columnas" style="display: none; grid-template-columns: 1fr 1fr; gap: 12px; background: #F8FAFC; padding: 15px; border-radius: 8px; border: 1px solid #DDE6ED;">
+            <div id="datos_auto_profesor" class="tarjeta-datos-auto">
                 <div class="grupo-campo"><label>Matrícula Docente</label><input type="text" id="auto_prof_matricula" readonly></div>
                 <div class="grupo-campo"><label>Nombre del Profesor</label><input type="text" id="auto_prof_nombre" readonly></div>
-                <div class="grupo-campo" style="grid-column: 1 / -1;"><label>Academia / Materia(s)</label><input type="text" id="auto_prof_materia" readonly></div>
+                <div class="grupo-campo col-span-2"><label>Academia / Materia(s)</label><input type="text" id="auto_prof_materia" readonly></div>
             </div>
 
-            <!-- 3. Buscador de Libro por Título, Autor o ISBN -->
+            <div class="seccion-ficha">📚 2. Selección del Ejemplar</div>
+
             <div class="grupo-campo">
-                <label>3. Buscar Libro (por Título, Autor o ISBN) *</label>
-                <div style="display: flex; gap: 8px;">
+                <label>Buscar Libro (por Título, Autor o ISBN) *</label>
+                <div class="fila-busqueda-inline">
                     <input type="text" id="input_buscar_libro" autocomplete="off" placeholder="Escribe el título, autor o ISBN del libro..." onkeyup="buscarLibroAuto()">
-                    <button type="button" id="btn_cambiar_libro" onclick="limpiarSeleccionLibro()" style="display: none; background: #DC3545; color: white; border: none; border-radius: 8px; padding: 0 14px; font-weight: bold; cursor: pointer;">Cambiar</button>
+                    <button type="button" id="btn_cambiar_libro" class="btn-cambiar-seleccion" onclick="limpiarSeleccionLibro()">Cambiar</button>
                 </div>
-                <div id="lista_coincidencias_libro" style="display: none; border: 1px solid #CBD5E1; border-radius: 8px; background: #FFFFFF; max-height: 180px; overflow-y: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-top: 5px;"></div>
+                <div id="lista_coincidencias_libro" class="lista-desplegable-ajax"></div>
 
                 <input type="hidden" name="id_libro" id="hidden_id_libro" disabled>
             </div>
 
             <!-- Datos Autocompletados del Libro -->
-            <div id="datos_auto_libro" class="grid-dos-columnas" style="display: none; grid-template-columns: 1fr 1fr; gap: 12px; background: #F8FAFC; padding: 15px; border-radius: 8px; border: 1px solid #DDE6ED;">
-                <div class="grupo-campo" style="grid-column: 1 / -1;"><label>Título del Libro</label><input type="text" id="auto_lib_titulo" readonly></div>
+            <div id="datos_auto_libro" class="tarjeta-datos-auto">
+                <div class="grupo-campo col-span-2"><label>Título del Libro</label><input type="text" id="auto_lib_titulo" readonly></div>
                 <div class="grupo-campo"><label>Autor</label><input type="text" id="auto_lib_autor" readonly></div>
                 <div class="grupo-campo"><label>Categoría</label><input type="text" id="auto_lib_categoria" readonly></div>
                 <div class="grupo-campo"><label>Editorial</label><input type="text" id="auto_lib_editorial" readonly></div>
                 <div class="grupo-campo"><label>ISBN / Disponibles</label><input type="text" id="auto_lib_isbn_disp" readonly></div>
             </div>
 
-            <!-- 4. Tipo de Movimiento -->
+            <div class="seccion-ficha">📅 3. Condiciones del Movimiento</div>
+
             <div class="grupo-campo">
-                <label>4. Acción a realizar *</label>
+                <label>Acción a realizar *</label>
                 <select name="accion" required>
-                    <option value="prestar">Prestar Libro (Entrega en 9 días)</option>
-                    <option value="apartar">Apartar Libro (Reservar por 48 horas)</option>
+                    <option value="prestar">📘 Prestar Libro (Entrega en 9 días)</option>
+                    <option value="apartar">🔖 Apartar Libro (Reservar por 48 horas)</option>
                 </select>
             </div>
 
-            <button type="submit" class="boton-guardar" style="width: 100%; margin-top: 10px;">
+            <button type="submit" class="boton-guardar">
                 🚀 Registrar Movimiento
             </button>
         </form>
     </div>
-
+    
     <div class="z1">
         <a class="z2" href="registro.php">REGRESAR</a>
     </div>
