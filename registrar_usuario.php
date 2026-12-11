@@ -250,6 +250,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     <?php endif; ?>
 
+        <div class="tarjeta-encabezado">
+    <h2>👤 Registro de Usuarios de Biblioteca</h2>
+    <p>Alta y edición de alumnas y docentes con matrícula institucional.</p>
+</div>
+
     <div class="contenedor-formulario" style="max-width: 780px;">
         <h2><?php echo $modo_editar ? '📝 Modificar Usuario' : '👥 Registro de Usuarios'; ?></h2>
 
@@ -276,7 +281,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <div class="grid-dos-columnas" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 15px;">
     <div class="grupo-campo" style="position: relative;">
         <label>Nombre(s) *</label>
-        <input type="text" name="Nombre" id="input_nombre" value="<?php echo htmlspecialchars($nombre); ?>" placeholder="Escribe el nombre para buscar" maxlength="100" autocomplete="off" required>
+        <input type="text" name="Nombre" id="input_nombre" value="<?php echo htmlspecialchars($nombre); ?>" placeholder="Escribe el nombre " maxlength="100" autocomplete="off" required>
         <div id="sugerencias_nombre" style="display:none; position:absolute; top:100%; left:0; right:0; background:#fff; border:1px solid #CBD5E1; border-radius:6px; max-height:220px; overflow-y:auto; z-index:1000; box-shadow:0 4px 6px rgba(0,0,0,0.1);"></div>
     </div>
     <div class="grupo-campo">

@@ -41,9 +41,9 @@ $categorias_disponibles = [
     <?php endif; ?>
 
      <div class="tarjeta-encabezado">
-        <h2>📚 Catálogo</h2>
-        <p>Busca por categoría o por libro, título o/y autor.</p>
-    </div>
+    <h2>📖 Catálogo Interactivo de la Biblioteca</h2>
+    <p>Explora los títulos por categoría literaria y consulta disponibilidad.</p>
+</div>
 
     <!-- BOTONES DE CATEGORÍAS -->
     <div class="barra-categorias">
@@ -287,7 +287,7 @@ $categorias_disponibles = [
             });
 
             tarjetasFiltradas.slice(inicio, fin).forEach(tarjeta => {
-                tarjeta.style.setProperty('display', 'grid', 'important');
+                tarjeta.style.setProperty('display', 'block', 'important');
             });
 
             generarBotonesPaginador(totalPaginas);

@@ -1,6 +1,16 @@
 -- Respaldo Automatico de Base de Datos: biblioteca-bd
--- Fecha de generacion: 10/12/2026 11:48:40
+-- Fecha de generacion: 11/12/2026 09:26:01
 SET FOREIGN_KEY_CHECKS=0;
+
+DROP TABLE IF EXISTS `administrador`;
+CREATE TABLE `administrador` (
+  `id_admin` int(11) NOT NULL AUTO_INCREMENT,
+  `usuario` varchar(50) NOT NULL,
+  `contrasena` varchar(255) NOT NULL,
+  PRIMARY KEY (`id_admin`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `administrador` VALUES("1", "admin", "biblioteca");
 
 DROP TABLE IF EXISTS `alumnos`;
 CREATE TABLE `alumnos` (

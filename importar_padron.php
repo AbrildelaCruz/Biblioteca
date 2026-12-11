@@ -17,7 +17,6 @@ function separarNombreCompleto($texto) {
     if ($n === 1) {
         return [$partes[0], '', ''];
     } elseif ($n === 2) {
-        // Nombre, Apellido Paterno, Apellido Materno
         return [$partes[1], $partes[0], ''];
     } else {
         $ap_pat = $partes[0];
@@ -27,66 +26,81 @@ function separarNombreCompleto($texto) {
     }
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['archivo_csv'])) {
+// Procesar tanto si viene desde Excel/CSV convertido a JSON como si viene por CSV directo
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['filas_json']) || isset($_FILES['archivo_csv']))) {
     $generacion = trim($_POST['generacion'] ?? '');
     $grado = trim($_POST['grado'] ?? '');
 
-    if ($generacion === '' || $_FILES['archivo_csv']['error'] !== UPLOAD_ERR_OK) {
-        $mensaje = "⚠️ Selecciona el archivo CSV y escribe el número de Generación.";
+    if ($generacion === '') {
+        $mensaje = "⚠️ Escribe el número de Generación.";
         $tipo = "error";
     } else {
-        $tmp = $_FILES['archivo_csv']['tmp_name'];
-        $contenido = file_get_contents($tmp);
-        if (!mb_check_encoding($contenido, 'UTF-8')) {
-            $contenido = mb_convert_encoding($contenido, 'UTF-8', 'Windows-1252');
+        $filas_procesar = [];
+
+        // 1. Si viene leído desde JavaScript (Excel .xlsx, .xls o .csv)
+        if (!empty($_POST['filas_json'])) {
+            $filas_procesar = json_decode($_POST['filas_json'], true) ?? [];
+        } 
+        // 2. Respaldo por si se sube como archivo CSV tradicional
+        elseif (isset($_FILES['archivo_csv']) && $_FILES['archivo_csv']['error'] === UPLOAD_ERR_OK) {
+            $tmp = $_FILES['archivo_csv']['tmp_name'];
+            $contenido = file_get_contents($tmp);
+            if (!mb_check_encoding($contenido, 'UTF-8')) {
+                $contenido = mb_convert_encoding($contenido, 'UTF-8', 'Windows-1252');
+            }
+            $lineas = explode("\n", $contenido);
+            $sep = (substr_count($lineas[0] ?? '', ';') > substr_count($lineas[0] ?? '', ',')) ? ';' : ',';
+            foreach ($lineas as $linea) {
+                $filas_procesar[] = str_getcsv($linea, $sep);
+            }
         }
-        $lineas = explode("\n", $contenido);
 
-        // Detectar separador (, o ;)
-        $sep = (substr_count($lineas[0] ?? '', ';') > substr_count($lineas[0] ?? '', ',')) ? ';' : ',';
+        if (empty($filas_procesar)) {
+            $mensaje = "⚠️ No se pudieron leer datos del archivo seleccionado.";
+            $tipo = "error";
+        } else {
+            $stmt = $conexion->prepare("INSERT INTO padron_escolar (matricula_escolar, nombre, apellido_paterno, apellido_materno, grado, generacion)
+                                        VALUES (?, ?, ?, ?, ?, ?)
+                                        ON DUPLICATE KEY UPDATE
+                                        nombre = VALUES(nombre),
+                                        apellido_paterno = VALUES(apellido_paterno),
+                                        apellido_materno = VALUES(apellido_materno),
+                                        grado = VALUES(grado),
+                                        generacion = VALUES(generacion)");
 
-        $stmt = $conexion->prepare("INSERT INTO padron_escolar (matricula_escolar, nombre, apellido_paterno, apellido_materno, grado, generacion)
-                                    VALUES (?, ?, ?, ?, ?, ?)
-                                    ON DUPLICATE KEY UPDATE
-                                    nombre = VALUES(nombre),
-                                    apellido_paterno = VALUES(apellido_paterno),
-                                    apellido_materno = VALUES(apellido_materno),
-                                    grado = VALUES(grado),
-                                    generacion = VALUES(generacion)");
-
-        $importados = 0;
-        foreach ($lineas as $linea) {
-            $cols = str_getcsv($linea, $sep);
-            // Buscar columna numérica de 4-6 dígitos como matrícula
-            $mat = '';
-            $nom_raw = '';
-            foreach ($cols as $idx => $val) {
-                $v = trim($val);
-                if ($mat === '' && preg_match('/^\d{4,8}$/', $v) && isset($cols[$idx + 1])) {
-                    $siguiente = trim($cols[$idx + 1]);
-                    // En 3° grado sigue N.P. (1,2,3) y luego el nombre; en 1° y 2° sigue directo el nombre
-                    if (preg_match('/^\d+$/', $siguiente) && isset($cols[$idx + 2])) {
-                        $mat = $v;
-                        $nom_raw = trim($cols[$idx + 2]);
-                    } elseif (preg_match('/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2,}/', $siguiente)) {
-                        $mat = $v;
-                        $nom_raw = $siguiente;
+            $importados = 0;
+            foreach ($filas_procesar as $cols) {
+                if (!is_array($cols)) continue;
+                
+                $mat = '';
+                $nom_raw = '';
+                foreach ($cols as $idx => $val) {
+                    $v = trim((string)$val);
+                    if ($mat === '' && preg_match('/^\d{4,8}$/', $v) && isset($cols[$idx + 1])) {
+                        $siguiente = trim((string)$cols[$idx + 1]);
+                        if (preg_match('/^\d+$/', $siguiente) && isset($cols[$idx + 2])) {
+                            $mat = $v;
+                            $nom_raw = trim((string)$cols[$idx + 2]);
+                        } elseif (preg_match('/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2,}/', $siguiente)) {
+                            $mat = $v;
+                            $nom_raw = $siguiente;
+                        }
+                        break;
                     }
-                    break;
                 }
-            }
 
-            if ($mat !== '' && $nom_raw !== '' && stripos($nom_raw, 'NOMBRE') === false) {
-                [$nombres, $ap_pat, $ap_mat] = separarNombreCompleto($nom_raw);
-                $stmt->bind_param("ssssss", $mat, $nombres, $ap_pat, $ap_mat, $grado, $generacion);
-                if ($stmt->execute()) {
-                    $importados++;
+                if ($mat !== '' && $nom_raw !== '' && stripos($nom_raw, 'NOMBRE') === false) {
+                    [$nombres, $ap_pat, $ap_mat] = separarNombreCompleto($nom_raw);
+                    $stmt->bind_param("ssssss", $mat, $nombres, $ap_pat, $ap_mat, $grado, $generacion);
+                    if ($stmt->execute()) {
+                        $importados++;
+                    }
                 }
             }
+            $stmt->close();
+            $mensaje = "✅ ¡Listo! Se cargaron/actualizaron $importados alumnas de la Generación $generacion en el padrón oficial.";
+            $tipo = "exito";
         }
-        $stmt->close();
-        $mensaje = "✅ ¡Listo! Se cargaron/actualizaron $importados alumnas de la Generación $generacion en el padrón oficial.";
-        $tipo = "exito";
     }
 }
 
@@ -99,13 +113,49 @@ $total_padron = $conexion->query("SELECT COUNT(*) AS t FROM padron_escolar")->fe
     <title>Importar Padrón Escolar - Biblioteca Sullivan</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="logobiblioteca.png">
+    <!-- Librería para leer archivos Excel (.xlsx, .xls) y CSV directamente -->
+    <script src="https://sheetjs.com"></script>
 </head>
 <body class="body2 pagina-importar-padron" style="background-image: url('./biblioteca3.jpeg') !important; background-position: center center !important; background-size: cover !important; background-repeat: no-repeat !important; background-attachment: fixed !important;">
-    <div class="contenedor-formulario" style="max-width: 650px;">
+    <div class="contenedor-formulario" style="max-width: 680px;">
         <h2>📥 Cargar Listas de Control Escolar</h2>
-        <p style="text-align:center; color:#475569; margin-bottom:20px;">
+        <p style="text-align:center; color:#475569; margin-bottom:15px;">
             Alumnas activas en padrón oficial: <strong><?php echo $total_padron; ?></strong>
         </p>
+
+        <!-- GUÍA VISUAL Y PLANTILLA DESCARGABLE -->
+        <div style="background: #F8FAFC; border: 1px dashed #94A3B8; border-radius: 8px; padding: 14px; margin-bottom: 18px; font-size: 13px; color: #334155;">
+            <p style="margin: 0 0 8px 0; font-weight: bold; color: #0F4C81;">📋 Formato aceptado (Excel .xlsx, .xls o .csv):</p>
+            <p style="margin: 0 0 10px 0;">Tu archivo debe contener la <strong>Matrícula</strong> (4 a 8 dígitos) seguida del <strong>Nombre Completo</strong> (empezando por apellidos), como en el ejemplo:</p>
+            
+            <table style="width: 100%; border-collapse: collapse; font-size: 12px; background: white; text-align: center; margin-bottom: 12px;">
+                <thead>
+                    <tr style="background: #E2E8F0; color: #1E293B;">
+                        <th style="border: 1px solid #CBD5E1; padding: 5px;">Matricula</th>
+                        <th style="border: 1px solid #CBD5E1; padding: 5px;">Nombre Completo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border: 1px solid #CBD5E1; padding: 5px;">32119</td>
+                        <td style="border: 1px solid #CBD5E1; padding: 5px;">LOPEZ GARCIA MARIA FERNANDA</td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #CBD5E1; padding: 5px;">32120</td>
+                        <td style="border: 1px solid #CBD5E1; padding: 5px;">MARTINEZ SANCHEZ ANA SOFIA</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" onclick="descargarPlantilla('xlsx')" style="background-color: #15803D; color: white; border: none; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px;">
+                    📗 Descargar Plantilla Excel (.xlsx)
+                </button>
+                <button type="button" onclick="descargarPlantilla('csv')" style="background-color: #0F4C81; color: white; border: none; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px;">
+                    📄 Descargar Plantilla CSV (.csv)
+                </button>
+            </div>
+        </div>
 
         <?php if ($mensaje !== ''): ?>
             <div style="padding:12px; margin-bottom:15px; border-radius:8px; font-weight:bold; text-align:center; background:<?php echo $tipo === 'exito' ? '#d4edda' : '#f8d7da'; ?>; color:<?php echo $tipo === 'exito' ? '#155724' : '#721c24'; ?>;">
@@ -113,7 +163,7 @@ $total_padron = $conexion->query("SELECT COUNT(*) AS t FROM padron_escolar")->fe
             </div>
         <?php endif; ?>
 
-        <form method="POST" enctype="multipart/form-data" style="display:flex; flex-direction:column; gap:15px;">
+        <form id="form_importar" method="POST" enctype="multipart/form-data" style="display:flex; flex-direction:column; gap:15px;">
             <div class="grupo-campo">
                 <label>Grado de la lista *</label>
                 <select name="grado" required>
@@ -129,12 +179,59 @@ $total_padron = $conexion->query("SELECT COUNT(*) AS t FROM padron_escolar")->fe
                 <input type="text" name="generacion" placeholder="Ej. 36 para 1°, 35 para 2°, 34 para 3°" required>
             </div>
             <div class="grupo-campo">
-                <label>Archivo CSV guardado desde Excel *</label>
-                <input type="file" name="archivo_csv" accept=".csv" required>
+                <label>Archivo de Excel (.xlsx, .xls) o CSV *</label>
+                <input type="file" id="archivo_input" name="archivo_csv" accept=".xlsx, .xls, .csv" required>
             </div>
+
+            <input type="hidden" name="filas_json" id="filas_json">
+
             <button type="submit" class="boton-guardar" style="width:100%;">Subir Lista al Padrón</button>
         </form>
     </div>
     <div class="z1"><a class="z2" href="registrar_usuario.php">REGRESAR</a></div>
+
+    <script>
+    // 1. Generar y descargar plantilla Excel o CSV al instante
+    function descargarPlantilla(formato) {
+        const datosEjemplo = [
+            ["Matricula", "Nombre Completo"],
+            ["32119", "LOPEZ GARCIA MARIA FERNANDA"],
+              ["32120", "MARTINEZ SANCHEZ ANA SOFIA"]
+        ];
+        const hoja = XLSX.utils.aoa_to_sheet(datosEjemplo);
+        const libro = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(libro, hoja, "Padron_Escolar");
+
+        if (formato === 'xlsx') {
+            XLSX.writeFile(libro, "Plantilla_Control_Escolar.xlsx");
+        } else {
+            XLSX.writeFile(libro, "Plantilla_Control_Escolar.csv");
+        }
+    }
+
+    // 2. Leer el archivo Excel o CSV antes de enviarlo al servidor
+    document.getElementById('form_importar').addEventListener('submit', function(e) {
+        const fileInput = document.getElementById('archivo_input');
+        const archivo = fileInput.files[0];
+
+        if (!archivo) return;
+
+        // Si SheetJS está cargado, leemos Excel o CSV en el navegador
+        if (typeof XLSX !== 'undefined') {
+            e.preventDefault();
+            const lector = new FileReader();
+            lector.onload = function(evento) {
+                const data = new Uint8Array(evento.target.result);
+                const workbook = XLSX.read(data, { type: 'array' });
+                const primeraHoja = workbook.SheetNames[0];
+                const filas = XLSX.utils.sheet_to_json(workbook.Sheets[primeraHoja], { header: 1 });
+
+                document.getElementById('filas_json').value = JSON.stringify(filas);
+                document.getElementById('form_importar').submit();
+            };
+            lector.readAsArrayBuffer(archivo);
+        }
+    });
+    </script>
 </body>
 </html>

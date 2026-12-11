@@ -16,15 +16,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($resultado && $fila = $resultado->fetch_assoc()) {
         // Acepta tanto texto normal ('biblioteca') como contraseña encriptada con hash
-        if ($clave_ingresada === $fila['contrasena'] || password_verify($clave_ingresada, $fila['contrasena'])) {
+     if ($clave_ingresada === $fila['contrasena'] || password_verify($clave_ingresada, $fila['contrasena'])) {
             $_SESSION['admin_autenticado'] = true;
             header("Location: registro.php");
             exit();
         } else {
+            // Si falla, NO cambia de página: se queda en el login y muestra el aviso
             $error = "❌ Contraseña incorrecta. Intenta de nuevo.";
         }
     } else {
-        $error = "❌ No se encontró el usuario administrador en la base de datos.";
+        $error = "❌ No se encontró el registro en la tabla administrador.";
     }
 }
 ?>

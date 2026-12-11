@@ -31,8 +31,11 @@ unset($_SESSION['mensaje'], $_SESSION['tipoMensaje']);
         </div>
     <?php endif; ?>
 
-    <div class="contenedor-formulario" style="max-width: 700px;">
-        <h2>📋 Registrar Préstamo / Apartado</h2>
+    
+        <div class="tarjeta-encabezado">
+    <h2>📖 Nuevo Préstamo o Apartado</h2>
+    <p>Selecciona el lector, elige el libro disponible y define la fecha límite.</p>
+</div>
         
         <form action="procesar_movimiento.php" method="POST" id="formPrestamo" onsubmit="return validarFormularioCompleto()" style="display: flex; flex-direction: column; gap: 15px;">
             

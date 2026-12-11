@@ -257,10 +257,10 @@ $resultado_bitacora = $conexion->query($sql_bitacora);
         </div>
     <?php endif; ?>
 
-         <div class="tarjeta-encabezado">
-        <h2>📋 Bitácora General de Préstamos y Apartados</h2>
-        <p>Registro de devoluciones, renovaciones y revisión del historial.</p>
-    </div>
+        <div class="tarjeta-encabezado">
+    <h2>📋 Bitácora General de Préstamos y Apartados</h2>
+    <p>Registro de devoluciones, renovaciones y revisión del historial.</p>
+</div>
 
     <div class="barra-filtros">
         <a href="prestamos.php?filtro=todos" class="tab-filtro <?php echo $filtro_actual === 'todos' ? 'activa' : ''; ?>">

@@ -17,9 +17,9 @@ require_once 'conexion.php';
 </head>
 <body class="body2 fondo-biblioteca3">
      <div class="tarjeta-encabezado">
-        <h2>👥 Alumnos Registrados en el Sistema</h2>
-        <p>Consulta, edición y control de matrículas escolares y del sistema.</p>
-    </div>
+    <h2>👥 Alumnos Registrados en el Sistema</h2>
+    <p>Consulta, edición y control de matrículas escolares y del sistema.</p>
+</div>
     <div class="contenedor-busqueda" style="width: 90%; max-width: 580px; margin: 20px auto; text-align: center;">
         <input type="text" id="buscador-alumnos" class="input-busqueda" 
                placeholder="🔍 Buscar por matrícula sistema, escolar, nombre, grupo o generación..." 

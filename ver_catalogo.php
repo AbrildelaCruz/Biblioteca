@@ -63,9 +63,9 @@ $resultado = $stmt->get_result();
     <?php endif; ?>
 
     <div class="tarjeta-encabezado">
-        <h2>📚 Libros Registrados en la Base de Datos</h2>
-        <p>Inventario general, clasificación, ISBN y control de ejemplares.</p>
-    </div>
+    <h2>📚 Libros Registrados en la Base de Datos</h2>
+    <p>Inventario general, clasificación, ISBN y control de ejemplares.</p>
+</div>
 
     <!-- BUSCADOR GLOBAL + FILTRO POR CATEGORÍA -->
     <div class="contenedor-busqueda" style="margin: 20px auto; max-width: 850px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 0 15px;">
