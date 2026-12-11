@@ -43,7 +43,10 @@ $resultado = $stmt->get_result();
         </div>
     <?php endif; ?>
 
-    <h2 style="text-align: center; color: #0F4C81; margin-top: 30px;">👨‍🏫 Profesores Registrados en el Sistema</h2>
+     <div class="tarjeta-encabezado">
+        <h2>👨‍🏫 Profesores Registrados en el Sistema</h2>
+        <p>Directorio docente y academias asignadas en Biblioteca Sullivan.</p>
+    </div>
         
     <div class="contenedor-busqueda" style="margin: 20px auto; max-width: 600px; text-align: center;">
         <input type="text" id="buscar-tabla-prof" class="input-busqueda" placeholder="🔍 Buscar por matrícula (DOC-26-001), nombre o academia..." onkeyup="buscarGlobalProfesores()">

@@ -2240,3 +2240,51 @@ body.scroll-catalogo .formulario-prestamo {
     margin-top: 30px;
     padding: 0 20px;
 }
+
+/* ==========================================================================
+   🏷️ TARJETAS DE ENCABEZADO SUPERIOR (Títulos principales con margen seguro)
+   ========================================================================== */
+.tarjeta-encabezado {
+    width: calc(100% - 32px);
+    max-width: 1050px;
+    margin: 24px auto 22px auto;
+    padding: 20px 28px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-radius: 14px;
+    border: 1px solid rgba(221, 230, 237, 0.9);
+    border-top: 5px solid #0F4C81;
+    box-shadow: 0 8px 24px rgba(15, 76, 129, 0.12);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.tarjeta-encabezado h2 {
+    margin: 0;
+    color: #0F4C81;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+.tarjeta-encabezado p {
+    margin: 6px 0 0 0;
+    color: #475569;
+    font-size: 14px;
+}
+
+@media screen and (max-width: 600px) {
+    .tarjeta-encabezado {
+        width: calc(100% - 20px);
+        margin: 14px auto 16px auto;
+        padding: 16px 18px;
+    }
+
+    .tarjeta-encabezado h2 {
+        font-size: 19px;
+    }
+
+    .tarjeta-encabezado p {
+        font-size: 13px;
+    }
+}

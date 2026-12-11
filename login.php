@@ -1,25 +1,29 @@
 <?php
 session_start();
+include 'conexion.php'; // Tu conexión a la base de datos
 
-// Si ya inició sesión, mandarlo directo a los módulos
 if (isset($_SESSION['admin_autenticado']) && $_SESSION['admin_autenticado'] === true) {
     header("Location: registro.php");
     exit();
 }
 
-// 🔑 CONFIGURA AQUÍ TU CONTRASEÑA DE ACCESO
-$CONTRASENA_SISTEMA = "biblioteca"; // Cambia esto a la contraseña que desees
 $error = "";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $clave_ingresada = $_POST['password'] ?? '';
 
-    if ($clave_ingresada === $CONTRASENA_SISTEMA) {
-        $_SESSION['admin_autenticado'] = true;
-        header("Location: registro.php");
-        exit();
-    } else {
-        $error = "❌ Contraseña incorrecta. Intenta de nuevo.";
+    $sql = "SELECT contrasena FROM administradores WHERE usuario = 'admin' LIMIT 1";
+    $resultado = $conn->query($sql);
+
+    if ($resultado && $fila = $resultado->fetch_assoc()) {
+        // password_verify quita el "disfraz" y comprueba si es "biblioteca"
+        if (password_verify($clave_ingresada, $fila['contrasena'])) {
+            $_SESSION['admin_autenticado'] = true;
+            header("Location: registro.php");
+            exit();
+        } else {
+            $error = "❌ Contraseña incorrecta. Intenta de nuevo.";
+        }
     }
 }
 ?>

@@ -16,9 +16,10 @@ require_once 'conexion.php';
     <link rel="icon" type="image/png" href="logobiblioteca.png">
 </head>
 <body class="body2 fondo-biblioteca3">
-
-    <h2 style="text-align: center; color: #0F4C81; margin-top: 30px;">👥 Alumnos Registrados en el Sistema</h2>
-
+     <div class="tarjeta-encabezado">
+        <h2>👥 Alumnos Registrados en el Sistema</h2>
+        <p>Consulta, edición y control de matrículas escolares y del sistema.</p>
+    </div>
     <div class="contenedor-busqueda" style="width: 90%; max-width: 580px; margin: 20px auto; text-align: center;">
         <input type="text" id="buscador-alumnos" class="input-busqueda" 
                placeholder="🔍 Buscar por matrícula sistema, escolar, nombre, grupo o generación..." 
